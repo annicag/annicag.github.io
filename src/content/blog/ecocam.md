@@ -269,7 +269,7 @@ Testing revealed the need for an improved onboarding experience, with clearer gu
 
 
 ## Full Fidelity Figma Prototype
-[**View Prototype on Figma**](https://www.figma.com/proto/8bOz5KNn4eZdbv2usQYypO/ECOCAM---Constrained-Design-Project?page-id=703%3A34536&node-id=703-34557&p=f&viewport=2638%2C2469%2C0.85&t=bRWFsOsgsvKK2HHp-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=703%3A34557)
+<a href="https://www.figma.com/proto/8bOz5KNn4eZdbv2usQYypO/ECOCAM---Constrained-Design-Project?page-id=703%3A34536&node-id=703-34557&p=f&viewport=2638%2C2469%2C0.85&t=bRWFsOsgsvKK2HHp-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=703%3A34557" target="_blank"><strong>View Prototype on Figma</strong></a>
 ![EcoCam Figma](/ecocam_figma.png)
 
 Interaction Performance:
