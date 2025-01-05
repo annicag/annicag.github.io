@@ -5,6 +5,6 @@ import tailwind from "@astrojs/tailwind";
 
 // https://astro.build/config
 export default defineConfig({
-  // site: 'https://annicag.github.io',
+  site: 'https://annicag.github.io',
   integrations: [mdx(), sitemap(), tailwind()]
 });

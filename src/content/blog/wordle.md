@@ -1,10 +1,11 @@
 ---
-title: "Demo Post 3"
-description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-pubDate: "Sep 12 2022"
+title: "wordle"
+description: "Coding working Wordle game in HTML, CSS, and JavaScript, with a word bank, color-coded feedback, and a win/lose state."
+pubDate: "Sep 12 2029"
 heroImage: "/post_img.webp"
-badge: "Demo badge"
-tags: ["rust","tokio"]
+tags: ["Misc. Coding"]
+roles: "Coding Interactive elements, Debugging"
+duration: "1 month"
 ---
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor

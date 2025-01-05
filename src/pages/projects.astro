@@ -4,48 +4,91 @@ import HorizontalCard from "../components/HorizontalCard.astro";
 ---
 
 <BaseLayout title = "Projects" sideBarActiveItemID="projects">
+  <div class="pb-12 mt-5">
+  <br> <div class="text-5xl font-bold">projects</div> <br>
+  </div>
+
   <div>
-    <div class="text-3xl w-full font-bold mb-5">Projects Header</div>
+    <div class="text-3xl w-full font-bold mb-5">User Interface & Experience Design</div>
   </div>
 
   <HorizontalCard
-    title="Demo Project 1"
-    img="/post_img.webp"
-    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    url="#"
-    badge="NEW"
+    title="Constrained Design - EcoCam"
+    img="/ecocam1.png"
+    desc="I designed a childrens toy camera with a user-friendly interface that encorages outdoor play, exploration, scrapbooking, and learning."
+    url="/blog/ecocam"
+    badge="New"
+    />
+  <div class="divider my-0"></div>
+  <HorizontalCard
+    title="Design Hackathon - Bandit"
+    img="/bandit1.png"
+    desc="My project for the Fall 2024 Tufts Design Hackathon, where I designed a mobile app to help users find local music events and like-minded users."
+    url="/blog/bandit"
   />
   <div class="divider my-0"></div>
   <HorizontalCard
-    title="Demo Project 2"
-    img="/post_img.webp"
-    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    url="#"
+    title="Case Study - Interface Redesign for CVS"
+    img="/cvs1.png"
+    desc="I redesigned the CVS mobile app savings page to make it more user-friendly and accessible to a wider audience."
+    url="/blog/cvs"
+  />
+  <div class="divider my-0"></div>
+
+  <div>
+    <div class="text-3xl w-full font-bold mb-5 mt-10">Website Design</div>
+  </div>
+
+  <div class="divider my-0"></div>
+  <HorizontalCard
+    title="Cover Band Website - Purr Jam"
+    img="/purrjam2.png"
+    desc="I designed and coded a static website for a fictional local cover band, Purr Jam, to showcase their music, upcoming events, and band members."
+    url="/blog/purrjam"
+  />
+  <div class="divider my-0"></div>
+  <HorizontalCard
+    title="API-based Web App - Unify"
+    img="/unify1.png"
+    desc="I designed and coded a web app that uses the Spotify API to help users find new music and connect with others based on their listening preferences."
+    url="/blog/unify"
   />
 
   <div>
-    <div class="text-3xl w-full font-bold mb-5 mt-10">Projects Header</div>
+    <div class="text-3xl w-full font-bold mb-5 mt-10">Other</div>
   </div>
 
   <HorizontalCard
-    title="Demo Project 3"
+    title="Grandfather Clock - CAD Modeling, Drawings, and Animation"
     img="/post_img.webp"
-    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-    url="#"
-    badge="FOSS"
-  />
-  <div class="divider my-0"></div>
-  <HorizontalCard
-    title="Demo Project 4"
-    img="/post_img.webp"
-    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+    desc="I modeled a grandfather clock in SolidWorks, created detailed drawings, and animated the demo and exploded view."
     url="#"
   />
   <div class="divider my-0"></div>
   <HorizontalCard
-    title="Demo Project 5"
+    title="Stirling Engine - CAD Modeling and Assembly"
     img="/post_img.webp"
-    desc="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+    desc="I modeled a Stirling engine in SolidWorks, created detailed drawings, and assembled the parts to create a working model."
     url="#"
   />
+  <div class="divider my-0"></div>
+  <HorizontalCard
+    title="Wizard Chess - CAD Design, Modeling, and Animation"
+    img="/post_img.webp"
+    desc="I designed a chess set in SolidWorks, modeled the pieces, and animated the game play to the sound of Harry Potter."
+    url="#"
+  />
+  <div class="divider my-0"></div>
+  <HorizontalCard
+    title="Wordle"
+    img="/post_img.webp"
+    desc="I created a working Wordle game in HTML, CSS, and JavaScript, with a word bank, color-coded feedback, and a win/lose state."
+    url="/blog/wordle"
+  />
+  <HorizontalCard
+  title="Paper Prototype Clock"
+  img="/post_img.webp"
+  desc="I designed an intuitive interface and created a paper prototype for a digital clock with multiple features and settings."
+  url="/blog/clock"
+/>
 </BaseLayout>
