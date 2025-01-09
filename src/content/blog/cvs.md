@@ -8,64 +8,90 @@ roles: "UI/UX Researcher, UI/UX Designer"
 duration: "1 week"
 ---
 
-## Project Mission:
+# Project Overview
 
-This project was all about improving the savings tab in the CVS mobile rewards app to make it easier and more enjoyable to use. My goal was to create a design that feels intuitive and welcoming while staying true to the CVS brand. I focused on simplifying navigation, making everything easy to read, and ensuring the app works well for as many people as possible. Knowing users often access the app on-the-go, I aimed to create a seamless experience that’s quick and frustration-free, making it a tool that everyone can rely on and enjoy.  
+## Mission
+The goal of this project was to improve the usability of the savings tab in the CVS mobile rewards app. By focusing on simplifying navigation, enhancing readability, and addressing accessibility, I aimed to create a design that is intuitive and inviting while aligning with CVS’s brand identity. Recognizing that users often access the app while on the go, I prioritized a seamless, frustration-free experience that balances efficiency with enjoyment.
 
-## Jump to:
-  - [Phase 1: Research](#phase-1-research)  
-  - [Phase 2: Design](#phase-2-design)
+## Quick Links
+- [Research](#research)
+- [Design Process](#design-process)
+  - [Incremental Updates](#incremental-updates)
+  - [Innovative Redesign](#innovative-redesign)
 
 ---
 
-# Phase 1: Research
+# Research
 
-## User Research & Key Findings  
-- **Methodologies:** User interviews, online surveys, and usability testing sessions.  
-- **Insights:**  
-  - Navigation was confusing.  
-  - Visual design appeared outdated.  
-  - Users struggled to complete key tasks efficiently.  
-- **Analysis:** The majority of the individuals using this tab of the app are likely already at the CVS store and in a rush. The complicated and wordy layout of the current savings tab in the CVS app proves to greatly slow down the users and cause frustration and difficulty. This made it clear to me that the most important actions should be clear and easily accessible, and the clutter needed to be reduced.  
+## User Research & Key Insights
 
+### Methodologies
+- User interviews
+- Online surveys
+- Usability testing sessions
 
-## Analysis of Current UI  
+### Key Findings
+1. **Navigation Confusion:** Users found it challenging to locate key features.
+2. **Outdated Visuals:** The design felt cluttered and visually overwhelming.
+3. **Inefficient Task Completion:** Core tasks, such as accessing deals, took longer than expected.
 
-![Marked Up UI](/cvs_investigate.png)
+### Core Insight
+Many users access the app while at CVS stores and in a rush. The savings tab's dense and text-heavy layout hindered quick task completion, leading to frustration. To address this, I identified that:
+- Essential actions should be clear and immediately accessible.
+- The interface needed decluttering to streamline usability.
 
-### Strengths:  
-- Professional appearance aligned with the CVS brand.  
-- Consistent branding fosters trust and encourages user engagement.  
+## Current UI Analysis
 
-### Areas for Improvement:  
-- **Clutter & Complexity:** Excessive text, redundant information, and overly dense visuals hinder usability.  
-- **Interaction Inefficiencies:**  
-  - Repetition of information and buttons creates confusion.  
-  - Users experience frustration when navigating the interface.  
+![Current UI Analysis](/cvs_investigate.png)
 
-## User Personas  
-*(To be added later.)*
-![Persona](/cvs_persona1.png)
-![Persona](/cvs_persona1.png)
-![Persona](/cvs_persona1.png)
+### Strengths
+- Professional design aligned with CVS branding.
+- Consistent color palette and typography foster trust.
 
+### Areas for Improvement
+- **Clutter:** Excessive text and redundant information overwhelm users.
+- **Inefficiencies:** Repeated buttons and unclear navigation paths create friction.
 
-# Phase 2: Design
-## Design Approach  
-This project features two design outcomes: 
-- a minimal update addressing key pain points, a more refined version that stays true to the current CVS interface
-- an innovative redesign built from the ground up to reimagine the experience entirely, built with a core understanding of users needs
+---
 
-## Modification
-![Modification](/cvs_modify.png)
+# Design Process
 
-<!-- ## Transformation
-![Transformation](/cvs_transformation.png) -->
+## Approach
+I explored two distinct design solutions:
+1. **Incremental Updates:** Focused on resolving key pain points while maintaining the current CVS interface.
+2. **Innovative Redesign:** Reimagined the user experience from the ground up to deliver a fresh, modern interface.
 
-## Innovation
-![Innovation](/cvs_innovation.png)
-The redesign directly addresses users' key needs by streamlining navigation, reducing clutter, and ensuring that essential actions are prominently accessible. This approach simplifies task completion for users who are often in a rush, creating a visually modern and intuitive interface that enhances usability while maintaining the trust and consistency of the CVS brand.
+### Incremental Updates
 
-The redesign prioritizes increasing usability for all users by creating an inclusive, intuitive interface that accommodates diverse needs, ensuring everyone can navigate the app effortlessly and enjoy a seamless experience.
-![Innovation](/cvs_phones.png)
+![Incremental Updates](/cvs_modify.png)
 
+#### Improvements
+- Simplified navigation by reorganizing key actions.
+- Reduced redundant elements for a cleaner, less cluttered layout.
+- Enhanced readability by adjusting text hierarchy and spacing.
+
+### Innovative Redesign
+
+![Innovative Redesign](/cvs_innovation.png)
+
+#### Key Features
+- **Streamlined Navigation:** Clear pathways for accessing deals and rewards.
+- **Decluttered Interface:** Minimized distractions to improve task efficiency.
+- **Modern Aesthetic:** Updated visuals to create a fresh, user-friendly design.
+- **Accessibility Enhancements:** Inclusive design elements to accommodate diverse user needs.
+
+#### Outcome
+The innovative redesign directly addresses user pain points by simplifying task flows and creating a visually appealing interface. This solution ensures that users, especially those in a hurry, can navigate the app effortlessly while reinforcing CVS’s commitment to user satisfaction.
+
+![Mobile Screens](/cvs_phones.png)
+
+---
+
+# Conclusion
+
+The CVS app redesign demonstrates my ability to:
+- Conduct thorough user research to uncover actionable insights.
+- Address specific user pain points with targeted design solutions.
+- Balance usability, aesthetics, and brand consistency.
+
+By delivering a more intuitive and accessible experience, this project highlights my skills in user-centered design and my commitment to improving everyday digital tools.
