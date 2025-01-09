@@ -62,4 +62,5 @@ This project features three design outcomes: a minimal update addressing key pai
 
 ## Innovation
 ![Innovation](/cvs_innovation.png)
+![Innovation](/cvs_phones.png)
 
