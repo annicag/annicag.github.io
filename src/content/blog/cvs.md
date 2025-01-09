@@ -2,7 +2,7 @@
 title: "cvs"
 description: "Redesigning the CVS mobile app savings page to make it more user-friendly and accessible to a wider audience."
 pubDate: "Sep 12 2022"
-heroImage: "/cvs1.png"
+heroImage: "/cvs0.png"
 tags: ["UI UX", "Case Study"]
 roles: "UI/UX Researcher, UI/UX Designer"
 duration: "1 week"
