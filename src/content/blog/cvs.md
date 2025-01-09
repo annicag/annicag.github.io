@@ -52,15 +52,20 @@ This project was all about improving the savings tab in the CVS mobile rewards a
 
 # Phase 2: Design
 ## Design Approach  
-This project features three design outcomes: a minimal update addressing key pain points, a more refined version that stays true to the CVS brand while easing users into changes, and an innovative redesign built from the ground up to reimagine the experience entirely.
+This project features two design outcomes: 
+- a minimal update addressing key pain points, a more refined version that stays true to the current CVS interface
+- an innovative redesign built from the ground up to reimagine the experience entirely, built with a core understanding of users needs
 
 ## Modification
 ![Modification](/cvs_modify.png)
 
-## Transformation
-![Transformation](/cvs_transformation.png)
+<!-- ## Transformation
+![Transformation](/cvs_transformation.png) -->
 
 ## Innovation
 ![Innovation](/cvs_innovation.png)
+The redesign directly addresses users' key needs by streamlining navigation, reducing clutter, and ensuring that essential actions are prominently accessible. This approach simplifies task completion for users who are often in a rush, creating a visually modern and intuitive interface that enhances usability while maintaining the trust and consistency of the CVS brand.
+
+The redesign prioritizes increasing usability for all users by creating an inclusive, intuitive interface that accommodates diverse needs, ensuring everyone can navigate the app effortlessly and enjoy a seamless experience.
 ![Innovation](/cvs_phones.png)
 
