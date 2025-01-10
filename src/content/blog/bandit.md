@@ -8,12 +8,91 @@ roles: "UI/UX Designer, Figma Engineering"
 duration: "2 days"
 ---
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo viverra. Adipiscing enim eu turpis egestas pretium. Euismod elementum nisi quis eleifend quam adipiscing. In hac habitasse platea dictumst vestibulum. Sagittis purus sit amet volutpat. Netus et malesuada fames ac turpis egestas. Eget magna fermentum iaculis eu non diam phasellus vestibulum lorem. Varius sit amet mattis vulputate enim. Habitasse platea dictumst quisque sagittis. Integer quis auctor elit sed vulputate mi. Dictumst quisque sagittis purus sit amet.
+## Project Overview
 
-Morbi tristique senectus et netus. Id semper risus in hendrerit gravida rutrum quisque non tellus. Habitasse platea dictumst quisque sagittis purus sit amet. Tellus molestie nunc non blandit massa. Cursus vitae congue mauris rhoncus. Accumsan tortor posuere ac ut. Fringilla urna porttitor rhoncus dolor. Elit ullamcorper dignissim cras tincidunt lobortis. In cursus turpis massa tincidunt dui ut ornare lectus. Integer feugiat scelerisque varius morbi enim nunc. Bibendum neque egestas congue quisque egestas diam. Cras ornare arcu dui vivamus arcu felis bibendum. Dignissim suspendisse in est ante in nibh mauris. Sed tempus urna et pharetra pharetra massa massa ultricies mi.
+### The Problem
+Attending concerts alone can feel intimidating, unsafe, or isolating for many individuals. For instance:
+- **77%** of people report feeling nervous about going to a concert alone.
+- **60%** have never attended a concert solo.
+- **24%** wouldn’t feel safe doing so.
+(Source: [Consequence.net](https://consequence.net/2024/05/british-concert-goers-attending-concerts-alone-study-viagogo/))
 
-Mollis nunc sed id semper risus in. Convallis a cras semper auctor neque. Diam sit amet nisl suscipit. Lacus viverra vitae congue eu consequat ac felis donec. Egestas integer eget aliquet nibh praesent tristique magna sit amet. Eget magna fermentum iaculis eu non diam. In vitae turpis massa sed elementum. Tristique et egestas quis ipsum suspendisse ultrices. Eget lorem dolor sed viverra ipsum. Vel turpis nunc eget lorem dolor sed viverra. Posuere ac ut consequat semper viverra nam. Laoreet suspendisse interdum consectetur libero id faucibus. Diam phasellus vestibulum lorem sed risus ultricies tristique. Rhoncus dolor purus non enim praesent elementum facilisis. Ultrices tincidunt arcu non sodales neque. Tempus egestas sed sed risus pretium quam vulputate. Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Fringilla urna porttitor rhoncus dolor purus non. Amet dictum sit amet justo donec enim.
+This project tackles the challenge of making concerts more inclusive and enjoyable for solo music enthusiasts by connecting them with others who share their interests.
 
-Mattis ullamcorper velit sed ullamcorper morbi tincidunt. Tortor posuere ac ut consequat semper viverra. Tellus mauris a diam maecenas sed enim ut sem viverra. Venenatis urna cursus eget nunc scelerisque viverra mauris in. Arcu ac tortor dignissim convallis aenean et tortor at. Curabitur gravida arcu ac tortor dignissim convallis aenean et tortor. Egestas tellus rutrum tellus pellentesque eu. Fusce ut placerat orci nulla pellentesque dignissim enim sit amet. Ut enim blandit volutpat maecenas volutpat blandit aliquam etiam. Id donec ultrices tincidunt arcu. Id cursus metus aliquam eleifend mi.
+---
 
-Tempus quam pellentesque nec nam aliquam sem. Risus at ultrices mi tempus imperdiet. Id porta nibh venenatis cras sed felis eget velit. Ipsum a arcu cursus vitae. Facilisis magna etiam tempor orci eu lobortis elementum. Tincidunt dui ut ornare lectus sit. Quisque non tellus orci ac. Blandit libero volutpat sed cras. Nec tincidunt praesent semper feugiat nibh sed pulvinar proin gravida. Egestas integer eget aliquet nibh praesent tristique magna.
+### Target Persona
+**Emily**: A recent graduate student in Seattle pursuing environmental science. She’s eager to explore the city’s vibrant music scene but feels hesitant and unsafe attending concerts alone. Emily is outgoing and wants to meet like-minded individuals but struggles with the isolation of living in a new city.
+
+---
+
+### Design Goals
+1. **Empower Users**: Build confidence in attending concerts by fostering connections with like-minded individuals.
+2. **Enhance Safety**: Include features to ensure users feel secure when meeting others.
+3. **Simplify Planning**: Provide tools to discover events and coordinate attendance with new or existing friends.
+
+---
+
+## Ideation Process
+
+### Key Questions
+- How can we make concert planning more collaborative?
+- How can users safely expand their social circles through shared music interests?
+
+### Proposed Features
+- **Concert Discovery**: Browse upcoming concerts based on location and interests.
+- **Friend Integration**: See which events your friends are interested in or attending.
+- **Concert Buddy Finder**: Match with other users planning to attend the same event.
+- **Social Expansion**: Connect with friends of friends to grow your network.
+
+---
+
+## Design & Prototyping
+
+### Sketches
+Visualized core user flows, including concert discovery, buddy matching, and event planning.
+![Ideas, Flows, Sketches](bandit_sketches.png)
+
+### High-Fidelity Prototypes
+
+<a href="https://www.figma.com/proto/2kKRlo8xuDXeRcKs2m8Gix/Bandit---Producthon?node-id=14-1851&t=zzwsiOv58HsyP07L-1" target="_blank"><strong>View Prototype on Figma</strong></a>
+Developed detailed screens in Figma to demonstrate:
+- Event discovery interface.
+- Social matching functionality.
+- Secure communication features.
+
+---
+
+## Market Analysis
+**Competitor Insights:**
+- **Radiate**: Focuses on large festivals but lacks a local concert emphasis.
+- **Meetup**: Generalized event planning; not tailored to music lovers.
+- **Instagram**: Limited reach to your existing network; no matching functionality.
+
+**Opportunity:** Bandit bridges the gap between social platforms and concert discovery apps by emphasizing safety, shared interests, and user-friendly planning tools.
+
+---
+
+## Future Enhancements
+1. **User Verification**: Introduce identity verification to enhance user safety and trust.
+2. **Integrated Ticket Purchasing**: Allow users to buy tickets within the app and plan seating with friends.
+3. **Expanded Features**: Incorporate personalized music recommendations to enhance discovery and engagement.
+
+---
+
+## Key Takeaways
+- **Rapid Prototyping**: Created a functional concept within two days, highlighting problem-solving and design agility.
+- **User-Centered Design**: Focused on addressing real user pain points through research and iterative feedback.
+- **Holistic Approach**: Combined user research, competitive analysis, and prototyping to deliver a comprehensive solution.
+
+---
+
+### Visuals
+**Include Screenshots of:**
+- Low-fidelity wireframes.
+- High-fidelity app prototypes.
+- Sample user flows.
+
+---
+
+This project demonstrates my ability to identify user problems, design innovative solutions, and deliver functional prototypes under tight time constraints.

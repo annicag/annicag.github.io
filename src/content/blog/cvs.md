@@ -76,7 +76,10 @@ I explored two distinct design solutions:
 - Enhanced readability by adjusting text hierarchy and spacing.
 
 ### Innovative Redesign
+#### Ideation
 ![Innovative Redesign](/cvs_wireframe.png)
+
+#### Final Design
 ![Innovative Redesign](/cvs_innovation.png)
 
 #### Key Features
