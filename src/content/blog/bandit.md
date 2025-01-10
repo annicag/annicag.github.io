@@ -55,7 +55,7 @@ Visualized core user flows, including concert discovery, buddy matching, and eve
 
 ### High-Fidelity Prototypes
 
-<a href="https://www.figma.com/proto/2kKRlo8xuDXeRcKs2m8Gix/Bandit---Producthon?node-id=14-1851&t=zzwsiOv58HsyP07L-1" target="_blank"><strong>View Prototype on Figma</strong></a>
+<!-- <a href="https://www.figma.com/proto/2kKRlo8xuDXeRcKs2m8Gix/Bandit---Producthon?node-id=14-1851&t=zzwsiOv58HsyP07L-1" target="_blank"><strong>View Prototype on Figma</strong></a> -->
 Developed detailed screens in Figma to demonstrate:
 - Event discovery interface.
 - Social matching functionality.
