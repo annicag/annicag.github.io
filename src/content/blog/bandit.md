@@ -51,7 +51,7 @@ This project tackles the challenge of making concerts more inclusive and enjoyab
 
 ### Sketches
 Visualized core user flows, including concert discovery, buddy matching, and event planning.
-![Ideas, Flows, Sketches](bandit_sketches.png)
+![Ideas, Flows, Sketches](/bandit_sketches.png)
 
 ### High-Fidelity Prototypes
 
@@ -95,4 +95,4 @@ Developed detailed screens in Figma to demonstrate:
 
 ---
 
-This project demonstrates my ability to identify user problems, design innovative solutions, and deliver functional prototypes under tight time constraints.
+This project demonstrates my ability to identify user problems, design innovative solutions, and deliver functional prototypes under tight time constraints. 
