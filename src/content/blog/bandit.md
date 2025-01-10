@@ -22,7 +22,9 @@ This project tackles the challenge of making concerts more inclusive and enjoyab
 ---
 
 ### Target Persona
-**Emily**: A recent graduate student in Seattle pursuing environmental science. She’s eager to explore the city’s vibrant music scene but feels hesitant and unsafe attending concerts alone. Emily is outgoing and wants to meet like-minded individuals but struggles with the isolation of living in a new city.
+![Persona](/bandit_persona1.jpg)
+![Persona](/bandit_persona2.jpg)
+![Persona](/bandit_persona3.jpg)
 
 ---
 
@@ -54,12 +56,12 @@ Visualized core user flows, including concert discovery, buddy matching, and eve
 ![Ideas, Flows, Sketches](/bandit_sketches.png)
 
 ### High-Fidelity Prototypes
-
-[View Prototype on Figma](https://www.figma.com/proto/2kKRlo8xuDXeRcKs2m8Gix/Bandit---Producthon?node-id=14-1851&t=zzwsiOv58HsyP07L-1)
+<a href="https://www.figma.com/proto/2kKRlo8xuDXeRcKs2m8Gix/Bandit---Producthon?node-id=14-1851&t=zzwsiOv58HsyP07L-1" target="_blank"><strong>View Prototype on Figma</strong></a>
 Developed detailed screens in Figma to demonstrate:
-- Event discovery interface.
-- Social matching functionality.
-- Secure communication features.
+- Log in experience.
+- Home page feed.
+- Edit your profile.
+- See friend profiles.
 
 ---
 
@@ -95,4 +97,5 @@ Developed detailed screens in Figma to demonstrate:
 
 ---
 
-This project demonstrates my ability to identify user problems, design innovative solutions, and deliver functional prototypes under tight time constraints. 
+## Summary
+This Bandit project was an exciting challenge, given the tight 2-day timeline. The rapid ideation and development process pushed me to think creatively while keeping user needs at the forefront. Designing an app that could help people feel more comfortable and confident attending events was both fulfilling and insightful. I especially enjoyed tackling the problem of social isolation in a fun, engaging way through design. This project reinforced the importance of integrating user-centered design principles and rapid prototyping in the creation of functional, enjoyable experiences.
