@@ -63,12 +63,12 @@ Many users access the app while at CVS stores and in a rush. The savings tab's d
 
 ## Approach
 I explored two distinct design solutions:
-1. **Incremental Updates:** Focused on resolving key pain points while maintaining the current CVS interface.
+1. **Design Modification:** Focused on resolving key pain points while maintaining the current CVS interface.
 2. **Innovative Redesign:** Reimagined the user experience from the ground up to deliver a fresh, modern interface.
 
-### Incremental Updates
+### Design Modification
 
-![Incremental Updates](/cvs_modify.png)
+![Design Modification](/cvs_modify.png)
 
 #### Improvements
 - Simplified navigation by reorganizing key actions.
