@@ -40,6 +40,11 @@ Many users access the app while at CVS stores and in a rush. The savings tab's d
 - Essential actions should be clear and immediately accessible.
 - The interface needed decluttering to streamline usability.
 
+## User Personas
+![Persona](/cvs_persona1.png)
+![Persona](/cvs_persona2.png)
+![Persona](/cvs_persona3.png)
+
 ## Current UI Analysis
 
 ![Current UI Analysis](/cvs_investigate.png)
