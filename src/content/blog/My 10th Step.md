@@ -9,7 +9,7 @@ roles: "UI/UX Designer, Product Designer, Researcher"
 duration: "5 months"
 ---
 
-## Project Overview
+# Project Overview
 A breakdown of how I improved the My 10th Step app by enhancing its social experience and refining the UI. This project focused on three key features:
 - [Messaging Tab Redesign](#feature1) – Improved chat UI and introduced inventory sharing.
 - [Feature 2] – In Progress.
@@ -17,8 +17,8 @@ A breakdown of how I improved the My 10th Step app by enhancing its social exper
 
 **Goal**: To create a more engaging and user-friendly experience that fosters community and accountability.
 
-## Feature 1:
-### Messaging Tab – UI & Inventory Sharing
+# Feature 1:
+## Messaging Tab – UI & Inventory Sharing
 #### Overview
 **Problem**: The existing chat lacked a modern UI and didn’t support inventory sharing.
 
@@ -31,20 +31,21 @@ A breakdown of how I improved the My 10th Step app by enhancing its social exper
 
 #### The Process
 
-**Understanding Our Users**
+
+##### Understanding Our Users
 TBD
 
-**Wireframes & Drafts**
+##### Wireframes & Drafts
 ![Wireframe](/10step_wireframe1.png)
 ![Wireframe](/10step_wireframe2.png)
 
 
-**First Iteration Prototype**
+##### First Iteration Prototype
 In this part we focused on refining the interface and visuals for the chat, and the main flow for our feature. From here it was clear that we needed a reliable way for a user to view their recent inventories - there could be thousands of inventories for long-term users of the app. Thus we needed a way to search, filter, and select an inventory.
 ![Prototype](/10step_draft1.png)
 
 
-**Second Iteration Prototype**
+##### Second Iteration Prototype
 We narrowed down the inventory filtering as follows:
 - User's are likely going to want to share a recently added inventory, so the menu will open up showing inventories in the order of most recently added, up to a couple of days.
 - Otherwise, User's may want to find a specific inventory. They may want to search by date, keyword, or other filters, which we explore in the following prototypes.
@@ -53,7 +54,15 @@ We narrowed down the inventory filtering as follows:
 ![Prototype](/10step_figma3.png)
 
 
-**Final Prototype**
+##### Final Prototype
 Based on the previous iterations, we decided to use a combination of our exploration, prioritizing user experience, information hierarchy, and task flow analysis.
 
 Image TBD!
+
+
+# Key Takeaways & Impact
+
+# Final Thoughts
+By refining the UI and introducing key social features, I helped enhance user engagement and the overall experience of My 10th Step. This project strengthened my skills in UI/UX design, feature development, and user-centric thinking. 
+
+This has been one of my most rewarding projects yet. At the heart of my design philosophy is the belief that technology should be easy to use and accessible to everyone. In this project, I dove deep into understanding the users through interviews, surveys, and research. This experience deepened my passion for using design thinking and user research to craft meaningful digital experiences that positively impact people's lives.
