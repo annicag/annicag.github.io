@@ -1,5 +1,6 @@
 ---
 title: "unify"
+url: "unify"
 description: "Designing and coding a web app that uses the Spotify API to help users find new music and connect with others based on their listening preferences."
 pubDate: "Sep 12 2029"
 heroImage: "/unify1.png"

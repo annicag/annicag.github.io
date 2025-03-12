@@ -1,5 +1,6 @@
 ---
 title: "My 10th Step"
+url: "10step"
 description: "A revamp of the My 10th Step app, focusing on enhanced social features and UI improvements to create a more engaging and user-friendly experience."
 pubDate: "Mar 12 2025"
 heroImage: "/10step_figma2.png"

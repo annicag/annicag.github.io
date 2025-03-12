@@ -1,5 +1,6 @@
 ---
 title: "cvs"
+url: "cvs"
 description: "Redesigning the CVS mobile app savings page to make it more user-friendly and accessible to a wider audience."
 pubDate: "Sep 12 2022"
 heroImage: "/cvs0.png"

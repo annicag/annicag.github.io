@@ -7,7 +7,7 @@ import createSlug from "../../lib/createSlug"
 export async function getStaticPaths() {
   const postEntries = await getCollection("blog");
   return postEntries.map((entry) => ({
-    params: { slug: createSlug(entry.data.title, entry.slug) },
+    params: { slug: createSlug(entry.data.url, entry.slug) },
     props: { entry },
   }));
 }
@@ -23,6 +23,7 @@ const { Content } = await entry.render();
 
 <PostLayout
   title={post.title}
+  url={post.url}
   description={post.description}
   pubDate={post.pubDate}
   heroImage={post.heroImage}

@@ -1,5 +1,6 @@
 ---
 title: "wordle"
+url: "wordle"
 description: "Coding working Wordle game in HTML, CSS, and JavaScript, with a word bank, color-coded feedback, and a win/lose state."
 pubDate: "Sep 12 2029"
 heroImage: "/post_img.webp"
