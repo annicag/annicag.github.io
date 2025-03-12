@@ -11,11 +11,13 @@ duration: "5 months"
 
 ## Project Overview
 A breakdown of how I improved the My 10th Step app by enhancing its social experience and refining the UI. This project focused on three key features:
-- Messaging Tab Redesign – Improved chat UI and introduced inventory sharing.
+- [Messaging Tab Redesign](#feature1) – Improved chat UI and introduced inventory sharing.
 - [Feature 2] – In Progress.
 - [Feature 3] – In Progress.
-*Goal*: To create a more engaging and user-friendly experience that fosters community and accountability.
 
+**Goal**: To create a more engaging and user-friendly experience that fosters community and accountability.
+
+## Feature 1:
 ### Messaging Tab – UI & Inventory Sharing
 #### Overview
 **Problem**: The existing chat lacked a modern UI and didn’t support inventory sharing.
@@ -23,9 +25,9 @@ A breakdown of how I improved the My 10th Step app by enhancing its social exper
 **Solution**: Redesigned the messaging interface for clarity, added real-time indicators, and introduced a feature for users to share their inventory in group chats.
 
 **Highlights**:
-✅ Clean, intuitive chat layout.
-✅ Real-time messaging enhancements.
-✅ Secure inventory-sharing within groups.
+- ✅ Clean, intuitive chat layout.
+- ✅ Real-time messaging enhancements.
+- ✅ Secure inventory-sharing within groups.
 
 #### The Process
 
@@ -38,14 +40,20 @@ TBD
 
 
 **First Iteration Prototype**
+In this part we focused on refining the interface and visuals for the chat, and the main flow for our feature. From here it was clear that we needed a reliable way for a user to view their recent inventories - there could be thousands of inventories for long-term users of the app. Thus we needed a way to search, filter, and select an inventory.
 ![Prototype](/10step_draft1.png)
 
 
 **Second Iteration Prototype**
+We narrowed down the inventory filtering as follows:
+- User's are likely going to want to share a recently added inventory, so the menu will open up showing inventories in the order of most recently added, up to a couple of days.
+- Otherwise, User's may want to find a specific inventory. They may want to search by date, keyword, or other filters, which we explore in the following prototypes.
 ![Prototype](/10step_figma1.png)
 ![Prototype](/10step_figma2.png)
 ![Prototype](/10step_figma3.png)
 
 
 **Final Prototype**
-TBD
+Based on the previous iterations, we decided to use a combination of our exploration, prioritizing user experience, information hierarchy, and task flow analysis.
+
+Image TBD!
