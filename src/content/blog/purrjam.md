@@ -1,5 +1,5 @@
 ---
-title: "purrjam"
+title: "Website Design - Purrjam"
 url: "purrjam"
 description: "Designing and coding a static website for a fictional cover band, Purr Jam, to showcase their music, upcoming events, and band members."
 pubDate: "Sep 12 2029"

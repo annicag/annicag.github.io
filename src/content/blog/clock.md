@@ -1,5 +1,5 @@
 ---
-title: "clock"
+title: "Paper Clock Prototype"
 url: "clock"
 description: "Designing an intuitive interface and created a paper prototype for a digital clock with multiple features and settings."
 pubDate: "Sep 12 2029"

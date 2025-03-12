@@ -1,5 +1,5 @@
 ---
-title: "ecocam"
+title: "Product Design - Ecocam"
 url: "ecocam"
 description: "Designing a children's toy camera with an intuitive interface that promotes outdoor play, exploration, learning, and creativity through scrapbooking."
 pubDate: "Dec 10 2024"

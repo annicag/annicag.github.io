@@ -1,10 +1,10 @@
 ---
-title: "unify"
+title: "Website Design - Unify"
 url: "unify"
 description: "Designing and coding a web app that uses the Spotify API to help users find new music and connect with others based on their listening preferences."
 pubDate: "Sep 12 2029"
 heroImage: "/unify1.png"
-tags: ["UI UX","Web Design", "Misc. Coding"]
+tags: ["UI UX","Web Design", "Frontend", "Backend", "Misc. Coding"]
 roles: "UI/UX Designer, Coding Interactive elements, Brand design, Debugging, Working with database"
 duration: "2 months"
 ---
