@@ -44,6 +44,7 @@ const params = Astro.params;
           <>
             <HorizontalCard
               title={post.data.title}
+              url={post.data.url}
               img={post.data.heroImage}
               desc={post.data.description}
               url={"/blog/" + createSlug(post.data.url, post.slug)}
