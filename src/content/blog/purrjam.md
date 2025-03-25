@@ -67,6 +67,7 @@ The layout was carefully structured to prioritize clarity and ease of navigation
 ![Wireframe Concept](/purrjam_wireframe4.png)
 ![Storyboard](/purrjam_wireframe5.png)
 
+
 ## Final Interface Design
 
 ### Home Page
