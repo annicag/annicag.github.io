@@ -61,8 +61,11 @@ The layout was carefully structured to prioritize clarity and ease of navigation
 
 **Placeholder Sketches & Wireframes:**
 
-![Initial Sketch](https://via.placeholder.com/600x400?text=Initial+Sketch)
-![Wireframe Concept](https://via.placeholder.com/600x400?text=Wireframe+Concept)
+![Initial Sketch](/purrjam_wireframe1.png)
+![Wireframe Concept](/purrjam_wireframe2.png)
+![Wireframe Concept](/purrjam_wireframe3.png)
+![Wireframe Concept](/purrjam_wireframe4.png)
+![Storyboard](/purrjam_wireframe5.png)
 
 ## Final Interface Design
 
