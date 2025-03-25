@@ -9,51 +9,84 @@ roles: "UI/UX Designer, Brand design, Debugging"
 duration: "2 weeks"
 ---
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-incididunt ut labore et dolore magna aliqua. Vitae ultricies leo integer
-malesuada nunc vel risus commodo viverra. Adipiscing enim eu turpis egestas
-pretium. Euismod elementum nisi quis eleifend quam adipiscing. In hac habitasse
-platea dictumst vestibulum. Sagittis purus sit amet volutpat. Netus et malesuada
-fames ac turpis egestas. Eget magna fermentum iaculis eu non diam phasellus
-vestibulum lorem. Varius sit amet mattis vulputate enim. Habitasse platea
-dictumst quisque sagittis. Integer quis auctor elit sed vulputate mi. Dictumst
-quisque sagittis purus sit amet.
+## Project Overview
+This project involved designing and developing a website for the cover band *Purr Jam*. The objective was to create a visually engaging, responsive platform that clearly communicates the band’s unique brand identity while ensuring ease of navigation across devices. Leveraging HTML and CSS, I built a static website with a cohesive design that caters to diverse users.
 
-Morbi tristique senectus et netus. Id semper risus in hendrerit gravida rutrum
-quisque non tellus. Habitasse platea dictumst quisque sagittis purus sit amet.
-Tellus molestie nunc non blandit massa. Cursus vitae congue mauris rhoncus.
-Accumsan tortor posuere ac ut. Fringilla urna porttitor rhoncus dolor. Elit
-ullamcorper dignissim cras tincidunt lobortis. In cursus turpis massa tincidunt
-dui ut ornare lectus. Integer feugiat scelerisque varius morbi enim nunc.
-Bibendum neque egestas congue quisque egestas diam. Cras ornare arcu dui vivamus
-arcu felis bibendum. Dignissim suspendisse in est ante in nibh mauris. Sed
-tempus urna et pharetra pharetra massa massa ultricies mi.
+**Live Website:** [View the Live Site](https://annicag.github.io/cs120/project1/homepage.html)
 
-Mollis nunc sed id semper risus in. Convallis a cras semper auctor neque. Diam
-sit amet nisl suscipit. Lacus viverra vitae congue eu consequat ac felis donec.
-Egestas integer eget aliquet nibh praesent tristique magna sit amet. Eget magna
-fermentum iaculis eu non diam. In vitae turpis massa sed elementum. Tristique et
-egestas quis ipsum suspendisse ultrices. Eget lorem dolor sed viverra ipsum. Vel
-turpis nunc eget lorem dolor sed viverra. Posuere ac ut consequat semper viverra
-nam. Laoreet suspendisse interdum consectetur libero id faucibus. Diam phasellus
-vestibulum lorem sed risus ultricies tristique. Rhoncus dolor purus non enim
-praesent elementum facilisis. Ultrices tincidunt arcu non sodales neque. Tempus
-egestas sed sed risus pretium quam vulputate. Viverra suspendisse potenti nullam
-ac tortor vitae purus faucibus ornare. Fringilla urna porttitor rhoncus dolor
-purus non. Amet dictum sit amet justo donec enim.
+**Key Objectives:**
+- Establish a consistent and unique visual identity.
+- Enhance user engagement with clear calls-to-action and accessible contact information.
+- Ensure responsiveness across various screen sizes from desktop to mobile.
 
-Mattis ullamcorper velit sed ullamcorper morbi tincidunt. Tortor posuere ac ut
-consequat semper viverra. Tellus mauris a diam maecenas sed enim ut sem viverra.
-Venenatis urna cursus eget nunc scelerisque viverra mauris in. Arcu ac tortor
-dignissim convallis aenean et tortor at. Curabitur gravida arcu ac tortor
-dignissim convallis aenean et tortor. Egestas tellus rutrum tellus pellentesque
-eu. Fusce ut placerat orci nulla pellentesque dignissim enim sit amet. Ut enim
-blandit volutpat maecenas volutpat blandit aliquam etiam. Id donec ultrices
-tincidunt arcu. Id cursus metus aliquam eleifend mi.
+## Design Process
 
-Tempus quam pellentesque nec nam aliquam sem. Risus at ultrices mi tempus
-imperdiet. Id porta nibh venenatis cras sed felis eget velit. Ipsum a arcu
-cursus vitae. Facilisis magna etiam tempor orci eu lobortis elementum. Tincidunt
-dui ut ornare lectus sit. Quisque non tellus orci ac. Blandit libero volutpat
-sed cras. Nec tincidunt praesent semper feugiat nibh sed pulvinar proin gravida.
-Egestas integer eget aliquet nibh praesent tristique magna.
+### Brand & Color Development
+I developed a color palette that reflects the energy of a live cover band performance:
+- **Dark Base:** `#121212`
+- **Accent:** `#E2E43D`
+- **Light Tone:** `#EBEBE6`
+- **Secondary Dark:** `#313131`
+
+### User Personas
+To create a user-centric design, I defined key personas to understand the needs and frustrations of the audience:
+
+#### Fanatic Fan Frankie
+- **Age:** 33  
+- **Location:** Suburban New Jersey  
+- **Occupation:** Retail Manager  
+- **Goals:** Stay updated on band events and quickly access contact details and social media links.  
+- **Frustrations:** Disconnected websites without newsletter signups or easily accessible contact info.
+
+#### Concert-Goer Chris
+- **Age:** 27  
+- **Location:** Dallas, Texas  
+- **Occupation:** Graphic Designer  
+- **Goals:** Find upcoming concert dates and venues with ease.  
+- **Frustrations:** Cluttered designs and non-mobile friendly interfaces.
+
+#### Event Organizer Erin
+- **Age:** 45  
+- **Location:** Brooklyn, New York  
+- **Occupation:** Event Planner  
+- **Goals:** Quickly access band background, contact, and booking information.  
+- **Frustrations:** Overly artistic designs that obscure essential details.
+
+### Information Architecture & Wireframing
+The layout was carefully structured to prioritize clarity and ease of navigation:
+- **Home Page:** Features a central call-to-action and a minimalist design to draw users’ attention.
+- **Contact Page:** Prominently displays the newsletter sign-up, social media links, and essential contact details.
+- **About Page:** Provides background information on the band, their style, and their journey.
+- **Events Page:** Lists upcoming shows, venues, and special events with clear, easy-to-read details.
+
+**Placeholder Sketches & Wireframes:**
+
+![Initial Sketch](https://via.placeholder.com/600x400?text=Initial+Sketch)
+![Wireframe Concept](https://via.placeholder.com/600x400?text=Wireframe+Concept)
+
+## Final Interface Design
+
+### Home Page
+- **Features:**  
+  - Clean and simple interface that encourages user interaction.
+  - A centered call-to-action to drive engagement.
+
+### Contact Page
+- **Features:**  
+  - Integrated newsletter sign-up form.
+  - Clearly displayed social media links and contact details for immediate access.
+
+### About Page
+- **Features:**  
+  - Detailed background information about *Purr Jam*.
+  - Visual elements that capture the band’s history and style.
+  - A narrative that connects visitors with the band’s journey and artistic vision.
+
+### Events Page
+- **Features:**  
+  - An organized list of upcoming shows and events.
+  - Easy-to-navigate schedule with dates, venues, and additional details.
+  - Visual cues and filters to help users quickly find relevant event information.
+
+## Conclusions
+This project highlights my ability to combine strong branding with functional design. By developing detailed user personas, creating an effective color scheme, and structuring a responsive layout that includes dedicated pages for home, contact, about, and events, I successfully delivered a website that not only meets technical requirements but also provides an engaging and accessible user experience. This experience solidified my commitment to user-centric design and responsive web development.
