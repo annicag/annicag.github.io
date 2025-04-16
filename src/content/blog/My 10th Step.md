@@ -5,17 +5,80 @@ description: "A revamp of the My 10th Step app, focusing on enhanced social feat
 pubDate: "Mar 12 2025"
 heroImage: "/10step_figma2.png"
 tags: ["UI UX", "Product Design"]
-roles: "UI/UX Designer, Product Designer, Researcher"
+roles: "UI/UX Designer, Product Designer, UX & Product Researcher"
 duration: "5 months"
 ---
 
 ## Project Overview
-A breakdown of how I improved the My 10th Step app by enhancing its social experience and refining the UI. This project focused on three key features:
+The My Tenth Step app supports individuals in recovery by providing a structured platform for self-reflection, accountability, and community engagement, aligning with Step 10 of Alcoholics Anonymous’ 12-step program. Building on work done by a previous team, our focus was on enhancing the Squads and Stats tabs to create a more social and supportive digital experience.
+
+We delivered three prototypes aimed at improving engagement through inventory sharing, friend streaks, and group achievements, fostering connection among users. Additionally, we refined navigation and UI, streamlining features like instant commands and nudges while redesigning the stats/profile page for clarity and ease of use.
+
+This project was a response to the challenge of making recovery more interactive and accessible, addressing usability pain points and reinforcing community bonds. Through iterative design and client feedback, we ensured our solutions aligned with user needs and could be effectively implemented for long-term impact.
+
+A breakdown of how I improved the My 10th Step app by enhancing its social experience and refining the UI. This project focused on research and three key features:
+- [Research](#user-research) – Understand our users' needs
 - [Messaging Tab Redesign](#feature-1) – Improved chat UI and introduced inventory sharing.
 - [Feature 2](#feature-2) – In Progress.
 - [Feature 3](#feature-3) – In Progress.
 
 **Goal**: To create a more engaging and user-friendly experience that fosters community and accountability.
+
+**Team Collaboration:** Worked alongside developers, stakeholders, and users to enhance the My 10th Step app’s social and UI experience.
+**Key Contributions:**
+- ***UX/UI Design:*** Led the visual redesign of the messaging interface and social features.
+- ***Product Design:*** Researched user needs and stakeholder goals to align features with real-world recovery support.
+- ***Project Management:*** Coordinated feature development, ensuring smooth collaboration between design and development teams.
+- ***User Research:*** Conducted interviews, surveys, questionnaires, and usability testing to refine interactions and improve engagement.
+
+## User Research
+
+### Understanding Our Users
+
+To understand our users' needs, we conducted a survey targeting individuals involved in Alcoholics Anonymous (AA). This approach allowed us to respect the organization's anonymity while gathering meaningful insights. The survey combined quantitative and qualitative questions covering demographics, recovery progress, app usage, relapse history, and user preferences. 
+
+We distributed the survey via AA-related group chats, printed flyers with QR codes, and online forums (though Reddit limited outreach). While our sample size was modest, the responses provided valuable perspectives on different stages of recovery—especially from gender minorities and individuals early in their AA journey.
+
+Despite challenges like self-reporting bias and privacy concerns, the data revealed distinct user segments and uncovered common barriers to recovery, including "breaking old habits," "finding motivation," and "overcoming stigma."
+
+---
+
+### Key Insights
+
+- **Early-stage users** (typically female or non-binary) prioritize emotional support, community, and inclusive resources.
+- **Experienced users** (typically male) value long-term tools for maintaining motivation and growth.
+- **Relapsed users** seek non-judgmental, reflective tools and structured step-by-step support.
+- **Across all groups**, users expressed dissatisfaction with generic recovery apps, emphasizing the need for personalization, accessibility, and inclusive design.
+
+---
+
+### User Needs & Feature Requirements
+
+| Requirement               | Purpose                                                                 | Priority |
+|---------------------------|-------------------------------------------------------------------------|----------|
+| Personal Journaling Space | Enables emotional processing and daily reflection.                      | High     |
+| Step-specific Guidance     | Offers tailored content based on recovery progress.                     | High     |
+| Inclusive Spiritual Support| Avoids overly religious content to respect diverse beliefs.             | Medium   |
+| Motivational Check-ins     | Provides encouragement and accountability between meetings.             | Medium   |
+| Community Support Tools    | Fosters authentic, inclusive peer connections.                          | High     |
+
+---
+
+### Personas
+
+**Emily – Woman AA Newcomer**  
+Struggles with isolation and seeks community. Needs emotionally supportive and inclusive tools.
+
+**Perry – Experienced Male AA Member**  
+Focused on sustaining long-term growth. Needs features that balance structure with flexibility.
+
+**Monica – Nonbinary, Recently Relapsed**  
+Seeks identity-affirming guidance and recovery support that avoids judgment and builds emotional resilience.
+
+**Alex – Male Newcomer, No Relapse**  
+Early in recovery and looking for motivation, structure, and consistent encouragement to continue AA steps.
+
+---
 
 ## Feature 1
 #### Overview
