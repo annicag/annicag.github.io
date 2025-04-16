@@ -12,6 +12,8 @@ duration: "5 months"
 ## Project Overview
 The My Tenth Step app supports individuals in recovery by providing a structured platform for self-reflection, accountability, and community engagement, aligning with Step 10 of Alcoholics Anonymous’ 12-step program. Building on work done by a previous team, our focus was on enhancing the Squads and Stats tabs to create a more social and supportive digital experience.
 
+**Goal**: To create a more engaging and user-friendly experience that fosters community and accountability.
+
 We delivered three prototypes aimed at improving engagement through inventory sharing, friend streaks, and group achievements, fostering connection among users. Additionally, we refined navigation and UI, streamlining features like instant commands and nudges while redesigning the stats/profile page for clarity and ease of use.
 
 This project was a response to the challenge of making recovery more interactive and accessible, addressing usability pain points and reinforcing community bonds. Through iterative design and client feedback, we ensured our solutions aligned with user needs and could be effectively implemented for long-term impact.
@@ -22,7 +24,6 @@ A breakdown of how I improved the My 10th Step app by enhancing its social exper
 - [Feature 2](#feature-2) – In Progress.
 - [Feature 3](#feature-3) – In Progress.
 
-**Goal**: To create a more engaging and user-friendly experience that fosters community and accountability.
 
 **Team Collaboration:** Worked alongside developers, stakeholders, and users to enhance the My 10th Step app’s social and UI experience.
 **Key Contributions:**
@@ -61,7 +62,6 @@ Despite challenges like self-reporting bias and privacy concerns, the data revea
 | Inclusive Spiritual Support| Avoids overly religious content to respect diverse beliefs.             | Medium   |
 | Motivational Check-ins     | Provides encouragement and accountability between meetings.             | Medium   |
 | Community Support Tools    | Fosters authentic, inclusive peer connections.                          | High     |
-
 ---
 
 ### Personas

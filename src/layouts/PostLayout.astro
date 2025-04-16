@@ -14,7 +14,7 @@ import { Image } from "astro:assets";
 <meta name='robots' content='noindex,nofollow' />
 <BaseLayout title={title} description={description} image={heroImage} ogType="article">
   <main class="md:flex md:justify-center">
-    <article class="prose prose-lg max-w-[750px] prose-img:mx-auto">
+    <article class="prose prose-lg max-w-4xl prose-img:mx-auto px-4">
       {heroImage && <Image width={750} height={422} format="webp" src={heroImage} alt={title} class="w-full mb-6" />}
       <h1 class="title my-2 text-4xl font-bold">{title}</h1>
       {description}
@@ -29,9 +29,9 @@ import { Image } from "astro:assets";
           ))
       }
       <br>
-      <b>Duration: </b> {duration}  {/* Displaying the duration */}
+      <b>Duration: </b> {duration}
       <br>
-      <b>Roles: </b> {roles}  {/* Displaying the roles */}
+      <b>Roles: </b> {roles}
       <div class="divider my-2"></div>
       <slot />
       <div class="mt-8">
