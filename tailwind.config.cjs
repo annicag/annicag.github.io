@@ -40,8 +40,9 @@ module.exports = {
 	  },
 	],
 	daisyui: {
-	  themes: true,
-	  darkTheme: 'halloween',
+	  themes: light --default, dark --prefersdark;
+	  themes: light --default;
+	  name: "silk";
 	  logs: false,
 	},
   }

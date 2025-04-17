@@ -26,6 +26,7 @@ A breakdown of how I improved the My 10th Step app by enhancing its social exper
 
 
 **Team Collaboration:** Worked alongside developers, stakeholders, and users to enhance the My 10th Step app’s social and UI experience.
+
 **Key Contributions:**
 - ***UX/UI Design:*** Led the visual redesign of the messaging interface and social features.
 - ***Product Design:*** Researched user needs and stakeholder goals to align features with real-world recovery support.
