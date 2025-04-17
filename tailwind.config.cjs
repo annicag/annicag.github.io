@@ -41,7 +41,6 @@ module.exports = {
 	],
 	daisyui: {
 	  themes: true,
-	  name: 'lemondade',
 	  darkTheme: 'halloween',
 	  logs: false,
 	},
