@@ -1,59 +1,93 @@
 ---
-title: "wordle"
+title: "Wordle UX & Web Development Case Study"
 url: "wordle"
-description: "Coding working Wordle game in HTML, CSS, and JavaScript, with a word bank, color-coded feedback, and a win/lose state."
-pubDate: "Sep 12 2029"
-heroImage: "/post_img.webp"
-tags: ["Misc. Coding"]
-roles: "Coding Interactive elements, Debugging"
-duration: "1 month"
+description: "A fully interactive Wordle-style web application designed with intuitive UI and responsive gameplay."
+pubDate: "July 2024"
+heroImage: "/wordle_banner.png"
+tags: ["Game Development", "UI/UX", "JavaScript"]
+roles: "UX Designer, Frontend Developer"
+duration: "4 weeks"
 ---
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-incididunt ut labore et dolore magna aliqua. Vitae ultricies leo integer
-malesuada nunc vel risus commodo viverra. Adipiscing enim eu turpis egestas
-pretium. Euismod elementum nisi quis eleifend quam adipiscing. In hac habitasse
-platea dictumst vestibulum. Sagittis purus sit amet volutpat. Netus et malesuada
-fames ac turpis egestas. Eget magna fermentum iaculis eu non diam phasellus
-vestibulum lorem. Varius sit amet mattis vulputate enim. Habitasse platea
-dictumst quisque sagittis. Integer quis auctor elit sed vulputate mi. Dictumst
-quisque sagittis purus sit amet.
+## Project Overview
+I designed and developed a **fully interactive Wordle-inspired web application**, implementing smooth user interactions and responsive gameplay mechanics.
 
-Morbi tristique senectus et netus. Id semper risus in hendrerit gravida rutrum
-quisque non tellus. Habitasse platea dictumst quisque sagittis purus sit amet.
-Tellus molestie nunc non blandit massa. Cursus vitae congue mauris rhoncus.
-Accumsan tortor posuere ac ut. Fringilla urna porttitor rhoncus dolor. Elit
-ullamcorper dignissim cras tincidunt lobortis. In cursus turpis massa tincidunt
-dui ut ornare lectus. Integer feugiat scelerisque varius morbi enim nunc.
-Bibendum neque egestas congue quisque egestas diam. Cras ornare arcu dui vivamus
-arcu felis bibendum. Dignissim suspendisse in est ante in nibh mauris. Sed
-tempus urna et pharetra pharetra massa massa ultricies mi.
+**Goal**: Create an **engaging word puzzle game** that mirrors the classic Wordle experience while improving user experience through a clean UI and intuitive feedback system.
 
-Mollis nunc sed id semper risus in. Convallis a cras semper auctor neque. Diam
-sit amet nisl suscipit. Lacus viverra vitae congue eu consequat ac felis donec.
-Egestas integer eget aliquet nibh praesent tristique magna sit amet. Eget magna
-fermentum iaculis eu non diam. In vitae turpis massa sed elementum. Tristique et
-egestas quis ipsum suspendisse ultrices. Eget lorem dolor sed viverra ipsum. Vel
-turpis nunc eget lorem dolor sed viverra. Posuere ac ut consequat semper viverra
-nam. Laoreet suspendisse interdum consectetur libero id faucibus. Diam phasellus
-vestibulum lorem sed risus ultricies tristique. Rhoncus dolor purus non enim
-praesent elementum facilisis. Ultrices tincidunt arcu non sodales neque. Tempus
-egestas sed sed risus pretium quam vulputate. Viverra suspendisse potenti nullam
-ac tortor vitae purus faucibus ornare. Fringilla urna porttitor rhoncus dolor
-purus non. Amet dictum sit amet justo donec enim.
+🔗 **Live Project:** [Play Wordle](https://annicag.github.io/cs120/project2/wordle.html)
 
-Mattis ullamcorper velit sed ullamcorper morbi tincidunt. Tortor posuere ac ut
-consequat semper viverra. Tellus mauris a diam maecenas sed enim ut sem viverra.
-Venenatis urna cursus eget nunc scelerisque viverra mauris in. Arcu ac tortor
-dignissim convallis aenean et tortor at. Curabitur gravida arcu ac tortor
-dignissim convallis aenean et tortor. Egestas tellus rutrum tellus pellentesque
-eu. Fusce ut placerat orci nulla pellentesque dignissim enim sit amet. Ut enim
-blandit volutpat maecenas volutpat blandit aliquam etiam. Id donec ultrices
-tincidunt arcu. Id cursus metus aliquam eleifend mi.
+---
 
-Tempus quam pellentesque nec nam aliquam sem. Risus at ultrices mi tempus
-imperdiet. Id porta nibh venenatis cras sed felis eget velit. Ipsum a arcu
-cursus vitae. Facilisis magna etiam tempor orci eu lobortis elementum. Tincidunt
-dui ut ornare lectus sit. Quisque non tellus orci ac. Blandit libero volutpat
-sed cras. Nec tincidunt praesent semper feugiat nibh sed pulvinar proin gravida.
-Egestas integer eget aliquet nibh praesent tristique magna.
+## Challenges & Approach
+
+### Problem
+Recreating Wordle from scratch required **balancing UI simplicity with robust functionality**, ensuring a frictionless user experience.
+
+### Solution
+A **streamlined, accessible, and responsive** word-guessing interface with **clear visual feedback** and dynamic interactions.
+
+### My Approach
+- 🎨 **UI Design:** Crafted a clear, intuitive interface prioritizing readability and engagement.
+- ⚡ **Responsive Interactions:** Implemented **real-time feedback** on letter accuracy via color cues.
+- 🔁 **Efficient Game Logic:** Designed a **dynamic word validation system** using arrays and JavaScript objects.
+
+---
+
+## Features & Implementation
+
+✅ **Dynamic Word Validation** – Users get six attempts to guess a randomly selected word.  
+✅ **Visual Feedback System** – Colors indicate letter correctness (✅green = correct, 🟡gold = misplaced, ⚫gray = absent).  
+✅ **Interactive Guessing Mechanism** – Input field ensures proper word length and validity.  
+✅ **API Integration** – Retrieves randomized words dynamically for an engaging challenge.  
+✅ **Mobile-Friendly Design** – Fully responsive gameplay down to **600px screen width**.  
+
+🔗 **Try the game:** [Wordle Project](https://annicag.github.io/cs120/project2/wordle.html)
+
+---
+
+## My Contributions
+- **Game Logic Development:** Created **custom word validation** and **dynamic UI feedback**.
+- **UX Design & Interaction:** Enhanced player engagement with **fluid animations** and **real-time indicators**.
+- **Frontend Engineering:** Used **HTML, CSS, JavaScript**, and **event-driven programming** for seamless execution.
+- **API Implementation:** Integrated a **word dictionary API** to fetch real-time answers.
+
+---
+
+## User-Centric Design & Gameplay
+
+### UI/UX Enhancements:
+To ensure **clarity and accessibility**, I refined the layout with **structured grid formatting**, **contrast-based color feedback**, and **intuitive keyboard interactions**.
+
+🎯 **Iterative Design Process** – Focused on **user experience through multiple prototype versions**.
+
+📌 **Key Considerations:** Clean UI, subtle animations, accessible color cues.
+
+![Wireframe](/wordle_wireframe1.png)
+![Wireframe](/wordle_wireframe2.png)
+
+---
+
+## Final Prototype
+
+The final version incorporates **polished game mechanics, enhanced usability, and engaging UI interactions**.  
+
+![Final UI](/wordle_final_ui.png)
+
+🔗 **Live Project:** [Play Wordle](https://annicag.github.io/cs120/project2/wordle.html)
+
+🎯 **Outcome:** A **smooth, intuitive Wordle-style game** that enhances **usability while maintaining challenge and fun**.
+
+---
+
+## Takeaways & Impact
+🔹 Developed an **interactive word game** from concept to completion.  
+🔹 Improved **user engagement** through **clear feedback and intuitive UI**.  
+🔹 Strengthened **JavaScript and API integration** skills in a real-world application.  
+
+---
+
+## Final Thoughts
+This project was a deep dive into **UI/UX for web-based games**, reinforcing my approach to designing accessible, engaging, and **interactive experiences**. 
+
+Moving forward, I’d love to expand upon this with **multiplayer functionality** and **personalized difficulty settings** for diverse user engagement.
+
