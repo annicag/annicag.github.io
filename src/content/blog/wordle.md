@@ -71,7 +71,7 @@ To ensure **clarity and accessibility**, I refined the layout with **structured 
 
 The final version incorporates **polished game mechanics, enhanced usability, and engaging UI interactions**.  
 
-![Final UI](/wordle_final_ui.png)
+![Final UI](/wordle_1.png)
 
 🔗 **Live Project:** [Play Wordle](https://annicag.github.io/cs120/project2/wordle.html)
 
