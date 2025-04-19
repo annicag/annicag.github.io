@@ -33,6 +33,20 @@ A breakdown of how I improved the My 10th Step app by enhancing its social exper
 - ***Project Management:*** Coordinated feature development, ensuring smooth collaboration between design and development teams.
 - ***User Research:*** Conducted interviews, surveys, questionnaires, and usability testing to refine interactions and improve engagement.
 
+## Maintaining Brand Identity & Intuitive Interface
+
+Throughout the redesign process, we prioritized creating a clean, intuitive user interface that respected the existing brand identity and fostered trust with users. Given the sensitive and personal nature of the **My 10th Step** app, consistency and familiarity were essential to providing a supportive user experience.
+
+We utilized Google's **Material Design 3 (M3)** system and its Figma toolkit to ensure our design choices aligned seamlessly with industry standards, accessibility requirements, and the app’s current visual language. Material Design provided robust guidelines for clear visual hierarchies, intuitive navigation, and accessible interactions, significantly reducing cognitive load and enhancing usability.
+
+**Key Considerations:**
+- ✅ **Brand Consistency:** Colors, typography, and interaction patterns closely matched existing brand guidelines.
+- ✅ **Google Material Design 3:** Leveraged standardized components, ensuring consistency and familiarity across all user interactions.
+- ✅ **Accessibility and Clarity:** Ensured adequate contrast, logical information flow, and intuitive navigation to support users in their recovery journey.
+
+Aligning closely with existing brand elements and the Material Design system was critical to building user trust, promoting engagement, and effectively supporting users navigating complex emotional processes within the app.
+
+
 ## User Research
 
 ### Understanding Our Users

@@ -17,7 +17,7 @@ The goal of this project was to improve the usability of the savings tab in the 
 ## Quick Links
 - [Research](#research)
 - [Design Process](#design-process)
-  - [Incremental Updates](#incremental-updates)
+  - [Design Modification](#design-modification)
   - [Innovative Redesign](#innovative-redesign)
 
 ---
@@ -69,12 +69,31 @@ I explored two distinct design solutions:
 
 ### Design Modification
 
-![Design Modification](/cvs_modify.png)
+![Design Annotated](/cvs_investigate.png)
 
 #### Improvements
 - Simplified navigation by reorganizing key actions.
 - Reduced redundant elements for a cleaner, less cluttered layout.
 - Enhanced readability by adjusting text hierarchy and spacing.
+
+<table>
+  <tr>
+    <th style="text-align:center;">Before</th>
+    <th style="text-align:center;">After</th>
+  </tr>
+  <tr>
+    <td style="text-align:center;">
+      <div style="height:800px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
+        <img src="/cvs_modify2.png" alt="Before Modification" style="height:100%; width:auto;"/>
+      </div>
+    </td>
+    <td style="text-align:center;">
+      <div style="height:800px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
+        <img src="/cvs_modify1.png" alt="After Modification" style="height:100%; width:auto;"/>
+      </div>
+    </td>
+  </tr>
+</table>
 
 ### Innovative Redesign
 #### Ideation
