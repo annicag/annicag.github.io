@@ -1,0 +1,11 @@
+---
+const { quote, author } = Astro.props;
+---
+<figure class="max-w-xl mx-auto mb-6">
+  <blockquote class="italic text-lg text-center leading-relaxed">
+    “{quote}”
+  </blockquote>
+  <figcaption class="mt-4 text-right font-medium">
+    {author}
+  </figcaption>
+</figure>

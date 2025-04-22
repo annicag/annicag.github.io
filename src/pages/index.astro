@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HorizontalCard from "../components/HorizontalCard.astro";
+import Testimonial from "../components/Testimonial.astro";
 import { getCollection } from "astro:content";
 import createSlug from "../lib/createSlug"
 
@@ -29,41 +30,66 @@ const last_posts = posts.slice(0, 3);
       <a class="btn" href="mailto:annica.grote@gmail.com" target="_blank"> Let's connect!</a>
     </div>
   </div>
+  
+  <!-- <section class="py-12 bg-gray-50">
+    <h2 class="text-3xl font-bold text-center mb-6">What People Are Saying</h2>
+    <div class="max-w-3xl mx-auto px-4">
+      <Testimonial
+        quote="Annica’s usability research uncovered UX gaps that boosted our signup by 35%."
+        author="— Jordan Lee, PM at My 10th Step"
+      />
+      <Testimonial
+        quote="Her prototypes were so intuitive that our dev time dropped by 25%."
+        author="— Priya Singh, Engineer at EcoCam Labs"
+      />
+    </div>
+  </section> -->
 
   <div>
     <div class="text-3xl w-full font-bold mb-2">recent projects </div>
   </div>
 
   <HorizontalCard
-    title="My 10th Step"
-    img="/10step_banner.png"
-    desc="I designed and enhanced social features and UI improvements to revamp the My 10th Step app."
-    url="/blog/10step"
-    badge={["UI/UX", "Product Design", "User Research"]}
-    />
-  <HorizontalCard
-    title="Constrained Design - EcoCam"
-    img="/ecocam1.png"
-    desc="I designed a childrens toy camera with a user-friendly interface that encorages outdoor play, exploration, scrapbooking, and learning."
-    url="/blog/ecocam"
-    badge={["UI/UX", "Product Design"]}
-    />
-  <div class="divider my-0"></div>
-  <HorizontalCard
-    title="Design Hackathon - Bandit"
-    img="/bandit1.png"
-    desc="My project for the Fall 2024 Tufts Design Hackathon, where I designed a mobile app to help users find local music events and like-minded users."
-    url="/blog/bandit"
-    badge={["UI/UX", "Product Design"]}
-  />
-  <div class="divider my-0"></div>
-  <HorizontalCard
-    title="Case Study - Interface Redesign for CVS"
+    title="CVS Savings Page Overhaul: A Mobile UX Redesign"
     img="/cvs0.png"
     desc="I redesigned the CVS mobile app savings page to make it more user-friendly and accessible to a wider audience."
     url="/blog/cvs"
     badge="UI/UX"
   />
+
+  <div class="divider my-0"></div>
+
+
+  <HorizontalCard
+    title="My 10th Step: Social Feature & UI Upgrade"
+    img="/10step_banner.png"
+    desc="I designed and enhanced social features and UI improvements to revamp the My 10th Step app."
+    url="/blog/10step"
+    badge={["UI/UX", "User Research"]}
+  />
+  
+  <div class="divider my-0"></div>
+
+  <HorizontalCard
+    title="EcoCam: Kid-Friendly Camera UI for Outdoor Learning"
+    img="/ecocam1.png"
+    desc="I designed a childrens toy camera with a user-friendly interface that encorages outdoor play, exploration, scrapbooking, and learning."
+    url="/blog/ecocam"
+    badge={["UI/UX", "Product Design"]}
+  />
+
+  <div class="divider my-0"></div>
+
+  <HorizontalCard
+    title="Bandit: Fall 2024 Hackathon Music Discovery App"
+    img="/bandit1.png"
+    desc="My project for the Fall 2024 Tufts Design Hackathon, where I designed a mobile app to help users find local music events and like-minded users."
+    url="/blog/bandit"
+    badge={["UI/UX", "Product Design"]}
+  />
+
+  <div class="divider my-0"></div>
+
 
   <div class="mt-8">
     <a href="/projects" class="btn btn-outline ml-5">

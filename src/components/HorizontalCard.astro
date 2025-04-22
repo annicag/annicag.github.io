@@ -3,49 +3,46 @@ const { title, img, desc, url, badge, tags, target = "_self" } = Astro.props;
 import { Image } from "astro:assets";
 const tag_url = url.split("/").slice(0, -1).join("/") + "/tag";
 ---
-
 <div
   class="rounded-lg bg-base-100 hover:shadow-xl transition ease-in-out hover:scale-[102%]"
 >
   <a href={url} target={target}>
     <div class="hero-content flex-col md:flex-row">
-      {
-        img && (
-          <Image
-            src={img}
-            width={750}
-            height={422}
-            format="webp"
-            alt={title}
-            class="max-w-full md:max-w-[13rem] rounded-lg"
-          />
-        )
-      }
+      {img && (
+        <Image
+          src={img}
+          width={750}
+          height={422}
+          format="webp"
+          alt={title}
+          class="max-w-full md:max-w-[13rem] rounded-lg"
+        />
+      )}
       <div class="grow w-full">
-        <h1 class="text-xl font-bold">
-          {title}
-          {
-            badge && Array.isArray(badge) ? (
-              badge.map((b) => (
-                <div class="badge badge-secondary mx-2" key={b}>
-                  {b}
-                </div>
-              ))
-            ) : (
-              badge && <div class="badge badge-secondary mx-2">{badge}</div>
-            )
-          }
-        </h1>
+        <!-- Title only -->
+        <h1 class="text-xl font-bold">{title}</h1>
+        
+        <!-- Badges on their own line -->
+        {badge && (
+          <div class="mt-2 flex flex-wrap space-x-2">
+            {Array.isArray(badge)
+              ? badge.map((b) => (
+                  <div class="badge badge-secondary" key={b}>
+                    {b}
+                  </div>
+                ))
+              : <div class="badge badge-secondary">{badge}</div>
+            }
+          </div>
+        )}
+        
         <p class="py-1 text-1xl">{desc}</p>
         <div class="card-actions justify-end">
-          {
-            tags &&
-              tags.map((tag) => (
-                <a href={`${tag_url}/${tag}`} class="badge badge-outline">
-                  {tag}
-                </a>
-              ))
-          }
+          {tags && tags.map((tag) => (
+            <a href={`${tag_url}/${tag}`} class="badge badge-outline">
+              {tag}
+            </a>
+          ))}
         </div>
       </div>
     </div>
