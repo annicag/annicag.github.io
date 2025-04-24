@@ -13,6 +13,7 @@ module.exports = {
 	},
 	plugins: [
 	  require('@tailwindcss/typography'),
+	  require('@tailwindcss/aspect-ratio'),
 	  require('daisyui'),
 	  function ({ addComponents }) {
 		// Create custom font utilities for text-3xl, text-4xl, and text-5xl

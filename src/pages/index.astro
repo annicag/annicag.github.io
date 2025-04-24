@@ -6,60 +6,56 @@ import { getCollection } from "astro:content";
 import createSlug from "../lib/createSlug"
 
 const posts = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-
 const last_posts = posts.slice(0, 3);
 ---
 
 <BaseLayout sideBarActiveItemID="home">
-  <div class="pb-12 mt-5">
-    <!-- <div class="text-xl py-1">Hello! 👋</div> -->
-    <!-- <div class="text-5xl font-bold">hello!</div> --> 
-    <br> <div class="text-5xl font-bold">annica grote</div> <br><br>
-    <div class="text-3xl font-bold py-3">product designer, ux researcher, programmer</div><br>
+  <div class="pb-12 mt-5 text-center">
+    <br>
+    <br>
+    <br>
+    <div class="text-6xl font-bold">annica grote</div>
+    <br><br>
+    <div class="text-3xl font-bold py-3">product designer, ux researcher, programmer</div>
+    <br>
     <div class="py-2">
-      <text class="text-lg">
-        <ul style="list-style-type: none; padding-left: 0; line-height: 1.8;">
-          <li>based in boston & new york</li>
-          <li>engineering psychology & computer science & studio art @ Tufts</li>
-          <li>interested in equitable, intuitive, innovative, and visually compelling design</li>
-          <li>currently exploring art, tech, and everything in between</li>
-        </ul>        
-      </text>
+      <ul style="list-style-type: none; padding-left: 0; line-height: 1.8;">
+        <li>based in boston & new york</li>
+        <li>engineering psychology & computer science & studio art @ Tufts</li>
+        <li>interested in equitable, intuitive, innovative, and visually compelling design</li>
+        <li>currently exploring art, tech, and everything in between</li>
+      </ul>        
     </div>
     <div class="mt-8">
       <a class="btn" href="mailto:annica.grote@gmail.com" target="_blank"> Let's connect!</a>
     </div>
+
+    <!-- ↓↓↓ Interactive arrow ↓↓↓ -->
+    <div class="mt-12">
+      <a href="#projects" class="block text-primary text-4xl animate-bounce">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M19 9l-7 7-7-7" />
+        </svg>
+      </a>
+    </div>
   </div>
   
-  <!-- <section class="py-12 bg-gray-50">
-    <h2 class="text-3xl font-bold text-center mb-6">What People Are Saying</h2>
-    <div class="max-w-3xl mx-auto px-4">
-      <Testimonial
-        quote="Annica’s usability research uncovered UX gaps that boosted our signup by 35%."
-        author="— Jordan Lee, PM at My 10th Step"
-      />
-      <Testimonial
-        quote="Her prototypes were so intuitive that our dev time dropped by 25%."
-        author="— Priya Singh, Engineer at EcoCam Labs"
-      />
-    </div>
-  </section> -->
-
-  <div>
+  <!-- your original “recent projects” heading and cards -->
+  <div id="projects">
     <div class="text-3xl w-full font-bold mb-2">recent projects </div>
   </div>
 
+  <br>
   <HorizontalCard
     title="CVS Savings Page Overhaul: A Mobile UX Redesign"
-    img="/cvs0.png"
+    img="/cvs_banner_new.png"
     desc="I redesigned the CVS mobile app savings page to make it more user-friendly and accessible to a wider audience."
     url="/blog/cvs"
     badge="UI/UX"
   />
 
-  <div class="divider my-0"></div>
-
-
+  <br>
   <HorizontalCard
     title="My 10th Step: Social Feature & UI Upgrade"
     img="/10step_banner.png"
@@ -67,19 +63,17 @@ const last_posts = posts.slice(0, 3);
     url="/blog/10step"
     badge={["UI/UX", "User Research"]}
   />
-  
-  <div class="divider my-0"></div>
 
+  <br>
   <HorizontalCard
     title="EcoCam: Kid-Friendly Camera UI for Outdoor Learning"
     img="/ecocam1.png"
-    desc="I designed a childrens toy camera with a user-friendly interface that encorages outdoor play, exploration, scrapbooking, and learning."
+    desc="I designed a childrens toy camera with a user-friendly interface that encourages outdoor play, exploration, scrapbooking, and learning."
     url="/blog/ecocam"
     badge={["UI/UX", "Product Design"]}
   />
 
-  <div class="divider my-0"></div>
-
+  <br>
   <HorizontalCard
     title="Bandit: Fall 2024 Hackathon Music Discovery App"
     img="/bandit1.png"
@@ -88,33 +82,30 @@ const last_posts = posts.slice(0, 3);
     badge={["UI/UX", "Product Design"]}
   />
 
-  <div class="divider my-0"></div>
-
-
+  <br>
   <div class="mt-8">
-    <a href="/projects" class="btn btn-outline ml-5">
-      See more projects
-    </a>
+    <a href="/projects" class="btn btn-outline ml-5">See more projects</a>
   </div>
 
-<!-- 
-  <div>
-    <div class="text-3xl w-full font-bold mb-5 mt-10">Latest from blog</div>
-  </div>
+  <!--
+    <div>
+      <div class="text-3xl w-full font-bold mb-5 mt-10">Latest from blog</div>
+    </div>
 
-  {
-    last_posts.map((post) => (
-      <>
-        <HorizontalCard
-          title={post.data.title}
-          img={post.data.heroImage}
-          desc={post.data.description}
-          url={"/blog/" + createSlug(post.data.title, post.slug)}
-          target="_self"
-          badge={post.data.badge}
-        />
-        <div class="divider my-0" />
-      </>
-    ))
-  } -->
+    {
+      last_posts.map((post) => (
+        <>
+          <HorizontalCard
+            title={post.data.title}
+            img={post.data.heroImage}
+            desc={post.data.description}
+            url={"/blog/" + createSlug(post.data.title, post.slug)}
+            target="_self"
+            badge={post.data.badge}
+          />
+          <div class="divider my-0" />
+        </>
+      ))
+    }
+  -->
 </BaseLayout>
