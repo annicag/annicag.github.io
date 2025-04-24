@@ -45,10 +45,20 @@ const tag_url = url.split("/").slice(0, -1).join("/") + "/tag";
       </div>
     )}
 
-    <h2 class="text-xl md:text-2xl font-bold text-gray-900 group-hover:text-primary transition-colors">
+    <h2
+      class="
+        text-xl md:text-2xl font-bold text-gray-900
+        transition-all
+        decoration-2 underline-offset-4
+        decoration-transparent
+        group-hover:underline
+        group-hover:decoration-accent
+      "
+    >
       {title}
     </h2>
-    <p class="text-base text-gray-700 line-clamp-4 group-hover:text-primary transition-colors">
+
+    <p class="text-base text-gray-700 line-clamp-4">
       {desc}
     </p>
 

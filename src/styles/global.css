@@ -1,3 +1,74 @@
 .time-line-container>div:last-child .education__time>.education__line {
     display: none;
 }
+.carousel-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;    /* adjust as needed */
+    margin: 0 auto;
+  }
+
+  .carousel-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* hide scrollbar */
+  .carousel-track::-webkit-scrollbar { display: none; }
+  .carousel-track { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .carousel-track img {
+    flex: 0 0 auto;
+    scroll-snap-align: center;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    display: block;
+  }
+
+  .carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.8);
+    border: none;
+    font-size: 2rem;
+    line-height: 1;
+    padding: 0.2rem 0.5rem;
+    cursor: pointer;
+    z-index: 10;
+  }
+  .carousel-arrow.prev { left: 0.5rem; }
+  .carousel-arrow.next { right: 0.5rem; }
+
+  .carousel-dots {
+    text-align: center;
+    margin-top: 0.5rem;
+  }
+  .carousel-dots .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin: 0 5px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .carousel-dots .dot.active {
+    background: rgba(0,0,0,0.8);
+  }
+
+  @tailwind base;
+  @tailwind components;
+  @tailwind utilities;
+  
+  /* Smooth scroll for same-page anchors */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* your other custom rules… */
+  

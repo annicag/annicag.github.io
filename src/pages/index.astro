@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HorizontalCard from "../components/HorizontalCard.astro";
+import Card from "../components/Card.astro";
 import Testimonial from "../components/Testimonial.astro";
 import { getCollection } from "astro:content";
 import createSlug from "../lib/createSlug"
@@ -10,13 +11,12 @@ const last_posts = posts.slice(0, 3);
 ---
 
 <BaseLayout sideBarActiveItemID="home">
-  <div class="pb-12 mt-5 text-center">
-    <br>
-    <br>
-    <br>
-    <div class="text-6xl font-bold">annica grote</div>
+  <!-- Top anchor -->
+  <div id="top" class="pb-12 mt-5 text-center">
+    <br><br><br>
+    <div class="text-6xl font-bold" style="font-size: 6em;">annica grote</div>
     <br><br>
-    <div class="text-3xl font-bold py-3">product designer, ux researcher, programmer</div>
+    <div class="text-5xl font-bold py-3" style="font-size: 1.74em;">product designer, ux researcher, programmer, artist</div>
     <br>
     <div class="py-2">
       <ul style="list-style-type: none; padding-left: 0; line-height: 1.8;">
@@ -34,8 +34,7 @@ const last_posts = posts.slice(0, 3);
     <div class="mt-12">
       <a href="#projects" class="block text-primary text-4xl animate-bounce">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M19 9l-7 7-7-7" />
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
         </svg>
       </a>
     </div>
@@ -54,6 +53,7 @@ const last_posts = posts.slice(0, 3);
     url="/blog/cvs"
     badge="UI/UX"
   />
+  <br>
 
   <br>
   <HorizontalCard
@@ -63,6 +63,7 @@ const last_posts = posts.slice(0, 3);
     url="/blog/10step"
     badge={["UI/UX", "User Research"]}
   />
+  <br>
 
   <br>
   <HorizontalCard
@@ -72,6 +73,7 @@ const last_posts = posts.slice(0, 3);
     url="/blog/ecocam"
     badge={["UI/UX", "Product Design"]}
   />
+  <br>
 
   <br>
   <HorizontalCard
@@ -81,31 +83,25 @@ const last_posts = posts.slice(0, 3);
     url="/blog/bandit"
     badge={["UI/UX", "Product Design"]}
   />
+  <br>
 
   <br>
   <div class="mt-8">
     <a href="/projects" class="btn btn-outline ml-5">See more projects</a>
   </div>
 
-  <!--
-    <div>
-      <div class="text-3xl w-full font-bold mb-5 mt-10">Latest from blog</div>
-    </div>
-
-    {
-      last_posts.map((post) => (
-        <>
-          <HorizontalCard
-            title={post.data.title}
-            img={post.data.heroImage}
-            desc={post.data.description}
-            url={"/blog/" + createSlug(post.data.title, post.slug)}
-            target="_self"
-            badge={post.data.badge}
-          />
-          <div class="divider my-0" />
-        </>
-      ))
-    }
-  -->
+  <!-- Back to top -->
+  <!-- <div class="mt-12 text-center">
+    <a href="#top" class="block text-primary text-4xl animate-bounce">
+      <svg xmlns="http://www.w3.org/2000/svg"
+           class="h-10 w-10 mx-auto transform rotate-180"
+           fill="none" viewBox="0 0 24 24"
+           stroke="currentColor">
+        <path stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M19 9l-7 7-7-7" />
+      </svg>
+    </a>
+  </div> -->
 </BaseLayout>

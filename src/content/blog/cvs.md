@@ -9,12 +9,12 @@ roles: "UI/UX Researcher, UI/UX Designer"
 duration: "1 week"
 ---
 
-# Project Overview
+## Project Overview
 
-## Mission
+### Mission
 The goal of this project was to improve the usability of the savings tab in the CVS mobile rewards app. By focusing on simplifying navigation, enhancing readability, and addressing accessibility, I aimed to create a design that is intuitive and inviting while aligning with CVS’s brand identity. Recognizing that users often access the app while on the go, I prioritized a seamless, frustration-free experience that balances efficiency with enjoyment.
 
-## Quick Links
+### Quick Links
 - [Research](#research)
 - [Design Process](#design-process)
   - [Design Modification](#design-modification)
@@ -22,47 +22,128 @@ The goal of this project was to improve the usability of the savings tab in the 
 
 ---
 
-# Research
+## Research
 
-## User Research & Key Insights
+### User Research & Key Insights
 
-### Methodologies
+#### Methodologies
 - User interviews
 - Online surveys
 - Usability testing sessions
 
-### Key Findings
+#### Key Findings
 1. **Navigation Confusion:** Users found it challenging to locate key features.
 2. **Outdated Visuals:** The design felt cluttered and visually overwhelming.
 3. **Inefficient Task Completion:** Core tasks, such as accessing deals, took longer than expected.
 
-### Core Insight
+#### Core Insight
 Many users access the app while at CVS stores and in a rush. The savings tab's dense and text-heavy layout hindered quick task completion, leading to frustration. To address this, I identified that:
 - Essential actions should be clear and immediately accessible.
 - The interface needed decluttering to streamline usability.
 
-## User Personas
-![Persona](/cvs_persona1.png)
-![Persona](/cvs_persona2.png)
-![Persona](/cvs_persona3.png)
+### User Personas
+<div class="carousel-wrapper">
+  <button class="carousel-arrow prev" aria-label="Previous">&lsaquo;</button>
 
-## Current UI Analysis
+  <div class="carousel-track" id="persona-carousel">
+    <img src="/cvs_persona1.png" alt="Persona: On-the-go Shopper">
+    <img src="/cvs_persona2.png" alt="Persona: Busy Parent">
+    <img src="/cvs_persona3.png" alt="Persona: Bargain Hunter">
+  </div>
+
+  <button class="carousel-arrow next" aria-label="Next">&rsaquo;</button>
+</div>
+
+<div class="carousel-dots" id="persona-dots"></div>
+
+<script>
+  (function() {
+    const track = document.getElementById('persona-carousel');
+    const slides = Array.from(track.children);
+    const total = slides.length;
+    let currentIndex = 0;
+
+    const prevBtn = document.querySelector('.carousel-arrow.prev');
+    const nextBtn = document.querySelector('.carousel-arrow.next');
+    const dotsContainer = document.getElementById('persona-dots');
+
+    // Create dots
+    slides.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      dot.dataset.index = i;
+      dot.addEventListener('click', () => scrollToIndex(i));
+      dotsContainer.append(dot);
+    });
+    const dots = Array.from(dotsContainer.children);
+
+    function updateDots(idx) {
+      dots.forEach(d => d.classList.toggle('active', d.dataset.index == idx));
+    }
+
+    function scrollToIndex(idx) {
+      const slide = slides[idx];
+      const offset = slide.offsetLeft - (track.clientWidth - slide.clientWidth) / 2;
+      track.scrollTo({ left: offset, behavior: 'smooth' });
+      currentIndex = idx;
+      updateDots(idx);
+    }
+
+    prevBtn.addEventListener('click', () => {
+      const newIndex = (currentIndex - 1 + total) % total;
+      scrollToIndex(newIndex);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      const newIndex = (currentIndex + 1) % total;
+      scrollToIndex(newIndex);
+    });
+
+    // Keep currentIndex in sync if user swipes manually
+    let isScrolling;
+    track.addEventListener('scroll', () => {
+      window.clearTimeout(isScrolling);
+      isScrolling = setTimeout(() => {
+        const trackCenter = track.scrollLeft + track.clientWidth/2;
+        let closest = 0, minDiff = Infinity;
+        slides.forEach((s, i) => {
+          const slideCenter = s.offsetLeft + s.clientWidth/2;
+          const diff = Math.abs(trackCenter - slideCenter);
+          if (diff < minDiff) {
+            minDiff = diff; closest = i;
+          }
+        });
+        if (closest !== currentIndex) {
+          currentIndex = closest;
+          updateDots(closest);
+        }
+      }, 100);
+    });
+
+    // Initialize
+    scrollToIndex(0);
+  })();
+</script>
+
+
+
+### Current UI Analysis
 
 ![Current UI Analysis](/cvs_investigate.png)
 
-### Strengths
+#### Strengths
 - Professional design aligned with CVS branding.
 - Consistent color palette and typography foster trust.
 
-### Areas for Improvement
+#### Areas for Improvement
 - **Clutter:** Excessive text and redundant information overwhelm users.
 - **Inefficiencies:** Repeated buttons and unclear navigation paths create friction.
 
 ---
 
-# Design Process
+## Design Process
 
-## Approach
+### Approach
 I explored two distinct design solutions:
 1. **Design Modification:** Focused on resolving key pain points while maintaining the current CVS interface.
 2. **Innovative Redesign:** Reimagined the user experience from the ground up to deliver a fresh, modern interface.
@@ -108,14 +189,14 @@ I explored two distinct design solutions:
 - **Modern Aesthetic:** Updated visuals to create a fresh, user-friendly design.
 - **Accessibility Enhancements:** Inclusive design elements to accommodate diverse user needs.
 
-#### Outcome
+### Outcome
 The innovative redesign directly addresses user pain points by simplifying task flows and creating a visually appealing interface. This solution ensures that users, especially those in a hurry, can navigate the app effortlessly while reinforcing CVS’s commitment to user satisfaction.
 
 ![Mobile Screens](/cvs_phones.png)
 
 ---
 
-# Conclusion
+## Conclusion
 
 The CVS app redesign demonstrates my ability to:
 - Conduct thorough user research to uncover actionable insights.
