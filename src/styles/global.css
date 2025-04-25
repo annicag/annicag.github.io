@@ -71,4 +71,15 @@
   }
   
   /* your other custom rules… */
-  
+@layer base {
+  /* 1) Define fadeIn keyframes */
+  @keyframes fadeIn {
+    from { opacity: 0 }
+    to   { opacity: 1 }
+  }
+
+  .drawer-content > *:not(.sidebar):not(.sidebar-footer):not(.sidebar-menu):not(Image) {
+    opacity: 0;
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+}

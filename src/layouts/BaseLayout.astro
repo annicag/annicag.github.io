@@ -1,18 +1,16 @@
 ---
-import BaseHead from "../components/BaseHead.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import SideBar from "../components/SideBar.astro";
+import BaseHead    from "../components/BaseHead.astro";
+import Header      from "../components/Header.astro";
+import Footer      from "../components/Footer.astro";
+import SideBar     from "../components/SideBar.astro";
 import { ViewTransitions } from "astro:transitions";
-
-
 import { SITE_TITLE, SITE_DESCRIPTION, TRANSITION_API } from "../config";
 
 const {
   image,
-  title = SITE_TITLE,
-  description = SITE_DESCRIPTION,
-  includeSidebar = true,
+  title             = SITE_TITLE,
+  description       = SITE_DESCRIPTION,
+  includeSidebar    = true,
   sideBarActiveItemID,
   ogType,
 } = Astro.props;
@@ -20,19 +18,56 @@ const {
 
 <!doctype html>
 <html lang="en" data-theme="my-theme">
-<meta name='robots' content='noindex,nofollow' />
-
   <head>
-    <BaseHead title={title} description={description} image={image} , ogType={ogType} />
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex,nofollow" />
+
+    <BaseHead
+      title={title}
+      description={description}
+      image={image}
+      ogType={ogType}
+    />
+
     {TRANSITION_API && <ViewTransitions />}
-    <link href="https://fonts.googleapis.com/css2?family=Doto&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Prompt&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Sixtyfour&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Kanit&display=swap" rel="stylesheet">
+
+    <!-- your Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Doto&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Prompt&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sixtyfour&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kanit&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- first-load only fade -->
+    <script>
+      ;(function() {
+        if (!sessionStorage.getItem('hasLoaded')) {
+          const content = document.querySelector('.drawer-content');
+          if (content) {
+            content.classList.add('animate-fade-in');
+          }
+          sessionStorage.setItem('hasLoaded', 'true');
+        }
+      })();
+    </script>
   </head>
+
   <body>
     <div class="bg-base-100 drawer lg:drawer-open">
       <input id="my-drawer" type="checkbox" class="drawer-toggle" />
+
+      <!-- THIS container will fade on first load -->
       <div class="drawer-content bg-base-100">
         <Header title={SITE_TITLE} />
         <div class="md:flex md:justify-center">
@@ -42,7 +77,11 @@ const {
         </div>
         <Footer />
       </div>
-      {includeSidebar && <SideBar sideBarActiveItemID={sideBarActiveItemID} />}
+
+      <!-- this sidebar (and anything it contains) will NOT fade -->
+      {includeSidebar && (
+        <SideBar sideBarActiveItemID={sideBarActiveItemID} />
+      )}
     </div>
   </body>
 </html>
