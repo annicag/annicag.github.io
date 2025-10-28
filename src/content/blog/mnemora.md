@@ -17,8 +17,8 @@ duration: "4 weeks"
 **Mnemora** is a mobile-first Progressive Web App designed to help learners of all ages study and retain information more effectively by leveraging proven cognitive-psychology principles. Features include context-dependent study sessions, dual-coding flashcards, interleaved quizzes, spaced-retrieval daily recall, and a playful “learning plant” growth metaphor guided by our mascot, Prof. Schrödie.
 
 - **My Role:** Lead UX Designer & Figma Prototyper  
-- **Team:** Solo design with product-owner collaboration  
-- **Duration:** 4 weeks  
+- **Team:** Solo design  
+- **Duration:** 2 weeks  
 - **Tools:** Figma (wireframes, hi-fi mockups, interactive prototype), Miro (flows & personas), Google Forms (usability surveys)  
 
 ---

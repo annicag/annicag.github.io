@@ -84,3 +84,66 @@
     animation-delay: 1s; /* preload hidden for 1s */
   }
 }
+
+/* Staggered Masonry Styles (CSS columns + stagger offsets) */
+.masonry {
+  column-gap: 1rem;
+  column-fill: auto;
+  /* a little padding so staggered items have breathing room */
+  padding-top: 0.5rem;
+}
+
+/* base item */
+.masonry-item {
+  display: inline-block;
+  width: 100%;
+  break-inside: avoid;
+  margin: 0 0 1rem;
+  cursor: pointer;
+  transition: transform 280ms ease, box-shadow 280ms ease;
+  will-change: transform;
+}
+
+/* image style */
+.masonry-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 8px 28px rgba(2,6,23,0.06);
+  transition: transform 320ms ease, box-shadow 320ms ease;
+}
+
+/* hover lift */
+.masonry-item:hover .masonry-img {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 18px 50px rgba(2,6,23,0.12);
+}
+
+/* small caption */
+.masonry-cap { margin-top: .5rem; font-size: 12px; color: #475569; }
+
+/* --- STAGGER RULES: these offsets create the staggered visual rhythm --- */
+/* The offset amount is controlled by the CSS var --stagger (set by JS per viewport) */
+.masonry-item:nth-child(4n+1) { transform: translateY(calc(var(--stagger, 0px) * -1)); }
+.masonry-item:nth-child(4n+2) { transform: translateY(calc(var(--stagger, 0px) * 0.25)); }
+.masonry-item:nth-child(4n+3) { transform: translateY(calc(var(--stagger, 0px) * 0.5)); }
+.masonry-item:nth-child(4n+4) { transform: translateY(calc(var(--stagger, 0px) * 0.15)); }
+
+/* optional alternate pattern: uncomment if you prefer different rhythm */
+/* .masonry-item:nth-child(3n+1) { transform: translateY(calc(var(--stagger, 0px) * -0.6)); } */
+
+/* Ensure the translate does not overlap neighbors in the same column:
+   we introduce extra top padding on the masonry container and extra bottom margin on items */
+.masonry { padding-top: calc(var(--stagger, 0px) + 8px); }
+.masonry-item { margin-bottom: calc(1rem + var(--stagger, 0px)); }
+
+/* responsiveness: tweak stagger size on smaller screens */
+@media (max-width: 640px) {
+  .masonry { column-count: 1; }
+  .masonry-item { margin-bottom: calc(.75rem + var(--stagger, 0px)); }
+}
+@media (min-width: 640px) { .masonry { column-count: 2; } }
+@media (min-width: 1024px) { .masonry { column-count: 3; } }
+@media (min-width: 1280px) { .masonry { column-count: 4; } }

@@ -32,6 +32,9 @@ const {
     {TRANSITION_API && <ViewTransitions />}
 
     <!-- your Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
     <link
       href="https://fonts.googleapis.com/css2?family=Doto&display=swap"
       rel="stylesheet"
@@ -48,6 +51,14 @@ const {
       href="https://fonts.googleapis.com/css2?family=Kanit&display=swap"
       rel="stylesheet"
     />
+  <link 
+      href="https://fonts.googleapis.com/css2?family=VT323&family=Workbench&display=swap" 
+      rel="stylesheet"
+    />
+
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Single:wght@100..900&display=swap" rel="stylesheet">
+
 
     <!-- first-load only fade -->
     <script>
@@ -62,6 +73,13 @@ const {
       })();
     </script>
   </head>
+
+  <script>
+  document.addEventListener('contextmenu', e => {
+    if (e.target.tagName === 'IMG') e.preventDefault();
+  });
+  </script>
+
 
   <body>
     <div class="bg-base-100 drawer lg:drawer-open">

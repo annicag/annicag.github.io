@@ -14,9 +14,9 @@ const last_posts = posts.slice(0, 3);
   <!-- Top anchor -->
   <div id="top" class="pb-12 mt-5 text-center">
     <br><br><br>
-    <div class="text-6xl font-bold" style="font-size: 6em;">annica grote</div>
+    <div class="text-6xl" style="font-size: 6em;">annica grote</div>
     <br><br>
-    <div class="text-5xl font-bold py-3" style="font-size: 1.74em;">product designer, ux researcher, programmer, artist</div>
+    <div class="text-5xl" style="font-size: 1.74em;">product designer, ux researcher, programmer, artist</div>
     <br>
     <div class="py-2">
       <ul style="list-style-type: none; padding-left: 0; line-height: 1.8;">
@@ -32,7 +32,7 @@ const last_posts = posts.slice(0, 3);
 
     <!-- ↓↓↓ Interactive arrow ↓↓↓ -->
     <div class="mt-12">
-      <a href="#projects" class="block text-primary text-4xl animate-bounce">
+      <a href="#projects" class="block text-accent text-4xl animate-bounce">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
         </svg>
@@ -45,7 +45,7 @@ const last_posts = posts.slice(0, 3);
     <div class="text-3xl w-full font-bold mb-2">recent projects </div>
   </div>
 
-  <br>
+  <!-- <br>
   <HorizontalCard
     title="CVS Savings Page Overhaul: A Mobile UX Redesign"
     img="/cvs_banner_new.png"
@@ -53,7 +53,7 @@ const last_posts = posts.slice(0, 3);
     url="/blog/cvs"
     badge="UI/UX"
   />
-  <br>
+  <br> -->
 
   <br>
   <HorizontalCard
@@ -74,7 +74,7 @@ const last_posts = posts.slice(0, 3);
     badge={["UI/UX", "Product Design"]}
   />
   <br>
-
+<!-- 
   <br>
   <HorizontalCard
     title="Bandit: Fall 2024 Hackathon Music Discovery App"
@@ -83,12 +83,19 @@ const last_posts = posts.slice(0, 3);
     url="/blog/bandit"
     badge={["UI/UX", "Product Design"]}
   />
-  <br>
+  <br> -->
 
   <br>
-  <div class="mt-8">
-    <a href="/projects" class="btn btn-outline ml-5">See more projects</a>
-  </div>
+  <center>
+<div class="mt-8 text-center">
+  <a href="/projects" class="btn btn-primary ml-5 gap-2">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" class="size-[1.2em]">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 6.75h3v3h-3v-3Zm6 0h3v3h-3v-3Zm6 0h3v3h-3v-3Zm-12 6h3v3h-3v-3Zm6 0h3v3h-3v-3Zm6 0h3v3h-3v-3Zm-12 6h3v3h-3v-3Zm6 0h3v3h-3v-3Zm6 0h3v3h-3v-3Z" />
+    </svg>
+    See more projects
+  </a>
+</div>
+  </center>
 
   <!-- Back to top -->
   <!-- <div class="mt-12 text-center">

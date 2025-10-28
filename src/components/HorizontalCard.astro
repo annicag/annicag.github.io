@@ -12,7 +12,7 @@ const tag_url = url.split("/").slice(0, -1).join("/") + "/tag";
 </style>
 
 <div
-  class="group rounded-lg bg-gray-50 overflow-hidden shadow-md transition-shadow duration-300 hover:shadow-xl cursor-pointer"
+  class="group rounded-lg bg-gray-50 overflow-hidden shadow-md transition-transform duration-300 hover:scale-[1.02] hover:shadow-xl cursor-pointer"
   role="link"
   tabindex="0"
   onclick={`window.open('${url}', '${target}')`}
@@ -20,27 +20,47 @@ const tag_url = url.split("/").slice(0, -1).join("/") + "/tag";
   data-url={url}
   data-target={target}
 >
-  {img && (
-    <div class="overflow-hidden aspect-w-2 aspect-h-1">
+{img && (
+  <div class="relative w-full overflow-hidden" style="aspect-ratio: 2 / 1;">
+    <!-- Softer blurred background fill -->
+    <Image
+      src={img}
+      width={1600}
+      height={400}
+      format="webp"
+      alt={`${title} background`}
+      class="absolute inset-0 w-full h-full object-cover blur-md opacity-30 scale-105"
+      aria-hidden="true"
+    />
+
+    <!-- Foreground image constrained to fit -->
+    <div class="relative z-10 flex items-center justify-center w-full h-full">
       <Image
         src={img}
         width={1600}
         height={400}
         format="webp"
         alt={title}
-        class="object-cover w-full h-full transition-transform duration-300 group-hover:scale-[1.01]"
+        class="object-contain max-w-full max-h-full"
       />
     </div>
-  )}
+
+    <!-- Tint overlay -->
+    <div class="absolute inset-0 bg-slate-100/10 transition-opacity duration-300 group-hover:opacity-0 pointer-events-none z-20"></div>
+  </div>
+)}
+
+
+
 
   <div class="p-6 flex flex-col gap-4">
     {badge && (
       <div class="flex flex-wrap gap-2">
         {Array.isArray(badge)
           ? badge.map((b) => (
-              <span class="badge badge-secondary" key={b}>{b}</span>
+              <span class="badge badge-warning" key={b}>{b}</span>
             ))
-          : <span class="badge badge-secondary">{badge}</span>
+          : <span class="badge badge-warning">{badge}</span>
         }
       </div>
     )}
@@ -52,7 +72,7 @@ const tag_url = url.split("/").slice(0, -1).join("/") + "/tag";
         decoration-2 underline-offset-4
         decoration-transparent
         group-hover:underline
-        group-hover:decoration-accent
+        group-hover:decoration-warning
       "
     >
       {title}
@@ -67,7 +87,7 @@ const tag_url = url.split("/").slice(0, -1).join("/") + "/tag";
         {tags.map((tag) => (
           <a
             href={`${tag_url}/${tag}`}
-            class="badge badge-accent badge-outline pointer-events-auto"
+            class="badge badge-warning badge-outline pointer-events-auto"
             key={tag}
           >
             {tag}
@@ -77,6 +97,7 @@ const tag_url = url.split("/").slice(0, -1).join("/") + "/tag";
     )}
   </div>
 </div>
+
 
 <script type="module">
   function handleArrowClick(e) {

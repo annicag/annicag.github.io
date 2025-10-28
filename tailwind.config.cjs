@@ -7,8 +7,8 @@ module.exports = {
 	  extend: {
 	    // 1) Font families
 	    fontFamily: {
-	      display: ['Doto', 'sans-serif'],
-	      sans:    ['Prompt', 'sans-serif'],
+	      display: ['Bitcount Grid Single', 'sans-serif'],
+	      sans:    ['Work Sans', 'sans-serif'],
 	    },
       
 	    // 2) Typography plugin override
@@ -52,8 +52,8 @@ module.exports = {
 	  // 4) Custom font-size components
 	  function ({ addComponents }) {
 	    addComponents({
-	      '.text-5xl': { fontFamily: 'Doto, sans-serif', fontWeight: '800' },
-	      '.text-6xl': { fontFamily: 'Doto, sans-serif', fontWeight: '800' },
+	      '.text-5xl': { fontFamily: 'Bitcount Grid Single, sans-serif', fontWeight: '500' },
+	      '.text-6xl': { fontFamily: 'Bitcount Grid Single, sans-serif', fontWeight: '500' },
 	    });
 	  },
       
@@ -82,34 +82,34 @@ module.exports = {
 	daisyui: {
 	  themes: [
 	    {
-	      mytheme: {
+		mytheme: {
 		/* backgrounds */
-		'base-100': 'hsl(60, 100%, 98%)',
-		'base-200': 'hsl(90, 50%, 95%)',
-		'base-300': 'hsl(90, 50%, 85%)',
-      
+		'base-100': 'hsl(42, 33%, 96%)',       // Soft Sand
+		'base-200': 'hsl(42, 33%, 92%)',
+		'base-300': 'hsl(42, 33%, 85%)',
+
 		/* text */
-		'base-content':    'hsl(210, 10%, 20%)',
+		'base-content':    'hsl(210, 10%, 20%)', // Charcoal
 		'neutral-content': 'hsl(210, 10%, 40%)',
-      
+
 		/* accents */
-		'primary':         'hsl(100, 60%, 65%)',
+		'primary':         'hsl(231, 15%, 30%)', // Deep Indigo
 		'primary-content': 'hsl(0, 0%, 100%)',
-		'secondary':       'hsl(80, 70%, 75%)',
+		'secondary':       'hsla(0, 82%, 71%, 1.00)',  // Warm Coral
 		'secondary-content':'hsl(0, 0%, 100%)',
-		'accent':          'hsl(50, 100%, 70%)',
-		'accent-content':  'hsl(210, 10%, 20%)',
-      
+		'accent':          'hsl(205, 100%, 80%)', // Misty Blue
+		'accent-content':  'hsl(231, 15%, 30%)',
+
 		'neutral':         'hsl(210, 10%, 60%)',
-		'info':            'hsl(200, 70%, 50%)',
+		'info':            'hsl(205, 100%, 70%)',
 		'info-content':    'hsl(0, 0%, 100%)',
 		'success':         'hsl(120, 60%, 40%)',
 		'success-content': 'hsl(0, 0%, 100%)',
 		'warning':         'hsl(45, 100%, 60%)',
-		'warning-content': 'hsl(210, 10%, 20%)',
+		'warning-content': 'hsl(231, 15%, 30%)',
 		'error':           'hsl(0, 80%, 60%)',
 		'error-content':   'hsl(0, 0%, 100%)',
-      
+
 		/* rounded, borders, animations */
 		'--rounded-box':    '1rem',
 		'--rounded-btn':    '0.5rem',
@@ -118,9 +118,9 @@ module.exports = {
 		'--animation-btn':  '0.3s',
 		'--animation-input':'0.2s',
 		'--btn-text-case':  'uppercase',
-		'--navbar-padding':'0.5rem',
+		'--navbar-padding': '0.5rem',
 		'--tab-radius':     '0.25rem',
-	      },
+		},
 	    },
 	    'light',
 	    'dark',

@@ -9,16 +9,22 @@ const tag_url = url.split("/").slice(0, -1).join("/") + "/tag";
 >
   <a href={url} target={target} class="block">
     <div class="hero-content flex-col md:flex-row">
-      {img && (
-        <Image
-          src={img}
-          width={750}
-          height={422}
-          format="webp"
-          alt={title}
-          class="max-w-full md:max-w-[13rem] rounded-lg"
-        />
-      )}
+{img && (
+  <div class="relative md:max-w-[13rem] w-full overflow-hidden rounded-lg group">
+    <!-- Foreground image -->
+    <Image
+      src={img}
+      width={750}
+      height={422}
+      format="webp"
+      alt={title}
+      class="w-full h-full object-contain"
+    />
+
+    <!-- Tint overlay -->
+<div class="absolute inset-0 bg-slate-100/10 transition-opacity duration-300 group-hover:opacity-0 pointer-events-none z-[1] rounded-lg"></div>  </div>
+)}
+
       <div class="grow w-full">
         <h1 class="text-xl font-bold">
           {title}
