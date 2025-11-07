@@ -1,38 +1,49 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import HorizontalCard from "../components/HorizontalCard.astro";
+import ProjectGrid from "../components/ProjectGrid.astro";
 import Card from "../components/Card.astro";
 import Testimonial from "../components/Testimonial.astro";
 import { getCollection } from "astro:content";
-import createSlug from "../lib/createSlug"
+import createSlug from "../lib/createSlug";
 
-const posts = (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+// Load blog posts
+const posts = (await getCollection("blog")).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
 const last_posts = posts.slice(0, 3);
 ---
-
 <BaseLayout sideBarActiveItemID="home">
   <!-- Top anchor -->
   <div id="top" class="pb-12 mt-5 text-center">
     <br><br><br>
-<div class="w-full max-w-screen-xl mx-auto px-4 text-center">
-  <h1 class="font-display font-medium leading-none text-[clamp(2rem,8vw,6rem)] whitespace-nowrap">
-    annica grote
-  </h1>
-</div>
+    <div class="w-full max-w-screen-xl mx-auto px-4 text-center">
+      <h1 class="font-display font-medium leading-none text-[clamp(2rem,8vw,6rem)] whitespace-nowrap">
+        annica grote
+      </h1>
+    </div>
 
     <br><br>
-    <div class="text-5xl" style="font-size: 1.74em;">product designer, ux researcher, programmer, artist</div>
+    <div class="text-5xl" style="font-size: 1.74em;">
+      product designer, ux researcher, programmer, artist
+    </div>
+
     <br>
     <div class="py-2">
       <ul style="list-style-type: none; padding-left: 0; line-height: 1.8;">
         <li>based in boston & new york</li>
         <li>engineering psychology & computer science & studio art @ Tufts</li>
         <li>interested in equitable, intuitive, innovative, and visually compelling design</li>
-        <li>currently exploring art, tech, and everything in between</li>
+        <li>
+          currently exploring 
+          <span class="text-neutral-content underline decoration-wavy underline-offset-4">
+            art, tech, and everything in between
+          </span>
+        </li>
       </ul>        
     </div>
+
     <div class="mt-8">
-      <a class="btn" href="mailto:annica.grote@gmail.com" target="_blank"> Let's connect!</a>
+      <a class="btn" href="mailto:annica.grote@gmail.com" target="_blank">Let's connect!</a>
     </div>
 
     <!-- ↓↓↓ Interactive arrow ↓↓↓ -->
@@ -44,76 +55,56 @@ const last_posts = posts.slice(0, 3);
       </a>
     </div>
   </div>
-  
-  <!-- your original “recent projects” heading and cards -->
+
+  <!-- Projects Section -->
   <div id="projects">
-    <div class="text-3xl w-full font-bold mb-2">recent projects </div>
+    <div class="text-3xl w-full font-bold mb-2">featured projects</div> <br>
+    <ProjectGrid />
   </div>
 
-  <!-- <br>
-  <HorizontalCard
-    title="CVS Savings Page Overhaul: A Mobile UX Redesign"
-    img="/cvs_banner_new.png"
-    desc="I redesigned the CVS mobile app savings page to make it more user-friendly and accessible to a wider audience."
-    url="/blog/cvs"
-    badge="UI/UX"
-  />
-  <br> -->
-
-  <br>
-  <HorizontalCard
-    title="My 10th Step: Social Feature & UI Upgrade"
-    img="/10step_banner.png"
-    desc="I designed and enhanced social features and UI improvements to revamp the My 10th Step app."
-    url="/blog/10step"
-    badge={["UI/UX", "User Research"]}
-  />
-  <br>
-
-  <br>
-  <HorizontalCard
-    title="EcoCam: Kid-Friendly Camera UI for Outdoor Learning"
-    img="/ecocam1.png"
-    desc="I designed a childrens toy camera with a user-friendly interface that encourages outdoor play, exploration, scrapbooking, and learning."
-    url="/blog/ecocam"
-    badge={["UI/UX", "Product Design"]}
-  />
-  <br>
-<!-- 
-  <br>
-  <HorizontalCard
-    title="Bandit: Fall 2024 Hackathon Music Discovery App"
-    img="/bandit1.png"
-    desc="My project for the Fall 2024 Tufts Design Hackathon, where I designed a mobile app to help users find local music events and like-minded users."
-    url="/blog/bandit"
-    badge={["UI/UX", "Product Design"]}
-  />
-  <br> -->
-
-  <br>
+  <!-- CTA Button -->
   <center>
-<div class="mt-8 text-center">
-  <a href="/projects" class="btn btn-primary ml-5 gap-2">
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" class="size-[1.2em]">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 6.75h3v3h-3v-3Zm6 0h3v3h-3v-3Zm6 0h3v3h-3v-3Zm-12 6h3v3h-3v-3Zm6 0h3v3h-3v-3Zm6 0h3v3h-3v-3Zm-12 6h3v3h-3v-3Zm6 0h3v3h-3v-3Zm6 0h3v3h-3v-3Z" />
-    </svg>
-    See more projects
-  </a>
-</div>
+    <div class="mt-8 text-center">
+      <a href="/projects" class="btn btn-primary ml-5 gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" class="size-[1.2em]">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 6.75h3v3h-3v-3Zm6 0h3v3h-3v-3Zm6 0h3v3h-3v-3Zm-12 6h3v3h-3v-3Zm6 0h3v3h-3v-3Zm6 0h3v3h-3v-3Zm-12 6h3v3h-3v-3Zm6 0h3v3h-3v-3Zm6 0h3v3h-3v-3Z" />
+        </svg>
+        See more projects
+      </a>
+    </div>
   </center>
-
-  <!-- Back to top -->
-  <!-- <div class="mt-12 text-center">
-    <a href="#top" class="block text-primary text-4xl animate-bounce">
-      <svg xmlns="http://www.w3.org/2000/svg"
-           class="h-10 w-10 mx-auto transform rotate-180"
-           fill="none" viewBox="0 0 24 24"
-           stroke="currentColor">
-        <path stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M19 9l-7 7-7-7" />
-      </svg>
-    </a>
-  </div> -->
 </BaseLayout>
+
+<style>
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.grid-projects {
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+
+.grid-projects .project-card {
+  opacity: 0;
+  animation: fadeInScale 0.6s ease-out forwards;
+  height: 100%;
+  display: flex;
+}
+
+.grid-projects .project-card > * {
+  flex: 1;
+}
+
+.grid-projects .project-card:nth-child(1) { animation-delay: 1.8s; }
+.grid-projects .project-card:nth-child(2) { animation-delay: 2.0s; }
+.grid-projects .project-card:nth-child(3) { animation-delay: 2.2s; }
+.grid-projects .project-card:nth-child(4) { animation-delay: 2.4s; }
+</style>

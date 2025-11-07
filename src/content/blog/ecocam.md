@@ -1,12 +1,16 @@
 ---
-title: "Product Design - Ecocam"
+title: "Ecocam"
+pitch: "Kids' Exploration Toy Interface Design" 
 url: "ecocam"
 description: "Designing a children's toy camera with an intuitive interface that promotes outdoor play, exploration, learning, and creativity through scrapbooking."
 pubDate: "Dec 10 2024"
+thumbnail: "/ecocam1.png"
 heroImage: "/ecocam1.png"
-tags: ["UI UX", "Product Design"]
+tags: ["UI/UX", "Product Design"]
 roles: "Visual Design Lead, UI/UX Researcher, UI/UX Designer, Figma Engineering, Interaction Design, Product Ideation and Research"
 duration: "2 months"
+featured: true
+published: true
 ---
 
 ## Product Mission:

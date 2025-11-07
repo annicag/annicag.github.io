@@ -31,36 +31,14 @@ const {
 
     {TRANSITION_API && <ViewTransitions />}
 
-    <!-- your Google Fonts -->
+    <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    
-    <link
-      href="https://fonts.googleapis.com/css2?family=Doto&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Prompt&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Sixtyfour&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Kanit&display=swap"
-      rel="stylesheet"
-    />
-  <link 
-      href="https://fonts.googleapis.com/css2?family=VT323&family=Workbench&display=swap" 
-      rel="stylesheet"
-    />
 
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Single:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Consolidated Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Single:wght@100..900&family=Doto&family=Fira+Code:wght@300..700&family=Kanit&family=Prompt&family=Sixtyfour&family=VT323&family=Workbench&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 
-
-    <!-- first-load only fade -->
+    <!-- First-load only fade -->
     <script>
       ;(function() {
         if (!sessionStorage.getItem('hasLoaded')) {
@@ -75,17 +53,16 @@ const {
   </head>
 
   <script>
-  document.addEventListener('contextmenu', e => {
-    if (e.target.tagName === 'IMG') e.preventDefault();
-  });
+    document.addEventListener('contextmenu', e => {
+      if (e.target.tagName === 'IMG') e.preventDefault();
+    });
   </script>
-
 
   <body>
     <div class="bg-base-100 drawer lg:drawer-open">
       <input id="my-drawer" type="checkbox" class="drawer-toggle" />
 
-      <!-- THIS container will fade on first load -->
+      <!-- Content fades only on first load -->
       <div class="drawer-content bg-base-100">
         <Header title={SITE_TITLE} />
         <div class="md:flex md:justify-center">
@@ -93,11 +70,10 @@ const {
             <slot />
           </main>
         </div>
-
         <Footer />
       </div>
 
-      <!-- this sidebar (and anything it contains) will NOT fade -->
+      <!-- Sidebar stays persistent across transitions -->
       {includeSidebar && (
         <SideBar sideBarActiveItemID={sideBarActiveItemID} />
       )}

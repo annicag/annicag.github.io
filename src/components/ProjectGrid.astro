@@ -1,0 +1,32 @@
+---
+import HorizontalCard from "./HorizontalCard.astro";
+import { getCollection } from "astro:content";
+
+const projects = (await getCollection("blog")).filter(({ data }) => data.featured);
+---
+
+<div class="grid gap-6 md:grid-cols-2 grid-projects">
+  {projects.map(({ data }) => (
+    <div class="project-card" key={data.slug}>
+      <HorizontalCard
+        title={data.title}
+        img={data.thumbnail}
+        pitch={data.pitch}
+        desc={data.description}
+        url={`/blog/${data.url}`}
+        tags={data.tags}
+      />
+    </div>
+  ))}
+</div>
+
+<style>
+    .project-card {
+    display: flex;
+    height: 100%;
+  }
+
+  .project-card > * {
+    flex: 1; /* Makes HorizontalCard fill the wrapper */
+  }
+</style>

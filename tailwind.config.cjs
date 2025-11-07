@@ -5,6 +5,10 @@ module.exports = {
 	],
 	theme: {
 	  extend: {
+		colors: {
+			// map the class name to your CSS var
+			'base-50': '#fbfaf8',
+		},
 	    // 1) Font families
 	    fontFamily: {
 	      display: ['Bitcount Grid Single', 'sans-serif'],
@@ -84,21 +88,22 @@ module.exports = {
 	    {
 		mytheme: {
 		/* backgrounds */
-		'base-100': 'hsl(42, 33%, 96%)',       // Soft Sand
+          	'base-50': '#fbfaf8', 
+		'base-100': '#f8f6f1ff',
 		'base-200': 'hsl(42, 33%, 92%)',
 		'base-300': 'hsl(42, 33%, 85%)',
 
 		/* text */
-		'base-content':    'hsl(210, 10%, 20%)', // Charcoal
+		'base-content':    'hsl(210, 10%, 20%)',
 		'neutral-content': 'hsl(210, 10%, 40%)',
 
 		/* accents */
-		'primary':         'hsl(231, 15%, 30%)', // Deep Indigo
+		'primary':         'hsl(231, 15%, 30%)',
 		'primary-content': 'hsl(0, 0%, 100%)',
-		'secondary':       'hsla(0, 82%, 71%, 1.00)',  // Warm Coral
+		'secondary':       'hsla(0, 82%, 71%, 1.00)',  
 		'secondary-content':'hsl(0, 0%, 100%)',
-		'accent':          'hsl(205, 100%, 80%)', // Misty Blue
-		'accent-content':  'hsl(231, 15%, 30%)',
+		'accent':          'hsl(205, 100%, 80%)', 
+		'accent-content':  'hsla(0, 0%, 100%, 1.00)',
 
 		'neutral':         'hsl(210, 10%, 60%)',
 		'info':            'hsl(205, 100%, 70%)',
@@ -127,7 +132,7 @@ module.exports = {
 	    'halloween',
 	  ],
 	  defaultTheme: 'mytheme',
-	  darkTheme: 'dark',
+	  darkTheme: 'mytheme',
 	  logs: false,
 	},
       };

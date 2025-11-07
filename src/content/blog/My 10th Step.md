@@ -1,12 +1,16 @@
 ---
 title: "My 10th Step"
+pitch: "UX Overhaul - Social Support"
 url: "10step"
 description: "A revamp of the My 10th Step app, focusing on enhanced social features and UI improvements to create a more engaging and user-friendly experience."
 pubDate: "Mar 12 2025"
+thumbnail: "/10step_banner.png"
 heroImage: "/10step_banner.png"
-tags: ["UI UX", "Product Design"]
+tags: ["UI/UX", "Product Design"]
 roles: "UI/UX Designer, Product Designer, UX & Product Researcher"
 duration: "5 months"
+featured: true
+published: true
 ---
 
 ## Project Overview

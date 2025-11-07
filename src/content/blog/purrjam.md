@@ -4,9 +4,10 @@ url: "purrjam"
 description: "Designing and coding a static website for a fictional cover band, Purr Jam, to showcase their music, upcoming events, and band members."
 pubDate: "Sep 12 2029"
 heroImage: "/purrjam1.png"
-tags: ["UI UX","Web Design", "Misc. Coding"]
+tags: ["UI/UX","Web Design", "Coding"]
 roles: "UI/UX Designer, Brand design, Debugging"
 duration: "2 weeks"
+published: true
 ---
 
 ## Project Overview

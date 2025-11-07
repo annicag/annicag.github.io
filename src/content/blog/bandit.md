@@ -1,12 +1,16 @@
 ---
-title: "Design Hackathon - Bandit"
+title: "Bandit: Design Hackathon"
+pitch: "Concert & Buddy App Concept Design"
 url: "bandit"
 description: "Designing a mobile app to help users find local music events and like-minded users."
 pubDate: "Sep 11 2022"
+thumbnail: "/bandit1.png"
 heroImage: "/bandit1.png"
-tags: ["UI UX", "Product Design"]
+tags: ["UI/UX", "Product Design"]
 roles: "UI/UX Designer, Figma Engineering"
 duration: "2 days"
+featured: true
+published: true
 ---
 
 ## Project Overview

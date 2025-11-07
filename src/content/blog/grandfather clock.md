@@ -7,6 +7,7 @@ heroImage: "/clock_banner.png"
 tags: ["CAD"]
 roles: "CAD modeling, drawing, animating"
 duration: "4 weeks"
+published: true
 ---
 
 ## Project Overview

@@ -1,219 +1,112 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HorizontalCard2 from "../components/HorizontalCard2.astro";
+import { getCollection } from "astro:content";
 
-// Define categories & projects (add/rename as you like)
+// Load and filter blog posts
+const rawPosts = (await getCollection("blog")).filter(({ data }) => data.published);
+
+// Define our custom tag → category mapping
+const FEATURE_MAP = {
+  CAD:         "builds-cad",
+  Hardware:    "builds-cad",
+  "UI/UX":     "design-web",
+  "Web Design":"design-web",
+  Coding:      "coding",
+  JavaScript:  "coding",
+  TypeScript:  "coding",
+};
+
+// Category buttons (order matters)
 const CATS = [
-  { id: "all", label: "All" },
-  { id: "uiux", label: "UI/UX" },
-  { id: "web", label: "Website Design" },
-  { id: "cad", label: "CAD" },
+  { id: "all",        label: "All"           },
+  { id: "builds-cad", label: "Builds & CAD"  },
+  { id: "design-web", label: "Design & Web"  },
+  { id: "coding",     label: "Coding"        },
+  { id: "misc",       label: "Miscellaneous" },
 ];
 
-const projects = [
-  // UI/UX
-  {
-    category: "uiux",
-    title: "CVS Savings Page Overhaul: A Mobile UX Redesign",
-    img: "/cvs0.png",
-    desc: "I redesigned the CVS mobile app savings page to make it more user-friendly and accessible to a wider audience.",
-    url: "/blog/cvs",
-  },
-  {
-    category: "uiux",
-    title: "My 10th Step: Social Feature & UI Upgrade",
-    img: "/10step_banner.png",
-    desc: "I designed and enhanced social features and UI improvements to revamp the My 10th Step app.",
-    url: "/blog/10step",
-  },
-  {
-    category: "uiux",
-    title: "EcoCam: Kid-Friendly Camera UI for Outdoor Learning",
-    img: "/ecocam1.png",
-    desc: "I designed a childrens toy camera with a user-friendly interface that encorages outdoor play, exploration, scrapbooking, and learning.",
-    url: "/blog/ecocam",
-  },
-  {
-    category: "uiux",
-    title: "Bandit: Fall 2024 Hackathon Music Discovery App",
-    img: "/bandit1.png",
-    desc: "My project for the Fall 2024 Tufts Design Hackathon, where I designed a mobile app to help users find local music events and like-minded users.",
-    url: "/blog/bandit",
-  },
-
-  // Web
-  {
-    category: "web",
-    title: "Purr Jam: Static Site Design for a Local Cover Band",
-    img: "/purrjam2.png",
-    desc: "I designed and coded a static website for a fictional local cover band, Purr Jam, to showcase their music, upcoming events, and band members.",
-    url: "/blog/purrjam",
-  },
-  {
-    category: "web",
-    title: "Unify: Spotify-Powered Music Discovery Web App",
-    img: "/unify1.png",
-    desc: "I designed and coded a web app that uses the Spotify API to help users find new music and connect with others based on their listening preferences.",
-    url: "/blog/unify",
-  },
-  {
-    category: "web",
-    title: "Wordle Clone: Interactive, Responsive Puzzle UI",
-    img: "/wordle_banner.png",
-    desc: "A fully interactive Wordle-style web application designed with intuitive UI and responsive gameplay.",
-    url: "/blog/wordle",
-  },
-
-  // CAD
-  {
-    category: "cad",
-    title: "Grandfather Clock in SolidWorks: Modeling & Exploded-View Animation",
-    img: "/clock_banner.png",
-    desc: "I modeled a grandfather clock in SolidWorks, created detailed drawings, and animated the demo and exploded view.",
-    url: "/blog/clock",
-  },
-  {
-    category: "cad",
-    title: "Stirling Engine CAD: From 3D Modeling to Functional Assembly",
-    img: "/engine/engine.jpeg",
-    desc: "I modeled a Stirling engine in SolidWorks, created detailed drawings, and assembled the parts to create a working model.",
-    url: "/blog/engine",
-  },
-  {
-    category: "cad",
-    title: "Wizard Chess Set: CAD Modeling & Animation",
-    img: "/chess/image2.jpg",
-    desc: "I designed a chess set in SolidWorks, modeled the pieces, and animated the game play to the sound of Harry Potter.",
-    url: "/blog/chess",
-  },
-];
+// Build projects with all matching categories
+const projects = rawPosts.map(({ data }) => {
+  const tags = data.tags ?? [];
+  const matched = tags.map((t) => FEATURE_MAP[t]).filter(Boolean);
+  const categories = matched.length ? matched : ["misc"];
+  return {
+    categories,
+    title: data.title,
+    img:   data.thumbnail ?? data.heroImage,
+    pitch: data.pitch,
+    desc:  data.description,
+    url:   `/blog/${data.url}`,
+  };
+});
 ---
 
 <BaseLayout title="Projects" sideBarActiveItemID="projects">
   <div class="pb-6 mt-5">
-    <div class="text-5xl font-bold">projects</div>
+    <h1 class="text-5xl font-bold">projects</h1>
   </div>
-
+  <br>
   <!-- Filter Buttons -->
   <div class="sticky top-0 z-10 bg-base-100/80 backdrop-blur supports-[backdrop-filter]:bg-base-100/60">
     <div class="flex flex-wrap gap-2 py-3">
       {CATS.map((c) => (
-<button
-  class="filter-btn btn btn-outline btn-primary rounded-xl px-5 md:px-6 h-10 md:h-11 text-[0.95rem] md:text-base font-bold tracking-tight"
-  data-filter={c.id}
-  aria-pressed={c.id === 'all' ? 'true' : 'false'}
->
-  {c.label}
-</button>
-
-
-
-
+        <button
+          class="filter-btn btn btn-outline btn-primary rounded-xl px-5 md:px-6 h-10 md:h-11 text-[0.95rem] md:text-base font-bold tracking-tight"
+          data-filter={c.id}
+          aria-pressed={c.id === 'all' ? 'true' : 'false'}
+        >
+          {c.label}
+        </button>
       ))}
     </div>
-    <div class="divider my-0"></div>
   </div>
-
+<br>
   <!-- Project List -->
   <div id="project-list" class="flex flex-col">
-    {projects.map((p, idx) => (
-      <div class="project-card" data-category={p.category}>
+    {projects.map((p) => (
+      <div class="project-card mb-8" data-categories={p.categories.join(" ")}>
         <HorizontalCard2 {...p} />
-        {idx < projects.length - 1 ? <div class="divider my-0"></div> : null}
       </div>
     ))}
   </div>
 
-  <!-- Tiny client-side filter (vanilla JS) -->
-  <script>
-    // Read default from URL (?cat=uiux|web|cad|all), fallback to 'all'
-    const params = new URLSearchParams(window.location.search);
-    const initial = (params.get('cat') || 'all').toLowerCase();
+  <!-- Filter Script -->
+  <script is:inline>
+    function initProjectFilters() {
+      const btns  = [...document.querySelectorAll('.filter-btn')];
+      const cards = [...document.querySelectorAll('.project-card')];
+      if (!btns.length || !cards.length) return;
 
-    const btns = Array.from(document.querySelectorAll('.filter-btn'));
-    const cards = Array.from(document.querySelectorAll('.project-card'));
+      function setActive(cat = 'all') {
+        btns.forEach((b) => {
+          const on = b.dataset.filter === cat;
+          b.setAttribute('aria-pressed', on.toString());
+          b.classList.toggle('btn-primary', on);
+          b.classList.toggle('btn-outline', !on);
+        });
 
-    function setActive(cat) {
-      // Update pressed state + styles
-      btns.forEach(b => {
-        const on = b.dataset.filter === cat;
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        b.classList.toggle('btn-primary', on);
-        b.classList.toggle('btn-outline', !on);
-      });
+        cards.forEach((c) => {
+          const cats = (c.dataset.categories || "").split(" ");
+          c.style.display = (cat === 'all' || cats.includes(cat)) ? '' : 'none';
+        });
 
-      // Filter cards
-      cards.forEach(c => {
-        const match = cat === 'all' || c.dataset.category === cat;
-        c.style.display = match ? '' : 'none';
-      });
+        const url = new URL(window.location);
+        if (cat === 'all') url.searchParams.delete('cat');
+        else url.searchParams.set('cat', cat);
+        history.replaceState({}, '', url);
+      }
 
-      // Update URL (no reload)
-      const url = new URL(window.location);
-      if (cat === 'all') { url.searchParams.delete('cat'); }
-      else { url.searchParams.set('cat', cat); }
-      window.history.replaceState({}, '', url);
-    }
-
-    // Init styles for buttons
-    btns.forEach(b => b.classList.add('btn-outline'));
-    setActive(['uiux','web','cad','all'].includes(initial) ? initial : 'all');
-
-    // Wire events
-    btns.forEach(b => {
-      b.addEventListener('click', () => setActive(b.dataset.filter));
-      // Keyboard support (Space/Enter already works for button)
-    });
-  </script>
-
-  <!-- Optional minimal styles if you’re not using DaisyUI -->
-  <style>
-    /* If you don't have .btn from a UI kit, uncomment a minimal style:
-    .btn { padding: .5rem 1rem; border-radius: 9999px; border: 1px solid currentColor; }
-    .btn-outline { color: #555; }
-    .btn-primary { color: white; background: #3b82f6; border-color: #3b82f6; }
-    */
-  </style>
-</BaseLayout>
-
-
-<script is:inline>
-  function initProjectFilters() {
-    const btns  = Array.from(document.querySelectorAll('.filter-btn'));
-    const cards = Array.from(document.querySelectorAll('.project-card'));
-    if (!btns.length || !cards.length) return;
-
-    function setActive(cat = 'all') {
       btns.forEach((b) => {
-        const on = b.dataset.filter === cat;
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        b.classList.toggle('btn-primary', on);
-        b.classList.toggle('btn-outline', !on);
-      });
-      cards.forEach((c) => {
-        const show = cat === 'all' || c.dataset.category === cat;
-        c.style.display = show ? '' : 'none';
+        b.classList.add('btn-outline');
+        b.addEventListener('click', () => setActive(b.dataset.filter));
       });
 
-      // keep URL tidy; remove ?cat unless you want deep links
-      const url = new URL(window.location);
-      if (cat === 'all') url.searchParams.delete('cat');
-      else url.searchParams.set('cat', cat);
-      history.replaceState({}, '', url);
+      // Default to “all”
+      setActive('all');
     }
 
-    // wire up
-    btns.forEach((b) => {
-      b.classList.add('btn-outline');
-      b.addEventListener('click', () => setActive(b.dataset.filter));
-    });
-
-    // ALWAYS default to "all" on navigation
-    setActive('all');
-  }
-
-  // Run on hard loads:
-  initProjectFilters();
-  // Run after Astro client-side navigations:
-  document.addEventListener('astro:page-load', initProjectFilters);
-</script>
+    initProjectFilters();
+    document.addEventListener('astro:page-load', initProjectFilters);
+  </script>
+</BaseLayout>

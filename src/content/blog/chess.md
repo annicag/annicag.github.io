@@ -7,6 +7,7 @@ heroImage: "/chess/image2.jpg"
 tags: ["CAD", "Animation"]
 roles: "Modeling, Rendering, Animation"
 duration: "3 weeks"
+published: true
 ---
 
 ## Project Overview

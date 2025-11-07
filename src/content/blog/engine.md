@@ -7,6 +7,7 @@ heroImage: "/engine/engine.jpeg"
 tags: ["CAD","Drawings"]
 roles: "Documentation"
 duration: "—"
+published: true
 ---
 
 ## Engine Drawings (Auto-fit to width)

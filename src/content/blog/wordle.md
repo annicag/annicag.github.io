@@ -4,9 +4,10 @@ url: "wordle"
 description: "A fully interactive Wordle-style web application designed with intuitive UI and responsive gameplay."
 pubDate: "July 2024"
 heroImage: "/wordle_banner.png"
-tags: ["Game Development", "UI/UX", "JavaScript"]
+tags: ["Game Development", "UI/UX", "JavaScript", "Coding"]
 roles: "UX Designer, Frontend Developer"
 duration: "4 weeks"
+published: true
 ---
 
 ## Project Overview

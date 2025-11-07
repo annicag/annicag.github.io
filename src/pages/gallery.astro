@@ -10,7 +10,7 @@ let artworks = [];
 if (fs.existsSync(artFolder)) {
   artworks = fs
     .readdirSync(artFolder)
-    .filter((f) => /\.(jpe?g|png|webp|avif|gif|svg)$/i.test(f))
+    .filter((f) => /\.(jpe?g|png|webp|avif|gif)$/i.test(f))
     .map((file) => {
       const full = path.join(artFolder, file);
       const stat = fs.statSync(full);
@@ -19,518 +19,131 @@ if (fs.existsSync(artFolder)) {
         src: `/art/${file}`,
         name: file.replace(/\.[^/.]+$/, ""),
         mtime: stat.mtime.getTime(),
-        size: stat.size,
       };
     })
-    .sort((a, b) => b.mtime - a.mtime); // newest first
+    .sort((a, b) => b.mtime - a.mtime);
 } else {
-  console.warn("Gallery: `public/art` folder not found. Create it and add images.");
+  console.warn("Gallery: `public/art` folder not found.");
 }
 ---
+
 <BaseLayout title="Gallery" sideBarActiveItemID="gallery">
   <div class="pb-8 mt-5">
-    <div class="text-5xl font-bold">Gallery</div>
-    <p class="text-slate-600 mt-2 max-w-2xl">
-      Look at my art!
-    </p>
+    <h1 class="text-5xl font-bold">Gallery</h1>
+    <p class="text-slate-600 mt-2 max-w-2xl">Look at my art!</p>
+    <div class="mt-4 text-sm text-slate-600">{artworks.length} images</div>
   </div>
 
-  <div class="flex items-center gap-4 mt-6">
-    <div class="ml-auto text-sm text-slate-600" id="image-count">{artworks.length} images</div>
-  </div>
-
-  <section class="mt-6">
-    <!-- server-rendered source items (moved into grid columns by JS) -->
-    <div id="masonry-root" class="masonry-root" aria-live="polite">
-      {artworks.map((a, i) => (
+  <section>
+    <div class="gallery-masonry">
+      {artworks.map((a) => (
         <figure
-          class="masonry-item"
-          data-index={i}
+          class="gallery-item"
           role="button"
           tabindex="0"
           aria-label={`Open ${a.name}`}
-          key={a.file}
+          onClick={() => openLightbox(a.src, a.name)}
         >
-          <img class="masonry-img" src={a.src} alt={a.name} loading="lazy" />
-          <figcaption class="masonry-cap">
-            <div class="font-medium truncate">{a.name}</div>
-            <!-- <div class="text-xs text-slate-500 mt-1">{new Date(a.mtime).toLocaleString()}</div> -->
-          </figcaption>
+          <img
+            src={a.src}
+            alt={a.name}
+            loading="lazy"
+            class="gallery-img"
+          />
+          <figcaption class="gallery-cap">{a.name}</figcaption>
         </figure>
       ))}
     </div>
-
-    <!-- JS will populate this grid container with N column elements -->
-    <div id="masonry-columns-container" class="masonry-columns-container" aria-hidden="false"></div>
   </section>
 
-  <!-- LIGHTBOX -->
-  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/95 p-4" role="dialog" aria-modal="true" aria-hidden="true">
-    <div class="relative w-full flex items-center justify-center">
-      <button id="lb-close" class="absolute right-4 top-4 z-50 p-2 text-white rounded hover:bg-white/10" aria-label="Close lightbox">&times;</button>
-
-      <div class="flex items-center justify-center gap-4 w-full max-w-[96vw]">
-        <button id="lb-prev" class="p-3 text-white hover:bg-white/10 rounded-md flex items-center justify-center z-40" aria-label="Previous image">‹</button>
-
-        <div id="lb-content" class="flex-none max-w-[90vw] md:max-w-4xl bg-transparent rounded overflow-hidden flex flex-col items-center justify-center p-4">
-          <img id="lb-image" src="" alt="" class="lb-img block mx-auto" style="touch-action: manipulation;" />
-          <div id="lb-caption" class="mt-4 p-4 bg-white/95 text-slate-800 w-full max-w-3xl mx-auto rounded">
-            <div id="lb-title" class="font-semibold text-center"></div>
-            <div id="lb-meta" class="text-sm text-slate-600 mt-1 text-center"></div>
-            <div class="mt-2 text-xs text-center text-slate-500">Double-click the image to toggle fullscreen</div>
-          </div>
-        </div>
-
-        <button id="lb-next" class="p-3 text-white hover:bg-white/10 rounded-md flex items-center justify-center z-40" aria-label="Next image">›</button>
-      </div>
+  <!-- LIGHTBOX (minimal JS) -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-backdrop" onClick="closeLightbox()"></div>
+    <div class="lightbox-content">
+      <button class="lb-close" onClick="closeLightbox()">×</button>
+      <img id="lb-img" class="lb-img" />
+      <div id="lb-title" class="lb-title"></div>
     </div>
   </div>
 
-  <!-- JS: center-grid columns + responsive relayout + stable round-robin + lightbox -->
-  <script type="module">
-    (function () {
-      // CONFIG
-      // keep 2 columns on large screens (you can tweak)
-      const BREAKPOINTS = [
-        { minWidth: 1280, cols: 2, stagger: 28 },
-        { minWidth: 1024, cols: 2, stagger: 22 },
-        { minWidth: 640, cols: 2, stagger: 14 },
-      ];
-      const DEFAULT = { cols: 1, stagger: 8 };
-      const GUTTER_PX = 28;
-      const ITEM_GAP_PX = 18;
-      const RELAYOUT_DEBOUNCE_MS = 120;
-      const MIN_RELAYOUT_WIDTH_DELTA = 40;
-      const MAX_COLUMN_WIDTH = 1100; // each col will not exceed this width
-
-      // DOM refs
-      const root = document.getElementById('masonry-root');
-      const columnsContainer = document.getElementById('masonry-columns-container');
-
-      const lb = document.getElementById('lightbox');
-      const lbImg = document.getElementById('lb-image');
-      const lbTitle = document.getElementById('lb-title');
-      const lbMeta = document.getElementById('lb-meta');
-      const lbClose = document.getElementById('lb-close');
-      const lbNext = document.getElementById('lb-next');
-      const lbPrev = document.getElementById('lb-prev');
-      const lbContent = document.getElementById('lb-content');
-      const lbCaption = document.getElementById('lb-caption');
-
-      let lastCols = null;
-      let lastViewportWidth = null;
-
-      // helpers
-      function getViewportWidth() {
-        if (window.visualViewport && window.visualViewport.width) return Math.round(window.visualViewport.width);
-        return Math.round(document.documentElement.clientWidth || window.innerWidth);
-      }
-      function getLayoutForWidth(w) {
-        for (const bp of BREAKPOINTS) if (w >= bp.minWidth) return { cols: bp.cols, stagger: bp.stagger };
-        return DEFAULT;
-      }
-      function whenImgReady(img) {
-        return new Promise((res) => {
-          if (!img) return res(img);
-          if (img.complete && img.naturalWidth) return res(img);
-          const onDone = () => { img.removeEventListener('load', onDone); img.removeEventListener('error', onDone); res(img); };
-          img.addEventListener('load', onDone);
-          img.addEventListener('error', onDone);
-        });
-      }
-
-      // reserve aspect ratios so heights are stable during moves
-      async function ensureAspectRatios(items) {
-        const all = items.map((el) => {
-          const img = el.querySelector('img');
-          return whenImgReady(img).then(() => {
-            try {
-              const nw = img.naturalWidth || img.width || 1;
-              const nh = img.naturalHeight || img.height || 1;
-              img.style.aspectRatio = `${Math.round(nw)}/${Math.round(nh)}`;
-              img.style.width = '100%';
-              img.style.height = 'auto';
-            } catch (e) {}
-          });
-        });
-        await Promise.all(all);
-      }
-
-      // Build grid columns: use grid + centered maxWidth so each column is wide on large screens
-      function makeColumns(count) {
-        columnsContainer.innerHTML = '';
-        columnsContainer.style.display = 'grid';
-        columnsContainer.style.gridAutoRows = 'min-content';
-        columnsContainer.style.columnGap = GUTTER_PX + 'px';
-        columnsContainer.style.rowGap = ITEM_GAP_PX + 'px';
-        // measure available width
-        const viewport = Math.max(320, document.documentElement.clientWidth || window.innerWidth);
-        // compute container max width so each column doesn't grow beyond MAX_COLUMN_WIDTH
-        const containerMaxWidth = Math.min(viewport, (count * MAX_COLUMN_WIDTH) + ((count - 1) * GUTTER_PX));
-        // set max width & center
-        columnsContainer.style.maxWidth = containerMaxWidth + 'px';
-        columnsContainer.style.marginLeft = 'auto';
-        columnsContainer.style.marginRight = 'auto';
-        // make columns equal width; gridTemplateColumns uses 1fr repeated count times (columns will expand evenly up to maxWidth)
-        columnsContainer.style.gridTemplateColumns = `repeat(${count}, 1fr)`;
-        // create column wrappers as direct children (each column is a vertical flex container)
-        const cols = [];
-        for (let i = 0; i < count; i++) {
-          const c = document.createElement('div');
-          c.className = 'masonry-col';
-          c.style.display = 'flex';
-          c.style.flexDirection = 'column';
-          c.style.gap = ITEM_GAP_PX + 'px';
-          c.dataset.colIndex = String(i);
-          columnsContainer.appendChild(c);
-          cols.push(c);
-        }
-        return cols;
-      }
-
-      // stable round-robin distribution to avoid big reshuffles
-      async function distributeRoundRobin(cols, items) {
-        for (const it of items) {
-          it.style.transition = 'opacity 220ms ease, transform 320ms ease';
-          it.style.opacity = '0';
-        }
-        await new Promise(r => setTimeout(r, 80));
-        const frags = cols.map(() => document.createDocumentFragment());
-        for (let i = 0; i < items.length; i++) {
-          const colIndex = i % cols.length;
-          frags[colIndex].appendChild(items[i]);
-        }
-        for (let i = 0; i < cols.length; i++) cols[i].appendChild(frags[i]);
-        requestAnimationFrame(() => { for (const el of items) el.style.opacity = '1'; });
-      }
-
-      function applyStaggerToColumns(cols, staggerPx) {
-        for (let ci = 0; ci < cols.length; ci++) {
-          const col = cols[ci];
-          const children = Array.from(col.children);
-          for (let i = 0; i < children.length; i++) {
-            const el = children[i];
-            const pattern = [-1, 0.25, 0.5, 0.15];
-            const phase = (ci % pattern.length);
-            const val = pattern[(i + phase) % pattern.length];
-            const offset = Math.round(val * staggerPx);
-            el.style.transform = `translateY(${offset}px)`;
-            el.style.marginBottom = (ITEM_GAP_PX + Math.abs(Math.round(1.1 * staggerPx))) + 'px';
-            el.style.marginTop = '0px';
-          }
-        }
-      }
-
-      function restoreItemsToRoot() {
-        const moved = Array.from(columnsContainer.querySelectorAll('.masonry-item'));
-        if (moved.length) {
-          const frag = document.createDocumentFragment();
-          for (const el of moved) {
-            el.style.transition = '';
-            el.style.opacity = '';
-            el.style.transform = '';
-            el.style.marginTop = '';
-            el.style.marginBottom = '';
-            frag.appendChild(el);
-          }
-          root.appendChild(frag);
-        }
-        root.style.display = '';
-        columnsContainer.setAttribute('aria-hidden', 'false');
-      }
-
-      // main layout (debounced & delta-check)
-      let layoutTimer = null;
-      async function layoutMasonry(force = false) {
-        if (layoutTimer) clearTimeout(layoutTimer);
-        layoutTimer = setTimeout(async () => {
-          try {
-            const vw = getViewportWidth();
-            const layout = getLayoutForWidth(vw);
-            const nCols = layout.cols;
-            const stagger = layout.stagger;
-
-            // delta check to avoid tiny relayouts
-            if (!force) {
-              const widthDelta = lastViewportWidth ? Math.abs(vw - lastViewportWidth) : Infinity;
-              if (lastCols === nCols && widthDelta < MIN_RELAYOUT_WIDTH_DELTA) return;
-            }
-            lastCols = nCols;
-            lastViewportWidth = vw;
-
-            // restore items if they were previously moved
-            if (root.querySelectorAll('.masonry-item').length === 0) restoreItemsToRoot();
-            const items = Array.from(root.querySelectorAll('.masonry-item'));
-            if (!items.length) return;
-
-            // reserve aspect ratios so moves won't change heights
-            await ensureAspectRatios(items);
-
-            // create columns grid
-            const cols = makeColumns(nCols);
-
-            // distribute stable
-            await distributeRoundRobin(cols, items);
-
-            // stagger effect
-            applyStaggerToColumns(cols, stagger);
-
-            // hide source root
-            root.style.display = 'none';
-            columnsContainer.setAttribute('aria-hidden', 'false');
-          } catch (err) {
-            console.warn('[gallery] layout error', err);
-          }
-        }, 16);
-      }
-
-      // initial layout
-      setTimeout(() => layoutMasonry(true), 60);
-
-      // ********** KEY CHANGE: only relayout if column count changes **********
-      function scheduleRelayoutSmart(force = false) {
-        // Debounced wrapper, but only call layout if number of columns will change (or forced)
-        clearTimeout(window.__gal_relax_timer);
-        window.__gal_relax_timer = setTimeout(() => {
-          const vw = getViewportWidth();
-          const newCols = getLayoutForWidth(vw).cols;
-          if (force || newCols !== lastCols) {
-            layoutMasonry(force);
-          } else {
-            // keep current layout — do not redistribute on small visualViewport/jitter/zoom
-          }
-        }, RELAYOUT_DEBOUNCE_MS);
-      }
-
-      // responsive triggers
-      window.addEventListener('resize', () => scheduleRelayoutSmart(true)); // full window resize -> force relayout
-      window.addEventListener('orientationchange', () => scheduleRelayoutSmart(true));
-      if (window.visualViewport) {
-        // visualViewport changes (pinch-zoom) will *not* trigger a relayout unless the column count would change
-        window.visualViewport.addEventListener('resize', () => scheduleRelayoutSmart(false));
-        window.visualViewport.addEventListener('scroll', () => scheduleRelayoutSmart(false));
-      }
-      try {
-        const ro = new ResizeObserver(() => scheduleRelayoutSmart(false));
-        ro.observe(document.body);
-      } catch (e) {}
-      try {
-        const mo = new MutationObserver(() => scheduleRelayoutSmart(true)); // DOM changes -> force
-        mo.observe(root, { childList: true, subtree: true });
-      } catch (e) {}
-
-      // expose helper
-      window.relayoutMasonry = () => layoutMasonry(true);
-
-      // ---------- LIGHTBOX ----------
-      function itemsList() { return Array.from(document.querySelectorAll('.masonry-item')); }
-      function buildArtworksFromDOM() {
-        return itemsList().map((f, i) => {
-          const img = f.querySelector('img');
-          const cap = f.querySelector('.masonry-cap');
-          return { src: img?.getAttribute('src') || '', name: img?.getAttribute('alt') || `Image ${i+1}`, index: i, mtime: cap?.innerText || '' };
-        });
-      }
-
-      function getAvailableSpace(useFullscreen = false) {
-        const vw = useFullscreen ? (screen.width || window.innerWidth) : window.innerWidth;
-        const vh = useFullscreen ? (screen.height || window.innerHeight) : window.innerHeight;
-        const captionH = (lbCaption && lbCaption.getBoundingClientRect) ? lbCaption.getBoundingClientRect().height : 0;
-        const extraMargin = 24;
-        const availableW = Math.max(80, vw - 160);
-        const availableH = Math.max(80, vh - 160 - captionH - extraMargin);
-        return { availableW, availableH, vw, vh, captionH };
-      }
-
-      function applySizingByAspect(imgEl, useFullscreen = false) {
-        lbContent.style.width = '';
-        lbContent.style.maxWidth = '';
-        imgEl.style.width = '';
-        imgEl.style.height = '';
-        imgEl.style.objectFit = 'contain';
-
-        const naturalW = imgEl.naturalWidth || imgEl.width || 1;
-        const naturalH = imgEl.naturalHeight || imgEl.height || 1;
-        const ar = naturalW / naturalH;
-        const { availableW, availableH } = getAvailableSpace(useFullscreen);
-
-        let targetW, targetH;
-        if (ar > 1) {
-          targetW = Math.round(availableW);
-          targetH = Math.round(targetW / ar);
-          if (targetH > availableH) {
-            targetH = Math.round(availableH);
-            targetW = Math.round(targetH * ar);
-          }
-        } else {
-          targetH = Math.round(availableH);
-          targetW = Math.round(targetH * ar);
-          if (targetW > availableW) {
-            targetW = Math.round(availableW);
-            targetH = Math.round(targetW / ar);
-          }
-        }
-
-        imgEl.style.width = targetW + 'px';
-        imgEl.style.height = targetH + 'px';
-        imgEl.style.display = 'block';
-        imgEl.style.marginLeft = 'auto';
-        imgEl.style.marginRight = 'auto';
-
-        const wrapperMax = Math.min(targetW + 32, Math.max(availableW, targetW));
-        lbContent.style.width = wrapperMax + 'px';
-        lbContent.style.maxWidth = Math.min(wrapperMax, window.innerWidth - 16) + 'px';
-      }
-
-      let currentIndex = 0;
-      function openLB(i) {
-        const artworks = buildArtworksFromDOM();
-        if (i < 0 || i >= artworks.length) return;
-        currentIndex = i;
-        const art = artworks[currentIndex];
-        if (!art) return;
-        lbImg.classList.remove('fullscreen');
-        lbContent.classList.remove('fullscreen');
-
-        lbImg.src = art.src;
-        lbImg.alt = art.name;
-        lbTitle.textContent = art.name;
-        lbMeta.textContent = art.mtime || '';
-        lb.classList.remove('hidden');
-        lb.setAttribute('aria-hidden', 'false');
-        lbClose.focus();
-
-        lbImg.onload = () => {
-          applySizingByAspect(lbImg, !!document.fullscreenElement);
-          lbImg.style.transform = 'translateZ(0)';
-        };
-        lbImg.onerror = () => {
-          const { availableW } = getAvailableSpace(false);
-          lbImg.style.width = Math.min(availableW, 800) + 'px';
-          lbImg.style.height = 'auto';
-          lbContent.style.width = lbImg.style.width;
-        };
-      }
-
-      function closeLB() {
-        if (document.fullscreenElement) {
-          try { document.exitFullscreen(); } catch (e) {}
-        }
-        lbContent.style.width = '';
-        lbContent.style.maxWidth = '';
-        lb.classList.add('hidden');
-        lb.setAttribute('aria-hidden', 'true');
-        lbImg.src = '';
-      }
-
-      function nextLB() { const arts = buildArtworksFromDOM(); currentIndex = (currentIndex + 1) % arts.length; openLB(currentIndex); }
-      function prevLB() { const arts = buildArtworksFromDOM(); currentIndex = (currentIndex - 1 + arts.length) % arts.length; openLB(currentIndex); }
-
-      // click delegation on grid container
-      columnsContainer.addEventListener('click', (e) => {
-        const fig = e.target.closest('.masonry-item');
-        if (!fig) return;
-        const img = fig.querySelector('img');
-        const src = img?.getAttribute('src') || '';
-        const list = buildArtworksFromDOM();
-        const idx = list.findIndex(a => a.src === src);
-        openLB(idx >= 0 ? idx : 0);
-      });
-
-      columnsContainer.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          const fig = e.target.closest('.masonry-item');
-          if (!fig) return;
-          const src = (fig.querySelector('img')?.getAttribute('src')) || '';
-          const list = buildArtworksFromDOM();
-          const idx = list.findIndex(a => a.src === src);
-          openLB(idx >= 0 ? idx : 0);
-        }
-      });
-
-      lbClose.addEventListener('click', closeLB);
-      lbNext.addEventListener('click', nextLB);
-      lbPrev.addEventListener('click', prevLB);
-      lb.addEventListener('click', (e) => { if (e.target === lb) closeLB(); });
-
-      lbImg.addEventListener('dblclick', async (e) => {
-        e.stopPropagation();
-        try {
-          if (document.fullscreenElement) await document.exitFullscreen();
-          else await lbContent.requestFullscreen();
-        } catch (err) {}
-      });
-
-      let lastTap = 0;
-      lbImg.addEventListener('touchend', (e) => {
-        const now = Date.now();
-        if (now - lastTap < 300) {
-          e.preventDefault();
-          (async () => {
-            try {
-              if (document.fullscreenElement) await document.exitFullscreen();
-              else await lbContent.requestFullscreen();
-            } catch (err) {}
-          })();
-          lastTap = 0;
-        } else lastTap = now;
-      }, { passive: false });
-
-      document.addEventListener('keydown', (e) => {
-        if (lb.classList.contains('hidden')) return;
-        if (e.key === 'Escape') closeLB();
-        if (e.key === 'ArrowRight') nextLB();
-        if (e.key === 'ArrowLeft') prevLB();
-      });
-    })();
+  <script is:inline>
+    function openLightbox(src, title) {
+      const lb = document.getElementById("lightbox");
+      document.getElementById("lb-img").src = src;
+      document.getElementById("lb-title").innerText = title;
+      lb.classList.remove("hidden");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.add("hidden");
+    }
+    // allow Esc to close
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
   </script>
 
   <style>
-    /* scaffolding */
-    .masonry-root { display: block; }
-    .masonry-columns-container {
-      margin-top: 0.75rem;
-      width: 100%;
-      box-sizing: border-box;
-      padding-left: 8px;
-      padding-right: 8px;
+    /* Masonry via CSS columns */
+    .gallery-masonry {
+      column-count: 1;
+      column-gap: 1rem;
+    }
+    @media (min-width: 640px) { .gallery-masonry { column-count: 2; } }
+    @media (min-width: 1024px) { .gallery-masonry { column-count: 3; } }
+
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 1rem;
+      cursor: pointer;
     }
 
-    .masonry-col { padding-bottom: 6px; }
-
-    .masonry-item {
-      display: block;
+    .gallery-img {
       width: 100%;
-      box-sizing: border-box;
-      background: transparent;
+      display: block;
       border-radius: 8px;
-      overflow: visible;
-      vertical-align: top;
-      transition: transform 320ms ease, opacity 260ms ease;
-      will-change: transform, opacity;
-    }
-
-    .masonry-img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 10px;
       object-fit: cover;
-      box-shadow: 0 8px 28px rgba(2,6,23,0.06);
-      transition: transform 320ms ease, box-shadow 320ms ease;
+      /* Reserve space and prevent layout shift */
+      aspect-ratio: attr(width) / attr(height);
     }
 
-    .masonry-item:hover .masonry-img { transform: translateY(-6px) scale(1.01); box-shadow: 0 18px 50px rgba(2,6,23,0.12); }
-
-    .masonry-cap { margin-top: .5rem; font-size: 12px; color: #475569; }
+    .gallery-cap {
+      margin-top: .5rem;
+      font-size: .875rem;
+      color: #475569;
+      text-align: center;
+    }
 
     /* Lightbox */
-    .lb-img { object-fit: contain; border-radius: 8px; transition: transform 160ms ease; user-select: none; }
-    #lb-caption { background: rgba(255,255,255,0.95); }
-
-    @media (max-width: 640px) {
-      .masonry-columns-container { padding-left: 4px; padding-right: 4px; }
-      .masonry-img { border-radius: 8px; }
+    .lightbox {
+      position: fixed; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.8);
+      z-index: 50;
+    }
+    .lightbox.hidden { display: none; }
+    .lightbox-backdrop {
+      position: absolute; inset: 0;
+    }
+    .lightbox-content {
+      position: relative;
+      max-width: 90vw; max-height: 90vh;
+      background: transparent;
+      display: flex; flex-direction: column; align-items: center;
+      gap: .5rem;
+    }
+    .lb-img {
+      max-width: 100%; max-height: 80vh;
+      border-radius: 8px;
+    }
+    .lb-title {
+      color: #fff;
+      font-size: 1.125rem;
+      text-align: center;
+    }
+    .lb-close {
+      position: absolute; top: .5rem; right: .5rem;
+      background: transparent; border: none;
+      color: #fff; font-size: 2rem; cursor: pointer;
     }
   </style>
 </BaseLayout>

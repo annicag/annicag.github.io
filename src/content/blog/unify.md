@@ -4,9 +4,10 @@ url: "unify"
 description: "An interactive web application expanding social music engagement using Spotify data."
 pubDate: "August 2024"
 heroImage: "/unify1.png"
-tags: ["Web Development", "UI/UX", "Database Engineering"]
+tags: ["Web Development", "UI/UX", "Database Engineering", "Coding"]
 roles: "Interface Designer, Brand Designer, Database Developer"
 duration: "4 months"
+published: true
 ---
 
 ## Project Overview

@@ -4,9 +4,10 @@ url: "clock"
 description: "Designing an intuitive interface and created a paper prototype for a digital clock with multiple features and settings."
 pubDate: "Sep 12 2029"
 heroImage: "/post_img.webp"
-tags: ["UI UX"]
+tags: ["UI/UX"]
 roles: "UI/UX Designer, Prototyping, User Testing"
 duration: "2 weeks"
+published: false
 ---
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
