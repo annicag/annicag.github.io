@@ -9,7 +9,7 @@ heroImage: "/bandit1.png"
 tags: ["UI/UX", "Product Design"]
 roles: "UI/UX Designer, Figma Engineering"
 duration: "2 days"
-featured: true
+featured: false
 published: true
 ---
 
