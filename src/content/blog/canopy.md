@@ -159,4 +159,3 @@ The goal is that the **chair-side hardware stays on the back**, while the canopy
 - Explore a version with **3D-printed hinge components** to make the design easier to reproduce in a makerspace.
 
 This project showcases my approach to **assistive technology design**: starting from lived experience, translating constraints into clear design goals, and iterating toward a solution that fits into a real person’s everyday life.
-::contentReference[oaicite:0]{index=0}
