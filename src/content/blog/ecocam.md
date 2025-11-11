@@ -4,8 +4,8 @@ pitch: "Kids' Exploration Toy Interface Design"
 url: "ecocam"
 description: "Designing a children's toy camera with an intuitive interface that promotes outdoor play, exploration, learning, and creativity through scrapbooking."
 pubDate: "Dec 10 2024"
-thumbnail: "/ecocam1.png"
-heroImage: "/ecocam1.png"
+thumbnail: "/ecocam/banner.png"
+heroImage: "/ecocam/banner.png"
 tags: ["UI/UX", "Product Design"]
 roles: "Visual Design Lead, UI/UX Researcher, UI/UX Designer, Figma Engineering, Interaction Design, Product Ideation and Research"
 duration: "2 months"
@@ -40,23 +40,23 @@ Stakeholders of ECOCAM include children, parents / guardians / caregivers, educa
 <table style="border-top: 1px solid #BDBCBC; border-bottom: 1px solid #BDBCBC; border-collapse: collapse;">
   <tr>
     <td style="vertical-align: top;"><strong>Protective iPad Case with Ergonomic Grip</strong><br><br>Protective case with ergonomic grip for kids, reduces damage risk<br><br>Our toy would focus on durability and ergonomic features to ensure safe, comfortable use for children, with additional educational elements.</td>
-    <td><img src="/ecocam_competetive_4.jpeg" alt="iPad with grip" style="padding: 0; margin: 0;"></td>
+    <td><img src="/ecocam/competetive_4.jpeg" alt="iPad with grip" style="padding: 0; margin: 0;"></td>
   </tr>
   <tr>
     <td style="vertical-align: top;"><strong>Nintendo DS / Switch</strong><br><br>Portable gaming systems with versatile use, entertainment-focused<br><br>We would create a device with similar analog controls to help with children's dexterity. It would also be portable, so that kids can take it outside and to limit screen time while promoting educational content.<br><br></td>
-    <td><img src="/ecocam_competetive_3.jpeg" alt="Nintendo DS" style="padding: 0; margin: 0;"><br><img src="/ecocam_competetive_5.jpeg" alt="Nintendo Switch" style="padding: 0; margin: 0;"></td>
+    <td><img src="/ecocam/competetive_3.jpeg" alt="Nintendo DS" style="padding: 0; margin: 0;"><br><img src="/ecocam_competetive_5.jpeg" alt="Nintendo Switch" style="padding: 0; margin: 0;"></td>
   </tr>
   <tr>
     <td style="vertical-align: top;"><strong>Kids Toy Camera</strong><br><br>Simple, child-friendly cameras, designed for capturing photos with no distractions<br><br>Our toy's main feature will be a camera, but also incorporate interactive learning features, encouraging children to explore their surroundings through photography.<br><br></td>
-    <td><img src="/ecocam_competetive_2.jpeg" alt="Toy Camera" style="padding: 0; margin: 0;"></td>
+    <td><img src="/ecocam/competetive_2.jpeg" alt="Toy Camera" style="padding: 0; margin: 0;"></td>
   </tr>
   <tr>
     <td style="vertical-align: top;"><strong>Pokedex</strong><br><br>A portable electronic encyclopedia - fictional tool from Pokemon that combines object identification with interactive learning. <br><br>Our toy will take great inspiration from the 'Pokedex' and would include more advanced learning feature, providing descriptive educational content based on real-world object recognition.<br><br></td>
-    <td><img src="/ecocam_competetive_1.jpeg" alt="Pokedex" style="padding: 0; margin: 0;"></td>
+    <td><img src="/ecocam/competetive_1.jpeg" alt="Pokedex" style="padding: 0; margin: 0;"></td>
   </tr>
   <tr>
     <td style="vertical-align: top;"><strong>Kids Digital Magnifying Toy</strong><br><br>Toy designed to encourage exploration, offering magnification and basic learning tools<br><br>Our toy would enhance exploration with a focus on interactive, visual discovery.</td>
-    <td><img src="/ecocam_competetive_6.jpeg" alt="Magnifying Toy" style="padding: 0; margin: 0;"></td>
+    <td><img src="/ecocam/competetive_6.jpeg" alt="Magnifying Toy" style="padding: 0; margin: 0;"></td>
   </tr>
 </table>
 
@@ -65,7 +65,7 @@ Stakeholders of ECOCAM include children, parents / guardians / caregivers, educa
 Additionally, we browsed the Target toy aisle to get a better sense of what options are available to the average consumer at a big box store.
 
 
-![Toy Aisle](/ecocam_store.png)
+![Toy Aisle](/ecocam/store.png)
 
 **Pros:**
 
@@ -89,7 +89,7 @@ Additionally, we browsed the Target toy aisle to get a better sense of what opti
 Our EcoCam addresses these gaps by encouraging outdoor exploration and education through a gamified system that keeps kids engaged.
 
 ## Brainstorm
-![notes](/ecocam_brainstorm.png)
+![notes](/ecocam/brainstorm.png)
 
 ## Prospective User Interviews
 
@@ -116,18 +116,18 @@ Our EcoCam addresses these gaps by encouraging outdoor exploration and education
 - Prefers bright colors like pink or purple for the camera’s design
 
 ## Personas
-![Persona Sheet](/ecocam_persona1.png)
-![Persona Sheet](/ecocam_persona2.png)
-![Persona Sheet](/ecocam_persona3.png)
-![Persona Sheet](/ecocam_persona4.png)
-![Persona Sheet](/ecocam_persona5.png)
+![Persona Sheet](/ecocam/persona1.png)
+![Persona Sheet](/ecocam/persona2.png)
+![Persona Sheet](/ecocam/persona3.png)
+![Persona Sheet](/ecocam/persona4.png)
+![Persona Sheet](/ecocam/persona5.png)
 
 ## Flow Diagrams and Storyboards
-![Storyboard](/ecocam_storyboard.png)
-![Flow Diagram](/ecocam_flow.png)
+![Storyboard](/ecocam/storyboard.png)
+![Flow Diagram](/ecocam/flow.png)
 
 ## Paper Prototype Testing
-![Paper Prototype](/ecocam_paper_prototype.png)
+![Paper Prototype](/ecocam/paper_prototype.png)
 The prototype works by sliding a phone into the cardboard holder. The paper prototype leverages a smartphone as the display interface, allowing us to use readily available tools to conduct low-fidelity testing of interaction design, usability, and workflow functionality.
 
 
@@ -138,7 +138,7 @@ The prototype works by sliding a phone into the cardboard holder. The paper prot
 # Phase 2: Wireframes
 
 ## Figma Wireframe
-![Wireframe](/ecocam_figma_wireframe.png)
+![Wireframe](/ecocam/figma_wireframe.png)
 
 ## User Test Results
 Our prototype was tested with five participants, including two children (ages 6 and 9) and three adults (ages 22, 36, and 39). Users were introduced to the product concept and guided through the setup process. They explored core functionalities such as onboarding, setting up the device, navigating the interface, scanning objects, and interacting with features like badges and quests.
@@ -172,23 +172,23 @@ At this stage, the most important revisions are to create colorful, engaging vis
 <table style="border-collapse: collapse; border: none; margin: 0; padding: 0;">
   <tr>
     <td style="padding: 0; margin: 0; border: none;">
-      <img src="/ecocam_moodboard1.png" alt="Moodboard" style="margin: 0; padding: 0; border: none;">
+      <img src="/ecocam/moodboard1.png" alt="Moodboard" style="margin: 0; padding: 0; border: none;">
     </td>
     <td style="padding: 0; margin: 0; border: none;">
-      <img src="/ecocam_moodboard2.png" alt="Moodboard" style="margin: 0; padding: 0; border: none;">
-    </td>
-  </tr>
-  <tr>
-    <td style="padding: 0; margin: 0; border: none;">
-      <img src="/ecocam_moodboard3.png" alt="Moodboard" style="margin: 0; padding: 0; border: none;">
-    </td>
-    <td style="padding: 0; margin: 0; border: none;">
-      <img src="/ecocam_moodboard4.png" alt="Moodboard" style="margin: 0; padding: 0; border: none;">
+      <img src="/ecocam/moodboard2.png" alt="Moodboard" style="margin: 0; padding: 0; border: none;">
     </td>
   </tr>
   <tr>
     <td style="padding: 0; margin: 0; border: none;">
-      <img src="/ecocam_moodboard5.png" alt="Moodboard" style="margin: 0; padding: 0; border: none;">
+      <img src="/ecocam/moodboard3.png" alt="Moodboard" style="margin: 0; padding: 0; border: none;">
+    </td>
+    <td style="padding: 0; margin: 0; border: none;">
+      <img src="/ecocam/moodboard4.png" alt="Moodboard" style="margin: 0; padding: 0; border: none;">
+    </td>
+  </tr>
+  <tr>
+    <td style="padding: 0; margin: 0; border: none;">
+      <img src="/ecocam/moodboard5.png" alt="Moodboard" style="margin: 0; padding: 0; border: none;">
     </td>
   </tr>
 </table>
@@ -198,11 +198,11 @@ The final design will draw inspiration from all five mood boards, but will prima
 The interface will use hand-drawn, sketchbook-inspired graphics to promote creativity and exploration. Combining playful visuals with natural tones, the toy will offer an engaging, immersive experience that encourages outdoor discovery and a connection with nature.
 
 ## Visual Design Ideation
-![Visual Design](/ecocam_visualidea2.png)
-![Visual Design](/ecocam_visualidea1.png)
+![Visual Design](/ecocam/visualidea2.png)
+![Visual Design](/ecocam/visualidea1.png)
 
 ## New Figma Prototype
-![Prototype](/ecocam_figma1.png)
+![Prototype](/ecocam/figma1.png)
 
 ## User Test Results
 Test 1: Teenager (16 years old)
@@ -244,30 +244,30 @@ Testing revealed the need for an improved onboarding experience, with clearer gu
 # Phase 4: Final Product
 
 ## Finalized Design
-![EcoCam Interface](/ecocam1.png)
+![EcoCam Interface](/ecocam/ecocam1.png)
 <table style="border-collapse: collapse; border: none; margin: 0; padding: 0;">
   <tr>
     <td style="padding: 0; margin: 0; border: none;">
-      <img src="/ecocam_finaldesign1.png" alt="EcoCam Interface" style="margin: 0; padding: 0; border: none;">
+      <img src="/ecocam/finaldesign1.png" alt="EcoCam Interface" style="margin: 0; padding: 0; border: none;">
     </td>
     <td style="padding: 0; margin: 0; border: none;">
-      <img src="/ecocam_finaldesign2.png" alt="EcoCam Interface" style="margin: 0; padding: 0; border: none;">
-    </td>
-  </tr>
-  <tr>
-    <td style="padding: 0; margin: 0; border: none;">
-      <img src="/ecocam_finaldesign3.png" alt="EcoCam Interface" style="margin: 0; padding: 0; border: none;">
-    </td>
-    <td style="padding: 0; margin: 0; border: none;">
-      <img src="/ecocam_finaldesign4.png" alt="EcoCam Interface" style="margin: 0; padding: 0; border: none;">
+      <img src="/ecocam/finaldesign2.png" alt="EcoCam Interface" style="margin: 0; padding: 0; border: none;">
     </td>
   </tr>
   <tr>
     <td style="padding: 0; margin: 0; border: none;">
-      <img src="/ecocam_finaldesign5.png" alt="EcoCam Interface" style="margin: 0; padding: 0; border: none;">
+      <img src="/ecocam/finaldesign3.png" alt="EcoCam Interface" style="margin: 0; padding: 0; border: none;">
     </td>
     <td style="padding: 0; margin: 0; border: none;">
-      <img src="/ecocam_finaldesign6.png" alt="EcoCam Interface" style="margin: 0; padding: 0; border: none;">
+      <img src="/ecocam/finaldesign4.png" alt="EcoCam Interface" style="margin: 0; padding: 0; border: none;">
+    </td>
+  </tr>
+  <tr>
+    <td style="padding: 0; margin: 0; border: none;">
+      <img src="/ecocam/finaldesign5.png" alt="EcoCam Interface" style="margin: 0; padding: 0; border: none;">
+    </td>
+    <td style="padding: 0; margin: 0; border: none;">
+      <img src="/ecocam/finaldesign6.png" alt="EcoCam Interface" style="margin: 0; padding: 0; border: none;">
     </td>
   </tr>
 </table>
