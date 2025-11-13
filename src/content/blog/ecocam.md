@@ -11,9 +11,9 @@ thumbnail: "/ecocam/banner.png"
 heroImage: "/ecocam/wide_banner.png"
 
 tags: ["UI/UX", "Product Design"]
-roles: ["UI/UX", "Product Design", "Figma"]
-team: ["UI/UX", "Product Design", "Figma"]
-tools: ["UI/UX", "Product Design", "Figma"]
+roles: ["UX Researcher", "Interaction Designer", "UI Designer"]
+team: ["Tufts ENP undergraduates (team of 5)"]
+tools: ["Figma", "Google Docs", "Qualtrics"]
 
 duration: "2 months"
 
