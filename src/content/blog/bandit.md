@@ -7,7 +7,7 @@ pubDate: "Sep 11 2022"
 thumbnail: "/bandit1.png"
 heroImage: "/bandit1.png"
 tags: ["UI/UX", "Product Design"]
-roles: "UI/UX Designer, Figma Engineering"
+roles: ["UI/UX Designer", "Figma Engineering"]
 duration: "2 days"
 featured: false
 published: true

@@ -5,7 +5,7 @@ description: "Designing an intuitive interface and created a paper prototype for
 pubDate: "Sep 12 2029"
 heroImage: "/post_img.webp"
 tags: ["UI/UX"]
-roles: "UI/UX Designer, Prototyping, User Testing"
+roles: ["UI/UX Designer", "Prototyping", "User Testing"]
 duration: "2 weeks"
 published: false
 ---

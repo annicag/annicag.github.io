@@ -5,7 +5,7 @@ description: "Designing a mobile-first PWA that leverages cognitive-psychology p
 pubDate: "May 01 2025"
 heroImage: "/mnemora_hero.png"
 tags: ["UI UX", "Product Design", "Cognitive Psychology", "EdTech"]
-roles: "UI/UX Designer, Figma Prototyper"
+roles: ["UI/UX Designer", "Figma Prototyper"]
 duration: "4 weeks"
 ---
 

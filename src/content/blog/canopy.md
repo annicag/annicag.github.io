@@ -7,7 +7,7 @@ pubDate: "Nov 09 2025"
 thumbnail: "/canopy/canopy_banner.png"
 heroImage: "/canopy/canopy_banner.png"
 tags: ["Assistive Technology", "Human Factors", "CAD"]
-roles: "Assistive Tech Designer, Human Factors Researcher"
+roles: ["Assistive Tech Designer", "Human Factors Researcher"]
 duration: "Ongoing"
 featured: true
 published: true

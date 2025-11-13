@@ -5,7 +5,7 @@ description: "I modeled a grandfather clock in SolidWorks, created detailed draw
 pubDate: 2024-04-01
 heroImage: "/clock_banner.png"
 tags: ["CAD"]
-roles: "CAD modeling, drawing, animating"
+roles: ["CAD modeling", "drawing", "animating"]
 duration: "4 weeks"
 published: true
 ---

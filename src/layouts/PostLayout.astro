@@ -1,21 +1,37 @@
 ---
-import { type BlogSchema } from "../content/config";
 import BaseLayout from "./BaseLayout.astro";
 import dayjs from "dayjs";
 import localizedFormat from "dayjs/plugin/localizedFormat";
-
-export interface Props extends BlogSchema {}
-
-const { title, url, description, pubDate, updatedDate, heroImage, badge, tags = [], roles, duration } = Astro.props;
-dayjs.extend(localizedFormat);
-const displayDate = dayjs(pubDate).format("ll");
 import { Image } from "astro:assets";
+
+dayjs.extend(localizedFormat);
+
+// Pull props directly with array defaults
+const {
+  title,
+  url,
+  description,
+  pubDate,
+  updatedDate,
+  heroImage,
+  badge,
+  tags = [],
+  roles = [],
+  duration,
+  team = [],
+  tools = [],
+} = Astro.props;
+
+const displayDate = pubDate ? dayjs(pubDate).format("ll") : null;
 ---
+
 <meta name="robots" content="noindex,nofollow" />
 
 <BaseLayout title={title} description={description} image={heroImage} ogType="article">
   <main class="w-full">
-    <article class="prose prose-lg w-full max-w-none prose-img:mx-auto px-4">
+    <article
+      class="prose w-full max-w-none prose-img:mx-auto px-4 sm:px-6 text-neutral-content prose-headings:text-base-content"
+    >
       {heroImage && (
         <Image
           width={750}
@@ -23,29 +39,112 @@ import { Image } from "astro:assets";
           format="webp"
           src={heroImage}
           alt={title}
-          class="w-full mb-6"
+          class="w-full mb-4 sm:mb-6"
         />
       )}
-      <h1 class="title my-2 text-3xl font-bold">{title}</h1>
-      {description}
-      <br /><br />
-      <b>Skills:</b> {badge && <div class="badge badge-secondary my-1 inline-block">{badge}</div>}
-      {
-        tags &&
-          tags.map((tag) => (
-            <a href={`/blog/tag/${tag}`} class="badge badge-outline ml-2 no-underline">
-              {tag}
-            </a>
-          ))
-      }
-      <br />
-      <b>Duration: </b> {duration}
-      <br />
-      <b>Roles: </b> {roles}
-      <div class="divider my-2"></div>
+
+      <h1 class="title my-2 text-2xl sm:text-3xl font-bold text-base-content">
+        {title}
+      </h1>
+
+      <p class="mt-2 text-sm sm:text-base leading-relaxed">
+        {description}
+      </p>
+
+      {/* Info row – each block only shows if it has content */}
+      <section
+        class="not-prose mt-6 flex flex-wrap lg:flex-nowrap gap-4 sm:gap-6 text-sm text-neutral-content"
+      >
+        {/* Roles */}
+        {Array.isArray(roles) && roles.length > 0 && (
+          <div class="flex-1 min-w-[150px] sm:min-w-[180px]">
+            <p class="text-[0.7rem] sm:text-xs font-semibold tracking-[0.2em] uppercase text-base-content">
+              Role
+            </p>
+            <ul class="mt-1 space-y-1 pl-4 list-disc">
+              {roles.map((role) => (
+                <li>{role}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* Team */}
+        {Array.isArray(team) && team.length > 0 && (
+          <div class="flex-1 min-w-[150px] sm:min-w-[180px]">
+            <p class="text-[0.7rem] sm:text-xs font-semibold tracking-[0.2em] uppercase text-base-content">
+              Team
+            </p>
+            <ul class="mt-1 space-y-1 pl-4 list-disc">
+              {team.map((member) => (
+                <li>{member}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* Timeline / Duration */}
+        {duration && (
+          <div class="flex-1 min-w-[150px] sm:min-w-[180px]">
+            <p class="text-[0.7rem] sm:text-xs font-semibold tracking-[0.2em] uppercase text-base-content">
+              Timeline
+            </p>
+            <p class="mt-1 text-sm leading-snug">
+              {duration}
+            </p>
+          </div>
+        )}
+
+        {/* Skills (badge + tags) */}
+        {(badge || (Array.isArray(tags) && tags.length > 0)) && (
+          <div class="flex-1 min-w-[150px] sm:min-w-[180px]">
+            <p class="text-[0.7rem] sm:text-xs font-semibold tracking-[0.2em] uppercase text-base-content">
+              Skills
+            </p>
+            <div class="mt-1 flex flex-wrap gap-2">
+              {badge && (
+                <div class="badge badge-secondary badge-sm sm:badge-md my-0.5 inline-block">
+                  {badge}
+                </div>
+              )}
+              {Array.isArray(tags) &&
+                tags.map((tag) => (
+                  <a
+                    href={`/blog/tag/${tag}`}
+                    class="badge badge-outline badge-sm sm:badge-md no-underline"
+                    key={tag}
+                  >
+                    {tag}
+                  </a>
+                ))}
+            </div>
+          </div>
+        )}
+
+        {/* Tools */}
+        {Array.isArray(tools) && tools.length > 0 && (
+          <div class="flex-1 min-w-[150px] sm:min-w-[180px]">
+            <p class="text-[0.7rem] sm:text-xs font-semibold tracking-[0.2em] uppercase text-base-content">
+              Tools
+            </p>
+            <ul class="mt-1 space-y-1 pl-4 list-disc">
+              {tools.map((tool) => (
+                <li>{tool}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+
+      <div class="divider my-6" />
+
       <slot />
+
       <div class="mt-8">
-        <a href="/projects" class="btn btn-outline ml-5">
+        <a
+          href="/projects"
+          class="btn btn-outline btn-sm sm:btn-md ml-1 sm:ml-5 text-xs sm:text-sm leading-tight h-auto"
+        >
           See more projects
         </a>
       </div>

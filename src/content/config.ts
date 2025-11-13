@@ -10,13 +10,21 @@ const blogSchema = z.object({
     thumbnail: z.string().optional(), // Add thumbnail field
     heroImage: z.string().optional(),
     badge: z.string().optional(),
-    tags: z.array(z.string()).refine(items => new Set(items).size === items.length, {
-        message: 'tags must be unique',
-    }).optional(),
-    roles: z.string().optional(),  // Add roles field
-    duration: z.string().optional(),  // Add duration field
-    featured: z.boolean().optional(),  // Add featured field
-    published: z.boolean().optional(),  // Add published field
+    tags: z
+        .array(z.string())
+        .refine((items) => new Set(items).size === items.length, {
+            message: "tags must be unique",
+        })
+        .optional(),
+
+    // Arrays for all of these:
+    roles: z.array(z.string()).optional(),
+    team: z.array(z.string()).optional(),
+    tools: z.array(z.string()).optional(),
+
+    duration: z.string().optional(),   // duration field
+    featured: z.boolean().optional(),  // featured field
+    published: z.boolean().optional(), // published field
 });
 
 const storeSchema = z.object({
@@ -39,6 +47,6 @@ const blogCollection = defineCollection({ schema: blogSchema });
 const storeCollection = defineCollection({ schema: storeSchema });
 
 export const collections = {
-    'blog': blogCollection,
-    'store': storeCollection
-}
+    blog: blogCollection,
+    store: storeCollection,
+};

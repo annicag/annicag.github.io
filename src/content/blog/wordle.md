@@ -5,7 +5,7 @@ description: "A fully interactive Wordle-style web application designed with int
 pubDate: "July 2024"
 heroImage: "/wordle_banner.png"
 tags: ["Game Development", "UI/UX", "JavaScript", "Coding"]
-roles: "UX Designer, Frontend Developer"
+roles: ["UX Designer", "Frontend Developer"]
 duration: "4 weeks"
 published: true
 ---

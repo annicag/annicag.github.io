@@ -1,14 +1,22 @@
 ---
 title: "Ecocam"
-pitch: "Kids' Exploration Toy Interface Design" 
+pitch: "Interface Design - Kids' Exploration Toy" 
 url: "ecocam"
+
 description: "Designing a children's toy camera with an intuitive interface that promotes outdoor play, exploration, learning, and creativity through scrapbooking."
+
 pubDate: "Dec 10 2024"
+
 thumbnail: "/ecocam/banner.png"
-heroImage: "/ecocam/banner.png"
+heroImage: "/ecocam/wide_banner.png"
+
 tags: ["UI/UX", "Product Design"]
-roles: "Visual Design Lead, UI/UX Researcher, UI/UX Designer, Figma Engineering, Interaction Design, Product Ideation and Research"
+roles: ["UI/UX", "Product Design", "Figma"]
+team: ["UI/UX", "Product Design", "Figma"]
+tools: ["UI/UX", "Product Design", "Figma"]
+
 duration: "2 months"
+
 featured: true
 published: true
 ---
@@ -93,6 +101,9 @@ Our EcoCam addresses these gaps by encouraging outdoor exploration and education
 
 ## Prospective User Interviews
 
+To ground the design in real audience needs, we conducted interviews with a parent, a camp counselor, and a child. These conversations validated assumptions, revealed hidden requirements, and highlighted priorities for usability and accessibility.
+Here are the interviewees and takeaways:
+
 **Parent** (36 years old)
 
 - Limits screen time for children and prefers educational content in moderation
@@ -116,11 +127,98 @@ Our EcoCam addresses these gaps by encouraging outdoor exploration and education
 - Prefers bright colors like pink or purple for the camera’s design
 
 ## Personas
-![Persona Sheet](/ecocam/persona1.png)
-![Persona Sheet](/ecocam/persona2.png)
-![Persona Sheet](/ecocam/persona3.png)
-![Persona Sheet](/ecocam/persona4.png)
-![Persona Sheet](/ecocam/persona5.png)
+
+<div class="carousel-wrapper" id="ecocam-persona-wrapper">
+  <button class="carousel-arrow prev" aria-label="Previous persona">&lsaquo;</button>
+
+  <div class="carousel-track" id="ecocam-persona-carousel">
+    <img src="/ecocam/persona1.png" alt="Persona 1: Nature-loving child" />
+    <img src="/ecocam/persona2.png" alt="Persona 2: Parent or caregiver" />
+    <img src="/ecocam/persona3.png" alt="Persona 3: Educator or counselor" />
+    <img src="/ecocam/persona4.png" alt="Persona 4: Tech-curious child" />
+    <img src="/ecocam/persona5.png" alt="Persona 5: Outdoor explorer" />
+  </div>
+
+  <button class="carousel-arrow next" aria-label="Next persona">&rsaquo;</button>
+</div>
+
+<div class="carousel-dots" id="ecocam-persona-dots"></div>
+
+<script>
+  (function () {
+    const wrapper = document.getElementById("ecocam-persona-wrapper");
+    if (!wrapper) return;
+
+    const track = wrapper.querySelector("#ecocam-persona-carousel");
+    const slides = Array.from(track.children);
+    const total = slides.length;
+    let currentIndex = 0;
+
+    const prevBtn = wrapper.querySelector(".carousel-arrow.prev");
+    const nextBtn = wrapper.querySelector(".carousel-arrow.next");
+    const dotsContainer = document.getElementById("ecocam-persona-dots");
+
+    // Create dots
+    slides.forEach((_, i) => {
+      const dot = document.createElement("span");
+      dot.className = "dot";
+      dot.dataset.index = i;
+      dot.addEventListener("click", () => scrollToIndex(i));
+      dotsContainer.append(dot);
+    });
+    const dots = Array.from(dotsContainer.children);
+
+    function updateDots(idx) {
+      dots.forEach((d) => d.classList.toggle("active", d.dataset.index == idx));
+    }
+
+    function scrollToIndex(idx) {
+      const slide = slides[idx];
+      const offset =
+        slide.offsetLeft - (track.clientWidth - slide.clientWidth) / 2;
+      track.scrollTo({ left: offset, behavior: "smooth" });
+      currentIndex = idx;
+      updateDots(idx);
+    }
+
+    prevBtn.addEventListener("click", () => {
+      const newIndex = (currentIndex - 1 + total) % total;
+      scrollToIndex(newIndex);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      const newIndex = (currentIndex + 1) % total;
+      scrollToIndex(newIndex);
+    });
+
+    // Keep currentIndex in sync if user swipes manually
+    let isScrolling;
+    track.addEventListener("scroll", () => {
+      window.clearTimeout(isScrolling);
+      isScrolling = setTimeout(() => {
+        const trackCenter = track.scrollLeft + track.clientWidth / 2;
+        let closest = 0,
+          minDiff = Infinity;
+        slides.forEach((s, i) => {
+          const slideCenter = s.offsetLeft + s.clientWidth / 2;
+          const diff = Math.abs(trackCenter - slideCenter);
+          if (diff < minDiff) {
+            minDiff = diff;
+            closest = i;
+          }
+        });
+        if (closest !== currentIndex) {
+          currentIndex = closest;
+          updateDots(closest);
+        }
+      }, 100);
+    });
+
+    // Initialize
+    scrollToIndex(0);
+  })();
+</script>
+
 
 ## Flow Diagrams and Storyboards
 ![Storyboard](/ecocam/storyboard.png)

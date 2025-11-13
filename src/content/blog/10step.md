@@ -4,10 +4,11 @@ pitch: "UX Overhaul - Social Support"
 url: "10step"
 description: "A revamp of the My 10th Step app, focusing on enhanced social features and UI improvements to create a more engaging and user-friendly experience."
 pubDate: "Mar 12 2025"
-thumbnail: "/10step/banner.png"
-heroImage: "/10step/banner.png"
+thumbnail: "/10step/wide_banner.png"
+heroImage: "/10step/super_wide_banner.png"
 tags: ["UI/UX", "Product Design", "Figma"]
-roles: "UI/UX Designer, Product Designer, UX & Product Researcher"
+roles: ["UI/UX Designer", "Product Designer", "UX & Product Researcher"]
+team: ["Tufts ENP undergraduates", "Pitch15 client"]
 duration: "5 months"
 featured: true
 published: true

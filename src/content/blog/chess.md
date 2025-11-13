@@ -5,7 +5,7 @@ description: "A CAD-modeled wizard chess set with still renders and an animated 
 pubDate: 2025-09-22
 heroImage: "/chess/image2.jpg"
 tags: ["CAD", "Animation"]
-roles: "Modeling, Rendering, Animation"
+roles: ["Modeling", "Rendering", "Animation"]
 duration: "3 weeks"
 published: true
 ---

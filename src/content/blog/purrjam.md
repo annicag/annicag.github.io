@@ -5,7 +5,7 @@ description: "Designing and coding a static website for a fictional cover band, 
 pubDate: "Sep 12 2029"
 heroImage: "/purrjam1.png"
 tags: ["UI/UX","Web Design", "Coding"]
-roles: "UI/UX Designer, Brand design, Debugging"
+roles: ["UI/UX Designer", "Brand design", "Debugging"]
 duration: "2 weeks"
 published: true
 ---

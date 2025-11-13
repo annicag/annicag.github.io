@@ -5,7 +5,7 @@ description: "Embedded engine_drawings.pdf — automatically fit to the page wid
 pubDate: 2024-09-22
 heroImage: "/engine/engine.jpeg"
 tags: ["CAD","Drawings"]
-roles: "Documentation"
+roles: ["Documentation"]
 duration: "—"
 published: true
 ---
