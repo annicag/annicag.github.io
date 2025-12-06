@@ -23,6 +23,13 @@ duration: "4 weeks"
 
 ---
 
+
+<iframe
+  src="/mnemora.pdf"
+  title="Presentation"
+  style="width:100%;height:700px;border:0;display:block;"
+></iframe>
+
 ## 1. Problem Statement
 Students struggle to form lasting memories because typical flashcard apps ignore context cues, massed practice, and the emotional motivation that comes from seeing real progress. We needed a single, streamlined mobile experience that:
 1. Reinforces encoding specificity via ambient context prompts  

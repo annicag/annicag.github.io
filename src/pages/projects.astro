@@ -8,22 +8,24 @@ const rawPosts = (await getCollection("blog")).filter(({ data }) => data.publish
 
 // Define our custom tag → category mapping
 const FEATURE_MAP = {
-  CAD:         "builds-cad",
-  Hardware:    "builds-cad",
-  "UI/UX":     "design-web",
-  "Web Design":"design-web",
-  Coding:      "coding",
-  JavaScript:  "coding",
-  TypeScript:  "coding",
+  CAD:           "builds-cad",
+  Hardware:      "builds-cad",
+  "Human Factors": "human-factors",
+  "UI/UX":       "design-web",
+  "Web Design":  "design-web",
+  Coding:        "coding",
+  JavaScript:    "coding",
+  TypeScript:    "coding",
 };
 
 // Category buttons (order matters)
 const CATS = [
-  { id: "all",        label: "All"           },
-  { id: "builds-cad", label: "Builds & CAD"  },
-  { id: "design-web", label: "Design & Web"  },
-  { id: "coding",     label: "Coding"        },
-  { id: "misc",       label: "Miscellaneous" },
+  { id: "all",           label: "All"            },
+  { id: "human-factors", label: "Human Factors"  },
+  { id: "builds-cad",    label: "Builds & CAD"   },
+  { id: "design-web",    label: "Design & Web"   },
+  { id: "coding",        label: "Coding"         },
+  { id: "misc",          label: "Miscellaneous"  },
 ];
 
 // Build projects with all matching categories
@@ -61,7 +63,7 @@ const projects = rawPosts.map(({ data }) => {
       ))}
     </div>
   </div>
-<br>
+  <br>
   <!-- Project List -->
   <div id="project-list" class="flex flex-col">
     {projects.map((p) => (
