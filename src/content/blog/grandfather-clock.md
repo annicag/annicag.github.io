@@ -1,6 +1,6 @@
 ---
 title: "Grandfather Clock in SolidWorks: Modeling & Exploded-View Animation"
-url: "clock"
+url: "grandfather-clock"
 description: "I modeled a grandfather clock in SolidWorks, created detailed drawings, and animated the demo and exploded view."
 pubDate: 2024-04-01
 heroImage: "/clock/clock_banner.png"

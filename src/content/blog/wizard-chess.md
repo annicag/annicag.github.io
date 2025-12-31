@@ -1,6 +1,6 @@
 ---
 title: "Wizard Chess Set: CAD Modeling & Theatrical Animation"
-url: "chess"
+url: "wizard-chess"
 description: "A CAD-modeled wizard chess set with still renders and an animated sequence."
 pubDate: 2025-09-22
 heroImage: "/chess/image2.jpg"

@@ -1,6 +1,6 @@
 ---
 title: "Sterling Engine Drawings"
-url: "engine"
+url: "sterling-engine"
 description: "Embedded engine_drawings.pdf — automatically fit to the page width."
 pubDate: 2024-09-22
 heroImage: "/engine/engine.jpeg"

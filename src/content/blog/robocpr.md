@@ -1,6 +1,6 @@
 ---
 title: "RoboCPR Chest Compression System"
-pitch: "User Interface Requirements for an Automated CPR Device"
+pitch: "User Interface Requirements for CPR Device"
 url: "robocpr"
 description: "A human factors engineering project defining user interface requirements for a next-generation automated chest compression system, focusing on safety, usability, and real-world use."
 pubDate: "Mar 10 2025"
