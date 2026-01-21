@@ -6,6 +6,7 @@ description: "A human factors engineering analysis of continuous glucose monitor
 pubDate: "Feb 20 2025"
 thumbnail: "/medtech/gms_thumbnail.png"
 heroImage: "/medtech/gms_banner.png"
+category: "human-factors"
 tags: ["Human Factors", "Medical Devices", "UX Research"]
 roles: ["Human Factors Engineer", "UX Researcher"]
 team: ["Tufts ENP 110 – Individual Project"]

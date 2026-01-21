@@ -4,13 +4,14 @@ pitch: "Concert & Buddy App Concept Design"
 url: "bandit"
 description: "Designing a mobile app to help users find local music events and like-minded users."
 pubDate: "Sep 11 2022"
-thumbnail: "/bandit1.png"
-heroImage: "/bandit1.png"
+thumbnail: "/bandit/bandit1.png"
+heroImage: "/bandit/bandit1.png"
+category: "design-web"
 tags: ["UI/UX", "Product Design"]
 roles: ["UI/UX Designer", "Figma Engineering"]
 duration: "2 days"
 featured: false
-published: true
+published: false
 ---
 
 ## Project Overview
@@ -27,9 +28,9 @@ This project tackles the challenge of making concerts more inclusive and enjoyab
 ---
 
 ### Target Persona
-![Persona](/bandit_persona1.jpg)
-![Persona](/bandit_persona2.jpg)
-![Persona](/bandit_persona3.jpg)
+![Persona](/bandit/bandit_persona1.jpg)
+![Persona](/bandit/bandit_persona2.jpg)
+![Persona](/bandit/bandit_persona3.jpg)
 
 ---
 
@@ -58,7 +59,7 @@ This project tackles the challenge of making concerts more inclusive and enjoyab
 
 ### Sketches
 Visualized core user flows, including concert discovery, buddy matching, and event planning.
-![Ideas, Flows, Sketches](/bandit_sketches.png)
+![Ideas, Flows, Sketches](/bandit/bandit_sketches.png)
 
 ### High-Fidelity Prototypes
 <a href="https://www.figma.com/proto/2kKRlo8xuDXeRcKs2m8Gix/Bandit---Producthon?node-id=14-1851&t=zzwsiOv58HsyP07L-1" target="_blank"><strong>View Prototype on Figma</strong></a>

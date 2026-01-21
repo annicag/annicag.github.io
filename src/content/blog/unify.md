@@ -3,7 +3,8 @@ title: "Unify - Group Project for CS120"
 url: "unify"
 description: "An interactive web application expanding social music engagement using Spotify data."
 pubDate: "August 2024"
-heroImage: "/unify1.png"
+heroImage: "/unify/unify1.png"
+category: "coding"
 tags: ["Web Development", "UI/UX", "Database Engineering", "Coding"]
 roles: ["Interface Designer", "Brand Designer", "Database Developer"]
 duration: "4 months"
@@ -18,10 +19,61 @@ Unify enhances the social aspect of music listening by creating a space for user
 ---
 
 ## Project Colors
-- **Primary**: `#101522`
-- **Accent**: `#64B7D5`
-- **Background**: `#EBEBE6`
-- **Dark Theme**: `#1F263A`
+<div class="palette" aria-label="Unify color palette">
+  <div class="swatch">
+    <span class="dot" style="--c:#101522" aria-label="Primary #101522"></span>
+    <span class="hex">#101522</span>
+  </div>
+
+  <div class="swatch">
+    <span class="dot" style="--c:#64B7D5" aria-label="Accent #64B7D5"></span>
+    <span class="hex">#64B7D5</span>
+  </div>
+
+  <div class="swatch">
+    <span class="dot" style="--c:#EBEBE6" aria-label="Background #EBEBE6"></span>
+    <span class="hex">#EBEBE6</span>
+  </div>
+
+  <div class="swatch">
+    <span class="dot" style="--c:#1F263A" aria-label="Dark Theme #1F263A"></span>
+    <span class="hex">#1F263A</span>
+  </div>
+</div>
+
+<style>
+  .palette{
+    display:flex;
+    gap: 22px;
+    margin: 1rem 0 0;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .swatch{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .dot{
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    background: var(--c);
+    border: 1px solid rgba(0,0,0,.12);
+  }
+
+  .hex{
+    margin-top: 10px;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    opacity: 0.8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  }
+</style>
+
 
 ---
 
@@ -33,6 +85,9 @@ Unify is designed to deploy a web app utilizing:
 - **Server-side Technology:** PHP to handle dynamic content.
 - **API Integration:** Spotify API for user music data.
 - **Interactivity:** Transactional features enabling user engagement.
+
+
+![Demo](/unify/unify3.png)
 
 ---
 
@@ -50,12 +105,18 @@ Unify is designed to deploy a web app utilizing:
 - 📢 See currently listening friend activity.
 - 🔍 Search for users in the community.
 
+
+![Demo](/unify/demo1.gif)
+
 ---
 
 ## Profile Page Features
 - 🎶 Display top songs and artists.
 - 👥 View following and followers lists.
 - 💬 Discuss music within profile page forums.
+
+
+![Demo](/unify/demo2.gif)
 
 ---
 

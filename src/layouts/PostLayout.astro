@@ -3,10 +3,10 @@ import BaseLayout from "./BaseLayout.astro";
 import dayjs from "dayjs";
 import localizedFormat from "dayjs/plugin/localizedFormat";
 import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
 
 dayjs.extend(localizedFormat);
 
-// Pull props directly with array defaults
 const {
   title,
   url,
@@ -23,131 +23,404 @@ const {
 } = Astro.props;
 
 const displayDate = pubDate ? dayjs(pubDate).format("ll") : null;
+
+// ✅ shared container class (header/body/footer)
+const CONTAINER = "mx-auto max-w-[1600px] px-2 sm:px-4";
+
+// ---------- Similar projects ----------
+const rawPosts = (await getCollection("blog")).filter(({ data }) => data.published);
+
+function getImg(data) {
+  const img = data.thumbnail ?? data.heroImage;
+  if (!img || typeof img === "boolean") return undefined;
+  return img;
+}
+
+const currentTags = Array.isArray(tags) ? tags : [];
+const currentTagSet = new Set(currentTags.map((t) => String(t).toLowerCase()));
+const currentId = String(url ?? "").trim();
+
+const all = rawPosts
+  .map(({ data, slug }) => {
+    const postTags = Array.isArray(data.tags) ? data.tags : [];
+    const overlap = postTags.reduce((acc, t) => {
+      return acc + (currentTagSet.has(String(t).toLowerCase()) ? 1 : 0);
+    }, 0);
+
+    return {
+      id: String(data.url ?? slug),
+      title: data.title,
+      img: getImg(data),
+      pitch: data.pitch,
+      desc: data.description,
+      url: `/blog/${data.url ?? slug}`,
+      tags: postTags,
+      date: data.pubDate,
+      overlap,
+    };
+  })
+  .filter((p) => p.id !== currentId)
+  .filter((p) => Boolean(p.img));
+
+const ranked = [...all].sort((a, b) => {
+  if (b.overlap !== a.overlap) return b.overlap - a.overlap;
+  const ad = dayjs(a.date).valueOf() || 0;
+  const bd = dayjs(b.date).valueOf() || 0;
+  return bd - ad;
+});
+
+const similar = [];
+const used = new Set();
+
+for (const p of ranked) {
+  if (similar.length >= 3) break;
+  if (p.overlap <= 0) continue;
+  if (used.has(p.url)) continue;
+  used.add(p.url);
+  similar.push(p);
+}
+
+if (similar.length < 3) {
+  const fallback = [...all].sort((a, b) => {
+    const ad = dayjs(a.date).valueOf() || 0;
+    const bd = dayjs(b.date).valueOf() || 0;
+    return bd - ad;
+  });
+
+  for (const p of fallback) {
+    if (similar.length >= 3) break;
+    if (used.has(p.url)) continue;
+    used.add(p.url);
+    similar.push(p);
+  }
+}
 ---
 
 <meta name="robots" content="noindex,nofollow" />
 
 <BaseLayout title={title} description={description} image={heroImage} ogType="article">
   <main class="w-full">
-    <article
-      class="prose w-full max-w-none prose-img:mx-auto px-4 sm:px-6 text-neutral-content prose-headings:text-base-content"
-    >
-      {heroImage && (
-        <Image
-          width={750}
-          height={422}
-          format="webp"
-          src={heroImage}
-          alt={title}
-          class="w-full mb-4 sm:mb-6"
-        />
-      )}
+    {/* ✅ FULL-WIDTH HEADER (content constrained by CONTAINER) */}
+    <header class="w-full">
+      <div class={CONTAINER}>
+        <div
+          id="page-heading"
+          class="prose w-full max-w-none prose-img:mx-auto text-neutral-content prose-headings:text-base-content"
+        >
+          {heroImage && (
+            <Image
+              width={1200}
+              height={675}
+              format="webp"
+              src={heroImage}
+              alt={title}
+              class="w-full mb-4 sm:mb-6 rounded-2xl"
+            />
+          )}
 
-      <h1 class="title my-2 text-2xl sm:text-3xl font-bold text-base-content">
-        {title}
-      </h1>
+          <h1 class="title my-2 text-2xl sm:text-3xl font-bold text-base-content">
+            {title}
+          </h1>
 
-      <p class="mt-2 text-sm sm:text-base leading-relaxed">
-        {description}
-      </p>
+          <p class="mt-2 text-sm sm:text-base leading-relaxed">{description}</p>
 
-      {/* Info row – each block only shows if it has content */}
-      <section
-        class="not-prose mt-6 flex flex-wrap lg:flex-nowrap gap-4 sm:gap-6 text-sm text-neutral-content"
-      >
-        {/* Roles */}
-        {Array.isArray(roles) && roles.length > 0 && (
-          <div class="flex-1 min-w-[150px] sm:min-w-[180px]">
-            <p class="text-[0.7rem] sm:text-xs font-semibold tracking-[0.2em] uppercase text-base-content">
-              Role
-            </p>
-            <ul class="mt-1 space-y-1 pl-4 list-disc">
-              {roles.map((role) => (
-                <li>{role}</li>
-              ))}
-            </ul>
-          </div>
-        )}
+          <section class="not-prose mt-6 flex flex-wrap lg:flex-nowrap gap-4 sm:gap-6 text-sm text-neutral-content">
+            {Array.isArray(roles) && roles.length > 0 && (
+              <div class="flex-1 min-w-[150px] sm:min-w-[180px]">
+                <p class="text-[0.7rem] sm:text-xs font-semibold tracking-[0.2em] uppercase text-base-content">
+                  Role
+                </p>
+                <ul class="mt-1 space-y-1 pl-4 list-disc">
+                  {roles.map((role) => <li>{role}</li>)}
+                </ul>
+              </div>
+            )}
 
-        {/* Team */}
-        {Array.isArray(team) && team.length > 0 && (
-          <div class="flex-1 min-w-[150px] sm:min-w-[180px]">
-            <p class="text-[0.7rem] sm:text-xs font-semibold tracking-[0.2em] uppercase text-base-content">
-              Team
-            </p>
-            <ul class="mt-1 space-y-1 pl-4 list-disc">
-              {team.map((member) => (
-                <li>{member}</li>
-              ))}
-            </ul>
-          </div>
-        )}
+            {Array.isArray(team) && team.length > 0 && (
+              <div class="flex-1 min-w-[150px] sm:min-w-[180px]">
+                <p class="text-[0.7rem] sm:text-xs font-semibold tracking-[0.2em] uppercase text-base-content">
+                  Team
+                </p>
+                <ul class="mt-1 space-y-1 pl-4 list-disc">
+                  {team.map((member) => <li>{member}</li>)}
+                </ul>
+              </div>
+            )}
 
-        {/* Timeline / Duration */}
-        {duration && (
-          <div class="flex-1 min-w-[150px] sm:min-w-[180px]">
-            <p class="text-[0.7rem] sm:text-xs font-semibold tracking-[0.2em] uppercase text-base-content">
-              Timeline
-            </p>
-            <p class="mt-1 text-sm leading-snug">
-              {duration}
-            </p>
-          </div>
-        )}
+            {duration && (
+              <div class="flex-1 min-w-[150px] sm:min-w-[180px]">
+                <p class="text-[0.7rem] sm:text-xs font-semibold tracking-[0.2em] uppercase text-base-content">
+                  Timeline
+                </p>
+                <p class="mt-1 text-sm leading-snug">{duration}</p>
+              </div>
+            )}
 
-        {/* Skills (badge + tags) */}
-        {(badge || (Array.isArray(tags) && tags.length > 0)) && (
-          <div class="flex-1 min-w-[150px] sm:min-w-[180px]">
-            <p class="text-[0.7rem] sm:text-xs font-semibold tracking-[0.2em] uppercase text-base-content">
-              Skills
-            </p>
-            <div class="mt-1 flex flex-wrap gap-2">
-              {badge && (
-                <div class="badge badge-secondary badge-sm sm:badge-md my-0.5 inline-block">
-                  {badge}
+            {(badge || (Array.isArray(tags) && tags.length > 0)) && (
+              <div class="flex-1 min-w-[150px] sm:min-w-[180px]">
+                <p class="text-[0.7rem] sm:text-xs font-semibold tracking-[0.2em] uppercase text-base-content">
+                  Skills
+                </p>
+                <div class="mt-1 flex flex-wrap gap-2">
+                  {badge && (
+                    <div class="badge badge-secondary badge-sm sm:badge-md my-0.5 inline-block">
+                      {badge}
+                    </div>
+                  )}
+                  {Array.isArray(tags) &&
+                    tags.map((tag) => (
+                      <a
+                        href={`/blog/tag/${tag}`}
+                        class="badge badge-outline badge-sm sm:badge-md no-underline"
+                        key={tag}
+                      >
+                        {tag}
+                      </a>
+                    ))}
                 </div>
-              )}
-              {Array.isArray(tags) &&
-                tags.map((tag) => (
+              </div>
+            )}
+
+            {Array.isArray(tools) && tools.length > 0 && (
+              <div class="flex-1 min-w-[150px] sm:min-w-[180px]">
+                <p class="text-[0.7rem] sm:text-xs font-semibold tracking-[0.2em] uppercase text-base-content">
+                  Tools
+                </p>
+                <ul class="mt-1 space-y-1 pl-4 list-disc">
+                  {tools.map((tool) => <li>{tool}</li>)}
+                </ul>
+              </div>
+            )}
+          </section>
+
+          <div class="divider my-6" />
+        </div>
+      </div>
+    </header>
+
+    {/* ✅ TOC + CONTENT (same container width as header/footer) */}
+    <section class="w-full">
+      <div class={CONTAINER}>
+        <div class="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-8 lg:gap-10">
+          <aside id="toc-aside" class="hidden lg:block">
+            <div class="sticky top-24">
+              <div class="rounded-2xl bg-base-200/40 p-4 border border-base-300/60">
+                <p class="text-xs font-semibold tracking-[0.2em] uppercase text-base-content mb-3">
+                  Contents
+                </p>
+                <nav id="toc" class="text-sm" aria-label="Table of contents"></nav>
+              </div>
+            </div>
+          </aside>
+
+          <article class="prose w-full max-w-none prose-img:mx-auto text-neutral-content prose-headings:text-base-content">
+            <div id="toc-content">
+              <slot />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    {/* ✅ FULL-WIDTH FOOTER (same container width) */}
+    <footer class="w-full mt-10">
+      <div class={CONTAINER}>
+        {similar.length > 0 && (
+          <>
+            <div class="divider my-10" />
+
+            <section class="not-prose">
+              <div class="flex justify-center mb-8 md:mb-10">
+                <h2
+                  class="
+                    inline-flex items-center justify-center
+                    px-6 md:px-10 py-3 md:py-4
+                    rounded-full
+                    bg-accent text-primary-content
+                    text-2xl md:text-3xl font-bold tracking-tight
+                    shadow-sm
+                  "
+                >
+                  Similar projects
+                </h2>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {similar.map((p) => (
                   <a
-                    href={`/blog/tag/${tag}`}
-                    class="badge badge-outline badge-sm sm:badge-md no-underline"
-                    key={tag}
+                    href={p.url}
+                    target="_self"
+                    class="group flex flex-col bg-base-50 rounded-2xl overflow-hidden transform transition-transform duration-300 hover:scale-[1.02] shadow-sm hover:shadow-md outline-none focus:outline-primary/50 focus:outline-2 focus:outline-offset-2 no-underline"
                   >
-                    {tag}
+                    <figure class="relative w-full h-48 overflow-hidden">
+                      <Image
+                        src={p.img}
+                        width={600}
+                        height={400}
+                        format="webp"
+                        alt={p.title}
+                        class="object-cover w-full h-full"
+                      />
+                      <div class="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent pointer-events-none"></div>
+                    </figure>
+
+                    <div class="flex flex-col p-6 flex-1">
+                      <h3 class="text-xl font-semibold text-gray-900">{p.title}</h3>
+
+                      {p.pitch && <p class="mt-1 text-sm italic text-gray-600">{p.pitch}</p>}
+
+                      <p class="mt-4 text-gray-700 line-clamp-3">{p.desc}</p>
+
+                      {p.tags?.length > 0 && (
+                        <div class="mt-auto flex flex-wrap gap-2 pt-4">
+                          {p.tags.slice(0, 6).map((t) => (
+                            <span
+                              key={t}
+                              class="inline-block bg-gray-100 text-gray-800 text-xs font-medium px-2 py-1 rounded-full hover:bg-gray-200 transition-colors"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      <span class="mt-4 inline-block text-neutral-content font-semibold no-underline transition-colors duration-200 group-hover:text-info">
+                        Read more →
+                      </span>
+                    </div>
                   </a>
                 ))}
-            </div>
-          </div>
+              </div>
+            </section>
+          </>
         )}
 
-        {/* Tools */}
-        {Array.isArray(tools) && tools.length > 0 && (
-          <div class="flex-1 min-w-[150px] sm:min-w-[180px]">
-            <p class="text-[0.7rem] sm:text-xs font-semibold tracking-[0.2em] uppercase text-base-content">
-              Tools
-            </p>
-            <ul class="mt-1 space-y-1 pl-4 list-disc">
-              {tools.map((tool) => (
-                <li>{tool}</li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </section>
-
-      <div class="divider my-6" />
-
-      <slot />
-
-      <div class="mt-8">
-        <a
-          href="/projects"
-          class="btn btn-outline btn-sm sm:btn-md ml-1 sm:ml-5 text-xs sm:text-sm leading-tight h-auto"
-        >
-          See more projects
-        </a>
+        <div class="not-prose mt-10 flex justify-center">
+          <a
+            href="/projects"
+            class="btn btn-outline btn-sm sm:btn-md text-xs sm:text-sm leading-tight h-auto"
+          >
+            See all projects
+          </a>
+        </div>
       </div>
-    </article>
+    </footer>
   </main>
+
+  {/* TOC generator + active section highlighting */}
+  <script is:inline data-astro-rerun>
+    function initTOC() {
+      const tocAside = document.getElementById("toc-aside");
+      const toc = document.getElementById("toc");
+      const root = document.getElementById("toc-content");
+
+      if (!toc || !root || !tocAside) return;
+
+      toc.innerHTML = "";
+
+      const slugify = (str) =>
+        String(str || "")
+          .toLowerCase()
+          .trim()
+          .replace(/[\u2019']/g, "")
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/-+/g, "-")
+          .replace(/^-|-$/g, "");
+
+      const headings = Array.from(root.querySelectorAll("h2, h3, h4")).filter(
+        (h) => (h.textContent || "").trim().length > 0
+      );
+
+      if (headings.length === 0) {
+        tocAside.style.display = "none";
+        return;
+      } else {
+        tocAside.style.display = "";
+      }
+
+      const used = new Map();
+      headings.forEach((h) => {
+        if (!h.id) {
+          const base = slugify(h.textContent);
+          const count = (used.get(base) || 0) + 1;
+          used.set(base, count);
+          h.id = count > 1 ? `${base}-${count}` : base;
+        }
+      });
+
+      const levels = headings.map((h) => Number(h.tagName.slice(1)) || 2);
+      const minLevel = Math.min(...levels);
+
+      const ul = document.createElement("ul");
+      ul.className = "space-y-1";
+      const links = [];
+
+      headings.forEach((h) => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+
+        const level = Number(h.tagName.slice(1)) || minLevel;
+        const indentSteps = Math.max(0, level - minLevel);
+
+        a.href = `#${h.id}`;
+        a.textContent = (h.textContent || "").trim();
+        a.className =
+          "toc-link block rounded-lg py-1 pr-2 transition " +
+          "text-neutral-content hover:text-base-content hover:bg-base-200/60";
+
+        if (indentSteps >= 1) a.classList.add("text-[0.92rem]");
+        a.style.paddingLeft = `${0.5 + indentSteps * 1.0}rem`;
+
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          const target = document.getElementById(h.id);
+          if (!target) return;
+          history.pushState(null, "", `#${h.id}`);
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        li.appendChild(a);
+        ul.appendChild(li);
+        links.push(a);
+      });
+
+      toc.appendChild(ul);
+
+      if (window.__tocObserver) window.__tocObserver.disconnect();
+
+      const setActive = (id) => {
+        links.forEach((a) => {
+          const isActive = a.getAttribute("href") === `#${id}`;
+          a.classList.toggle("bg-base-200/80", isActive);
+          a.classList.toggle("text-base-content", isActive);
+          a.classList.toggle("font-semibold", isActive);
+        });
+      };
+
+      window.__tocObserver = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible.length > 0) setActive(visible[0].target.id);
+        },
+        { rootMargin: "0px 0px -70% 0px", threshold: [0.1, 0.2, 0.3] }
+      );
+
+      headings.forEach((h) => window.__tocObserver.observe(h));
+
+      const initial = (location.hash || "").replace("#", "");
+      setActive(initial || headings[0].id);
+    }
+
+    document.addEventListener("DOMContentLoaded", initTOC);
+    document.addEventListener("astro:page-load", initTOC);
+    document.addEventListener("astro:after-swap", initTOC);
+  </script>
+
+  <style>
+    #toc-content :is(h2, h3, h4) {
+      scroll-margin-top: 7rem;
+    }
+  </style>
 </BaseLayout>

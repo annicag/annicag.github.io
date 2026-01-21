@@ -10,6 +10,7 @@ pubDate: "Dec 10 2024"
 thumbnail: "/ecocam/banner.png"
 heroImage: "/ecocam/wide_banner.png"
 
+category: "design-web"
 tags: ["UI/UX", "Product Design"]
 roles: ["UX Researcher", "Interaction Designer", "UI Designer"]
 team: ["Tufts ENP undergraduates (team of 5)"]

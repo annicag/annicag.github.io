@@ -4,8 +4,9 @@ pitch: "Assistive Tech: Wheelchair Canopy"
 url: "mikes-canopy"
 description: "Designing a foldable, stroller-style canopy for a Permobil F3 to reduce sun glare on a Tobii eye-gaze tablet and provide rain protection."
 pubDate: "Nov 09 2025"
-thumbnail: "/canopy/canopy_banner.png"
+thumbnail: "/canopy/permobil3d.jpg"
 heroImage: "/canopy/canopy_banner.png"
+category: "builds-cad"
 tags: ["Assistive Technology", "Human Factors", "CAD"]
 roles: ["Assistive Tech Designer", "Human Factors Researcher"]
 duration: "Ongoing"

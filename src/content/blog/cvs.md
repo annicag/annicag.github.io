@@ -4,8 +4,9 @@ pitch: "Accessible Mobile App Redesign"
 url: "cvs"
 description: "Redesigning the CVS mobile app savings page to make it more user-friendly and accessible to a wider audience."
 pubDate: "Sep 12 2022"
-thumbnail: "/cvs0.png"
-heroImage: "/cvs0.png"
+thumbnail: "/cvs/cvs0.png"
+heroImage: "/cvs/cvs0.png"
+category: "design-web"
 tags: ["UI/UX", "Case Study"]
 roles: ["UI/UX Researcher", "UI/UX Designer"]
 duration: "1 week"
@@ -50,9 +51,9 @@ Many users access the app while at CVS stores and in a rush. The savings tab's d
   <button class="carousel-arrow prev" aria-label="Previous">&lsaquo;</button>
 
   <div class="carousel-track" id="persona-carousel">
-    <img src="/cvs_persona1.png" alt="Persona: On-the-go Shopper">
-    <img src="/cvs_persona2.png" alt="Persona: Busy Parent">
-    <img src="/cvs_persona3.png" alt="Persona: Bargain Hunter">
+    <img src="/cvs/cvs_persona1.png" alt="Persona: On-the-go Shopper">
+    <img src="/cvs/cvs_persona2.png" alt="Persona: Busy Parent">
+    <img src="/cvs/cvs_persona3.png" alt="Persona: Bargain Hunter">
   </div>
 
   <button class="carousel-arrow next" aria-label="Next">&rsaquo;</button>
@@ -133,7 +134,7 @@ Many users access the app while at CVS stores and in a rush. The savings tab's d
 
 ### Current UI Analysis
 
-![Current UI Analysis](/cvs_investigate.png)
+![Current UI Analysis](/cvs/cvs_investigate.png)
 
 #### Strengths
 - Professional design aligned with CVS branding.
@@ -154,7 +155,7 @@ I explored two distinct design solutions:
 
 ### Design Modification
 
-![Design Annotated](/cvs_investigate.png)
+![Design Annotated](/cvs/cvs_investigate.png)
 
 #### Improvements
 - Simplified navigation by reorganizing key actions.
@@ -169,12 +170,12 @@ I explored two distinct design solutions:
   <tr>
     <td style="text-align:center;">
       <div style="height:800px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
-        <img src="/cvs_modify2.png" alt="Before Modification" style="height:100%; width:auto;"/>
+        <img src="/cvs/cvs_modify2.png" alt="Before Modification" style="height:100%; width:auto;"/>
       </div>
     </td>
     <td style="text-align:center;">
       <div style="height:800px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
-        <img src="/cvs_modify1.png" alt="After Modification" style="height:100%; width:auto;"/>
+        <img src="/cvs/cvs_modify1.png" alt="After Modification" style="height:100%; width:auto;"/>
       </div>
     </td>
   </tr>
@@ -182,10 +183,10 @@ I explored two distinct design solutions:
 
 ### Innovative Redesign
 #### Ideation
-![Innovative Redesign](/cvs_wireframe.png)
+![Innovative Redesign](/cvs/cvs_wireframe.png)
 
 #### Final Design
-![Innovative Redesign](/cvs_innovation.png)
+![Innovative Redesign](/cvs/cvs_innovation.png)
 
 #### Key Features
 - **Streamlined Navigation:** Clear pathways for accessing deals and rewards.
@@ -196,7 +197,7 @@ I explored two distinct design solutions:
 ### Outcome
 The innovative redesign directly addresses user pain points by simplifying task flows and creating a visually appealing interface. This solution ensures that users, especially those in a hurry, can navigate the app effortlessly while reinforcing CVS’s commitment to user satisfaction.
 
-![Mobile Screens](/cvs_phones.png)
+![Mobile Screens](/cvs/cvs_phones.png)
 
 ---
 

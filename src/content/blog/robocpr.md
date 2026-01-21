@@ -6,6 +6,7 @@ description: "A human factors engineering project defining user interface requir
 pubDate: "Mar 10 2025"
 thumbnail: "/medtech/robocpr.png"
 heroImage: "/medtech/robocpr.png"
+category: "human-factors"
 tags: ["Human Factors", "Medical Devices", "Requirements Engineering"]
 roles: ["Human Factors Engineer", "Requirements Analyst"]
 team: ["Tufts ENP 110 – Individual Project"]

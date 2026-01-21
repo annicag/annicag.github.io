@@ -10,6 +10,7 @@ const blogSchema = z.object({
     thumbnail: z.string().optional(), // Add thumbnail field
     heroImage: z.string().optional(),
     badge: z.string().optional(),
+    category: z.string().optional().default("misc"),
     tags: z
         .array(z.string())
         .refine((items) => new Set(items).size === items.length, {

@@ -6,12 +6,13 @@ description: "IN PROGRESS — Designing and prototyping a universal grip-aid att
 pubDate: "Dec 27 2025"
 thumbnail: "/assistive/ergogrip.png"
 heroImage: "/assistive/ergogrip.png"
+category: "human-factors"
 tags: ["Human Factors", "Assistive Technology", "Ergonomics", "Mechanical Design", "Prototyping"]
 roles: ["Human Factors Engineer", "Product Designer", "Mechanical Design"]
 team: ["Individual Project"]
 duration: "3–5 weeks"
 featured: false
-published: true
+published: false
 status: "IN PROGRESS"
 ---
 

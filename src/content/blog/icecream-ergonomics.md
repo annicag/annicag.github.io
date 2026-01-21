@@ -1,11 +1,12 @@
 ---
 title: "Ergonomic Evaluation: Ice-Cream Scoopers"
 pitch: "A mixed-method ergonomic study comparing three commercial scoops to drive user-centered redesign recommendations."
-url: "ice-cream-scoop-ergonomics"
+url: "icecream-ergonomics"
 description: "Led a three-phase ergonomic evaluation of three ice-cream scoops (Midnight, OXO Classic, Belle-V L/R), combining anthropometric fit, RULA posture scoring, performance metrics, and qualitative feedback to identify design drivers of comfort, control, and fatigue and translate findings into actionable redesign requirements."
 pubDate: "Dec 8 2025"
-thumbnail: "/ice-cream-scoops.png"
+thumbnail: "/ice-cream-scoops-thumb.png"
 heroImage: "/ice-cream-scoops.png"
+category: "human-factors"
 tags: ["Human Factors", "Ergonomics", "User Research", "Anthropometrics", "RULA"]
 roles: ["Human Factors Researcher", "Ergonomics Analyst"]
 team: ["Tufts ENP undergraduates - 4"]

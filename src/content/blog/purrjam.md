@@ -3,7 +3,8 @@ title: "Website Design - Purrjam"
 url: "purrjam"
 description: "Designing and coding a static website for a fictional cover band, Purr Jam, to showcase their music, upcoming events, and band members."
 pubDate: "Sep 12 2029"
-heroImage: "/purrjam1.png"
+heroImage: "/purrjam/purrjam1.png"
+category: "coding"
 tags: ["UI/UX","Web Design", "Coding"]
 roles: ["UI/UX Designer", "Brand design", "Debugging"]
 duration: "2 weeks"
@@ -24,10 +25,62 @@ This project involved designing and developing a website for the cover band *Pur
 
 ### Brand & Color Development
 I developed a color palette that reflects the energy of a live cover band performance:
-- **Dark Base:** `#121212`
-- **Accent:** `#E2E43D`
-- **Light Tone:** `#EBEBE6`
-- **Secondary Dark:** `#313131`
+
+<div class="palette" aria-label="Color palette">
+  <div class="swatch">
+    <span class="dot" style="--c:#121212" aria-label="Dark Base #121212"></span>
+    <span class="hex">#121212</span>
+  </div>
+
+  <div class="swatch">
+    <span class="dot" style="--c:#E2E43D" aria-label="Accent #E2E43D"></span>
+    <span class="hex">#E2E43D</span>
+  </div>
+
+  <div class="swatch">
+    <span class="dot" style="--c:#EBEBE6" aria-label="Light Tone #EBEBE6"></span>
+    <span class="hex">#EBEBE6</span>
+  </div>
+
+  <div class="swatch">
+    <span class="dot" style="--c:#313131" aria-label="Secondary Dark #313131"></span>
+    <span class="hex">#313131</span>
+  </div>
+</div>
+
+<style>
+  .palette{
+    display:flex;
+    gap: 22px;           /* tighter row */
+    margin: 1rem 0 0;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: flex-start; /* don’t stretch across full width */
+  }
+
+  .swatch{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .dot{
+    width: 56px;         /* large circles */
+    height: 56px;
+    border-radius: 999px;
+    background: var(--c);
+    border: 1px solid rgba(0,0,0,.12); /* subtle outline, no shadow */
+  }
+
+  .hex{
+    margin-top: 10px;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    opacity: 0.8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  }
+</style>
+
 
 ### User Personas
 To create a user-centric design, I defined key personas to understand the needs and frustrations of the audience:
@@ -62,24 +115,59 @@ The layout was carefully structured to prioritize clarity and ease of navigation
 
 **Placeholder Sketches & Wireframes:**
 
-![Initial Sketch](/purrjam_wireframe1.png)
-![Wireframe Concept](/purrjam_wireframe2.png)
-![Wireframe Concept](/purrjam_wireframe3.png)
-![Wireframe Concept](/purrjam_wireframe4.png)
-![Storyboard](/purrjam_wireframe5.png)
+![Initial Sketch](/purrjam/purrjam_wireframe1.png)
+![Wireframe Concept](/purrjam/purrjam_wireframe2.png)
+![Wireframe Concept](/purrjam/purrjam_wireframe3.png)
+![Wireframe Concept](/purrjam/purrjam_wireframe4.png)
+![Storyboard](/purrjam/purrjam_wireframe5.png)
 
 
 ## Final Interface Design
+
+<div class="purr-grid">
+  <img src="/purrjam/purr%201.png" alt="Purr 1" loading="lazy" decoding="async" />
+  <img src="/purrjam/purr%202.png" alt="Purr 2" loading="lazy" decoding="async" />
+  <img src="/purrjam/purr%203.png" alt="Purr 3" loading="lazy" decoding="async" />
+</div>
+
+<style>
+  .purr-grid{
+    display:grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    margin: 1rem 0;
+    align-items: start;
+  }
+
+  .purr-grid img{
+    width: 100%;
+    height: auto;      /* keeps proportions */
+    display: block;    /* removes inline gaps */
+  }
+
+  @media (max-width: 700px){
+    .purr-grid{
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
 
 ### Home Page
 - **Features:**  
   - Clean and simple interface that encourages user interaction.
   - A centered call-to-action to drive engagement.
 
+  
+
 ### Contact Page
 - **Features:**  
   - Integrated newsletter sign-up form.
   - Clearly displayed social media links and contact details for immediate access.
+
+  
+![layout](/purrjam/purr5.png)
 
 ### About Page
 - **Features:**  

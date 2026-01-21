@@ -6,6 +6,8 @@ description: "A revamp of the My 10th Step app, focusing on enhanced social feat
 pubDate: "Mar 12 2025"
 thumbnail: "/10step/wide_banner.png"
 heroImage: "/10step/super_wide_banner.png"
+
+category: "design-web"
 tags: ["UI/UX", "Product Design", "Figma"]
 roles: ["UI/UX Designer", "Product Designer", "UX & Product Researcher"]
 team: ["Tufts ENP undergraduates", "Pitch15 client"]

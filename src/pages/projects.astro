@@ -6,41 +6,62 @@ import { getCollection } from "astro:content";
 // Load and filter blog posts
 const rawPosts = (await getCollection("blog")).filter(({ data }) => data.published);
 
-// Define our custom tag → category mapping
-const FEATURE_MAP = {
-  CAD:           "builds-cad",
-  Hardware:      "builds-cad",
+// Tag → category mapping (for secondary chips / “also includes”)
+const FEATURE_MAP: Record<string, string> = {
+  CAD: "builds-cad",
+  Hardware: "builds-cad",
   "Human Factors": "human-factors",
-  "UI/UX":       "design-web",
-  "Web Design":  "design-web",
-  Coding:        "coding",
-  JavaScript:    "coding",
-  TypeScript:    "coding",
+  "UI/UX": "design-web",
+  "Web Design": "design-web",
+  Coding: "coding",
+  JavaScript: "coding",
+  TypeScript: "coding",
 };
 
-// Category buttons (order matters)
+// Section order + labels
 const CATS = [
-  { id: "all",           label: "All"            },
-  { id: "human-factors", label: "Human Factors"  },
-  { id: "builds-cad",    label: "Builds & CAD"   },
-  { id: "design-web",    label: "Design & Web"   },
-  { id: "coding",        label: "Coding"         },
-  { id: "misc",          label: "Miscellaneous"  },
-];
+  { id: "human-factors", label: "Human Factors" },
+  { id: "builds-cad", label: "Builds & CAD" },
+  { id: "design-web", label: "Design & Web" },
+  { id: "coding", label: "Code & Programming" },
+  { id: "misc", label: "Miscellaneous" },
+] as const;
 
-// Build projects with all matching categories
+const CAT_ORDER = CATS.map((c) => c.id);
+const CAT_SET = new Set(CAT_ORDER);
+
+// Normalize/guard category from frontmatter (since it's z.string())
+function normalizeCategory(v: any) {
+  const s = String(v ?? "").trim();
+  return CAT_SET.has(s) ? s : "misc";
+}
+
+// Build project objects
 const projects = rawPosts.map(({ data }) => {
   const tags = data.tags ?? [];
-  const matched = tags.map((t) => FEATURE_MAP[t]).filter(Boolean);
-  const categories = matched.length ? matched : ["misc"];
+  const matched = tags.map((t) => FEATURE_MAP[t]).filter(Boolean) as string[];
+  const secondaryCats = matched.length ? matched : ["misc"];
+
+  const primaryCategory = normalizeCategory((data as any).category);
+
   return {
-    categories,
+    primaryCategory,
+    categories: Array.from(new Set([primaryCategory, ...secondaryCats])),
     title: data.title,
-    img:   data.thumbnail ?? data.heroImage,
+    img: data.thumbnail ?? data.heroImage,
     pitch: data.pitch,
-    desc:  data.description,
-    url:   `/blog/${data.url}`,
+    desc: data.description,
+    url: `/blog/${data.url}`,
   };
+});
+
+// Group by primary category
+const grouped: Record<string, typeof projects> = Object.fromEntries(
+  CAT_ORDER.map((id) => [id, []])
+);
+
+projects.forEach((p) => {
+  (grouped[p.primaryCategory] ?? grouped["misc"]).push(p);
 });
 ---
 
@@ -48,67 +69,143 @@ const projects = rawPosts.map(({ data }) => {
   <div class="pb-6 mt-5">
     <h1 class="text-5xl font-bold">projects</h1>
   </div>
-  <br>
-  <!-- Filter Buttons -->
+
+  <!-- Sticky Section Nav -->
   <div class="sticky top-0 z-10 bg-base-100/80 backdrop-blur supports-[backdrop-filter]:bg-base-100/60">
     <div class="flex flex-wrap gap-2 py-3">
       {CATS.map((c) => (
-        <button
-          class="filter-btn btn btn-outline btn-primary rounded-xl px-5 md:px-6 h-10 md:h-11 text-[0.95rem] md:text-base font-bold tracking-tight"
-          data-filter={c.id}
-          aria-pressed={c.id === 'all' ? 'true' : 'false'}
+        <a
+          href={`#${c.id}`}
+          data-section-link={c.id}
+          class="section-btn btn btn-outline rounded-xl px-5 md:px-6 h-10 md:h-11 text-[0.95rem] md:text-base font-bold tracking-tight"
+          aria-current="false"
         >
           {c.label}
-        </button>
+        </a>
       ))}
     </div>
   </div>
-  <br>
-  <!-- Project List -->
-  <div id="project-list" class="flex flex-col">
-    {projects.map((p) => (
-      <div class="project-card mb-8" data-categories={p.categories.join(" ")}>
-        <HorizontalCard2 {...p} />
-      </div>
-    ))}
+
+  <!-- Sections -->
+  <!-- more space above the first section + slightly less space between sections -->
+  <div class="flex flex-col mt-10 md:mt-14 gap-16 md:gap-20">
+    {CATS.map((cat) => {
+      const list = grouped[cat.id] ?? [];
+      if (!list.length) return null;
+
+      return (
+        <section id={cat.id} data-section class="scroll-mt-28">
+          {/* Centered accent heading */}
+          <div class="flex justify-center mb-8 md:mb-10">
+            <h2
+              class="
+                inline-flex items-center justify-center
+                px-6 md:px-10 py-3 md:py-4
+                rounded-full
+                bg-accent text-primary-content
+                text-2xl md:text-3xl font-bold tracking-tight
+                shadow-sm
+              "
+            >
+              {cat.label}
+            </h2>
+          </div>
+
+          <div class="flex flex-col">
+            {list.map((p) => (
+              <div class="mb-8">
+                <HorizontalCard2 {...p} />
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    })}
   </div>
 
-  <!-- Filter Script -->
   <script is:inline>
-    function initProjectFilters() {
-      const btns  = [...document.querySelectorAll('.filter-btn')];
-      const cards = [...document.querySelectorAll('.project-card')];
-      if (!btns.length || !cards.length) return;
+    function initSectionNav() {
+      const links = [...document.querySelectorAll("[data-section-link]")];
+      const sections = [...document.querySelectorAll("section[data-section]")];
+      if (!links.length || !sections.length) return;
 
-      function setActive(cat = 'all') {
-        btns.forEach((b) => {
-          const on = b.dataset.filter === cat;
-          b.setAttribute('aria-pressed', on.toString());
-          b.classList.toggle('btn-primary', on);
-          b.classList.toggle('btn-outline', !on);
+      // Cleanup for Astro page transitions (prevents duplicate listeners/observers)
+      if (window.__projectsNavAbort) window.__projectsNavAbort.abort();
+      window.__projectsNavAbort = new AbortController();
+      const { signal } = window.__projectsNavAbort;
+
+      if (window.__projectsNavObserver) window.__projectsNavObserver.disconnect();
+
+      function setActive(id) {
+        links.forEach((a) => {
+          const on = a.dataset.sectionLink === id;
+          a.setAttribute("aria-current", on ? "true" : "false");
+          a.classList.toggle("btn-primary", on);
+          a.classList.toggle("btn-outline", !on);
         });
-
-        cards.forEach((c) => {
-          const cats = (c.dataset.categories || "").split(" ");
-          c.style.display = (cat === 'all' || cats.includes(cat)) ? '' : 'none';
-        });
-
-        const url = new URL(window.location);
-        if (cat === 'all') url.searchParams.delete('cat');
-        else url.searchParams.set('cat', cat);
-        history.replaceState({}, '', url);
       }
 
-      btns.forEach((b) => {
-        b.classList.add('btn-outline');
-        b.addEventListener('click', () => setActive(b.dataset.filter));
+      // Smooth scroll
+      links.forEach((a) => {
+        a.addEventListener(
+          "click",
+          (e) => {
+            const id = a.dataset.sectionLink;
+            const el = document.getElementById(id);
+            if (!el) return;
+
+            e.preventDefault();
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+            history.replaceState({}, "", `#${id}`);
+            setActive(id);
+          },
+          { signal }
+        );
       });
 
-      // Default to “all”
-      setActive('all');
+      // Track *all currently visible* sections (not just the entries delta)
+      const visible = new Map(); // id -> intersectionRatio
+
+      const obs = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const id = entry.target.id;
+            if (!id) continue;
+
+            if (entry.isIntersecting) visible.set(id, entry.intersectionRatio ?? 0);
+            else visible.delete(id);
+          }
+
+          if (!visible.size) return;
+
+          // Pick the most visible among all currently intersecting sections
+          let bestId = null;
+          let bestRatio = -1;
+          for (const [id, ratio] of visible.entries()) {
+            if (ratio > bestRatio) {
+              bestRatio = ratio;
+              bestId = id;
+            }
+          }
+          if (bestId) setActive(bestId);
+        },
+        {
+          root: null,
+          rootMargin: "-35% 0px -55% 0px",
+          threshold: [0, 0.1, 0.25, 0.5, 0.75],
+        }
+      );
+
+      sections.forEach((s) => obs.observe(s));
+      window.__projectsNavObserver = obs;
+
+      // Initial
+      const initial = (location.hash || "").replace("#", "");
+      if (initial && document.getElementById(initial)) setActive(initial);
+      else setActive(sections[0].id);
     }
 
-    initProjectFilters();
-    document.addEventListener('astro:page-load', initProjectFilters);
+    initSectionNav();
+    document.addEventListener("astro:page-load", initSectionNav);
   </script>
 </BaseLayout>
