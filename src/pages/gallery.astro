@@ -3,11 +3,12 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import fs from "node:fs";
 import path from "node:path";
-
-const artFolder = path.join(process.cwd(), "public", "art");
+import { getImage } from "astro:assets";
 
 const PLACEHOLDER =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'%3E%3C/svg%3E";
+
+const SIZES = "(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw";
 
 // Pin favorites by filename prefix like "00__my-fav.jpg"
 function getPinRank(filename) {
@@ -15,39 +16,99 @@ function getPinRank(filename) {
   return m ? Number(m[1]) : null;
 }
 
+function stripExt(file) {
+  return file.replace(/\.[^/.]+$/, "");
+}
+
+// ---- Import all images from src/assets/art (recursive + uppercase extensions) ----
+const modules = import.meta.glob(
+  "/src/assets/art/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}",
+  { eager: true }
+);
+
+// ---- Optional build-time warning if disk has images not imported (unsupported format/ext) ----
+function listImageFilesRecursive(dirAbs) {
+  const out = [];
+  const entries = fs.readdirSync(dirAbs, { withFileTypes: true });
+  for (const e of entries) {
+    const full = path.join(dirAbs, e.name);
+    if (e.isDirectory()) out.push(...listImageFilesRecursive(full));
+    else if (/\.(jpe?g|png|webp|avif)$/i.test(e.name)) out.push(full);
+  }
+  return out;
+}
+
+const artDirAbs = path.join(process.cwd(), "src/assets", "art");
+if (fs.existsSync(artDirAbs)) {
+  const diskFiles = listImageFilesRecursive(artDirAbs).map(
+    (abs) => "/src/assets/art/" + path.relative(artDirAbs, abs).replaceAll(path.sep, "/")
+  );
+  const imported = new Set(Object.keys(modules));
+  const missing = diskFiles.filter((p) => !imported.has(p));
+  if (missing.length) {
+    console.warn(
+      "Gallery: These files exist but were not imported (check extension/format):",
+      missing
+    );
+  }
+} else {
+  console.warn("Gallery: `src/assets/art` folder not found.");
+}
+
 let artworks = [];
 
-if (fs.existsSync(artFolder)) {
-  artworks = fs
-    .readdirSync(artFolder)
-    .filter((f) => /\.(jpe?g|png|webp|avif|gif)$/i.test(f))
-    .map((file) => {
-      const full = path.join(artFolder, file);
-      const stat = fs.statSync(full);
+// Build optimized variants for each image
+for (const [filepath, mod] of Object.entries(modules)) {
+  const img = mod.default; // ImageMetadata
+  const file = filepath.split("/").pop();
+  const base = stripExt(file);
 
-      return {
-        file,
-        src: `/art/${file}`,
-        name: file
-          .replace(/\.[^/.]+$/, "") // remove extension
-          .replace(/^\d{2}__+/, ""), // remove pin prefix from display name
-        mtime: stat.mtime.getTime(),
-        pinRank: getPinRank(file),
-      };
-    })
-    .sort((a, b) => {
-      // pinned first by rank
-      if (a.pinRank != null || b.pinRank != null) {
-        if (a.pinRank == null) return 1;
-        if (b.pinRank == null) return -1;
-        return a.pinRank - b.pinRank;
-      }
-      // then newest first
-      return b.mtime - a.mtime;
-    });
-} else {
-  console.warn("Gallery: `public/art` folder not found.");
+  // Stat for sorting by newest (mirrors your old behavior)
+  const absPath = path.join(process.cwd(), filepath.slice(1)); // remove leading "/"
+  const stat = fs.statSync(absPath);
+
+  // Thumbs for grid
+  const t320 = await getImage({ src: img, width: 320, format: "webp", quality: 72 });
+  const t640 = await getImage({ src: img, width: 640, format: "webp", quality: 72 });
+  const t960 = await getImage({ src: img, width: 960, format: "webp", quality: 72 });
+
+  // Lightbox sizes (2-step: medium first, then high-res if needed)
+  const l1200 = await getImage({ src: img, width: 1200, format: "webp", quality: 80 });
+  const l2000 = await getImage({ src: img, width: 2000, format: "webp", quality: 82 });
+
+  artworks.push({
+    file,
+    name: base.replace(/^\d{2}__+/, ""),
+    mtime: stat.mtime.getTime(),
+    pinRank: getPinRank(file),
+
+    // fallback original hashed URL
+    original: img.src,
+
+    // grid thumb + responsive set
+    thumb: t640.src,
+    thumbSrcSet: `${t320.src} 320w, ${t640.src} 640w, ${t960.src} 960w`,
+    sizes: SIZES,
+
+    // lightbox
+    large1200: l1200.src,
+    large2000: l2000.src,
+
+    // keep intrinsic ratio stable
+    w: img.width,
+    h: img.height,
+  });
 }
+
+// Sort pinned first, then newest
+artworks.sort((a, b) => {
+  if (a.pinRank != null || b.pinRank != null) {
+    if (a.pinRank == null) return 1;
+    if (b.pinRank == null) return -1;
+    return a.pinRank - b.pinRank;
+  }
+  return b.mtime - a.mtime;
+});
 
 const pinned = artworks.filter((a) => a.pinRank != null).sort((a, b) => a.pinRank - b.pinRank);
 const rest = artworks.filter((a) => a.pinRank == null);
@@ -72,14 +133,23 @@ const rest = artworks.filter((a) => a.pinRank == null);
                 role="button"
                 tabindex="0"
                 aria-label={`Open ${a.name}`}
-                onclick={`openLightbox(${JSON.stringify(a.src)}, ${JSON.stringify(a.name)})`}
-                onkeydown={`if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(${JSON.stringify(
-                  a.src
-                )}, ${JSON.stringify(a.name)})}`}
+                data-thumb={a.thumb}
+                data-large1200={a.large1200}
+                data-large2000={a.large2000}
+                data-original={a.original}
+                data-title={a.name}
+                onclick="openFromFigure(this)"
+                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFromFigure(this)}"
+                onmouseenter="prefetchFromFigure(this)"
+                onfocus="prefetchFromFigure(this)"
               >
-                {/* Pinned images load immediately so they're not missed */}
+                {/* Pinned images load immediately, but they’re thumbs now */}
                 <img
-                  src={a.src}
+                  src={a.thumb}
+                  srcset={a.thumbSrcSet}
+                  sizes={a.sizes}
+                  width={a.w}
+                  height={a.h}
                   alt={a.name}
                   loading="eager"
                   decoding="async"
@@ -100,14 +170,23 @@ const rest = artworks.filter((a) => a.pinRank == null);
           role="button"
           tabindex="0"
           aria-label={`Open ${a.name}`}
-          onclick={`openLightbox(${JSON.stringify(a.src)}, ${JSON.stringify(a.name)})`}
-          onkeydown={`if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(${JSON.stringify(
-            a.src
-          )}, ${JSON.stringify(a.name)})}`}
+          data-thumb={a.thumb}
+          data-large1200={a.large1200}
+          data-large2000={a.large2000}
+          data-original={a.original}
+          data-title={a.name}
+          onclick="openFromFigure(this)"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFromFigure(this)}"
+          onmouseenter="prefetchFromFigure(this)"
+          onfocus="prefetchFromFigure(this)"
         >
           <img
             src={PLACEHOLDER}
-            data-src={a.src}
+            data-src={a.thumb}
+            data-srcset={a.thumbSrcSet}
+            data-sizes={a.sizes}
+            width={a.w}
+            height={a.h}
             alt={a.name}
             loading="lazy"
             decoding="async"
@@ -119,7 +198,7 @@ const rest = artworks.filter((a) => a.pinRank == null);
     </div>
   </section>
 
-  <!-- LIGHTBOX (minimal JS) -->
+  <!-- LIGHTBOX -->
   <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
     <div class="lightbox-backdrop" onclick="closeLightbox()"></div>
     <div class="lightbox-content">
@@ -130,22 +209,127 @@ const rest = artworks.filter((a) => a.pinRank == null);
   </div>
 
   <script is:inline>
-    function openLightbox(src, title) {
+    // ---------------- Lightbox + prefetch ----------------
+    let lbToken = 0; // increments to cancel in-flight swaps
+    const prefetched = new Set();
+
+    const conn = navigator.connection;
+    const CAN_PREFETCH =
+      !conn?.saveData && !["slow-2g", "2g"].includes(conn?.effectiveType || "");
+
+    // Keep these conservative so you don't accidentally pull tons of big images.
+    const PREFETCH_NEAR_BUDGET = 10;   // near-viewport prefetch count
+    const PREFETCH_HOVER_BUDGET = 20;  // hover/focus prefetch count
+    let prefetchedNear = 0;
+    let prefetchedHover = 0;
+
+    function bestLarge(large1200, large2000) {
+      const dpr = window.devicePixelRatio || 1;
+      const target = Math.min(window.innerWidth * dpr, 2000);
+      return target <= 1400 ? large1200 : large2000;
+    }
+
+    function prefetch(url, kind) {
+      if (!CAN_PREFETCH) return;
+      if (!url || prefetched.has(url)) return;
+
+      if (kind === "near") {
+        if (prefetchedNear >= PREFETCH_NEAR_BUDGET) return;
+        prefetchedNear++;
+      } else if (kind === "hover") {
+        if (prefetchedHover >= PREFETCH_HOVER_BUDGET) return;
+        prefetchedHover++;
+      }
+
+      prefetched.add(url);
+      const im = new Image();
+      im.decoding = "async";
+      try { im.fetchPriority = "low"; } catch {}
+      im.src = url;
+    }
+
+    function prefetchFromFigure(fig) {
+      const l1200 = fig.dataset.large1200;
+      const l2000 = fig.dataset.large2000;
+
+      // Always prefetch medium on hover/focus (best “feel” improvement)
+      prefetch(l1200, "hover");
+
+      // Prefetch high-res only if likely needed
+      const best = bestLarge(l1200, l2000);
+      if (best && best !== l1200) prefetch(best, "hover");
+    }
+
+    function openFromFigure(fig) {
+      openLightbox(
+        fig.dataset.thumb,
+        fig.dataset.large1200,
+        fig.dataset.large2000,
+        fig.dataset.original,
+        fig.dataset.title
+      );
+    }
+
+    async function loadDecoded(url) {
+      const loader = new Image();
+      loader.decoding = "async";
+      try { loader.fetchPriority = "high"; } catch {}
+
+      await new Promise((resolve, reject) => {
+        loader.onload = resolve;
+        loader.onerror = reject;
+        loader.src = url;
+      });
+
+      try { await loader.decode(); } catch {}
+      return url;
+    }
+
+    async function openLightbox(thumbSrc, large1200, large2000, originalSrc, title) {
       const lb = document.getElementById("lightbox");
-      document.getElementById("lb-img").src = src;
+      const imgEl = document.getElementById("lb-img");
+
+      // Show thumb instantly (usually cached from the grid)
+      imgEl.src = thumbSrc;
       document.getElementById("lb-title").innerText = title;
       lb.classList.remove("hidden");
+
+      const myToken = ++lbToken;
+      const best = bestLarge(large1200, large2000);
+
+      // Step 1: medium first (fast “sharpen”)
+      try {
+        const u1 = await loadDecoded(large1200);
+        if (myToken !== lbToken) return;
+        imgEl.src = u1;
+      } catch {
+        if (myToken !== lbToken) return;
+        imgEl.src = originalSrc;
+        return;
+      }
+
+      // Step 2: high-res if needed
+      if (best !== large1200) {
+        try {
+          const u2 = await loadDecoded(best);
+          if (myToken !== lbToken) return;
+          imgEl.src = u2;
+        } catch {
+          // medium already shown; ignore
+        }
+      }
     }
 
     function closeLightbox() {
       document.getElementById("lightbox").classList.add("hidden");
+      lbToken++; // cancel any in-flight loads/swaps
     }
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeLightbox();
     });
 
-    // --- Viewport-priority loading for masonry images only (img[data-src]) ---
+    // ---------------- Viewport-priority loading for masonry thumbs ----------------
     const imgs = Array.from(document.querySelectorAll("img[data-src]"));
 
     const MAX_CONCURRENT = 6;
@@ -175,6 +359,8 @@ const rest = artworks.filter((a) => a.pinRank == null);
         img.addEventListener("load", done, { once: true });
         img.addEventListener("error", done, { once: true });
 
+        if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+        if (img.dataset.sizes) img.sizes = img.dataset.sizes;
         img.src = img.dataset.src;
       }
     }
@@ -197,14 +383,28 @@ const rest = artworks.filter((a) => a.pinRank == null);
     );
 
     imgs.forEach((img) => io.observe(img));
+
+    // ---------------- Near-viewport prefetch (helps mobile a lot) ----------------
+    const figures = Array.from(document.querySelectorAll("figure.gallery-item"));
+    const figIO = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            figIO.unobserve(entry.target);
+            // Prefetch medium for items about to scroll into view
+            prefetch(entry.target.dataset.large1200, "near");
+          }
+        }
+      },
+      { rootMargin: "1200px 0px", threshold: 0.01 }
+    );
+
+    figures.forEach((f) => figIO.observe(f));
   </script>
 
   <style>
     /* Masonry via CSS columns */
-    .gallery-masonry {
-      column-count: 1;
-      column-gap: 1rem;
-    }
+    .gallery-masonry { column-count: 1; column-gap: 1rem; }
     @media (min-width: 640px) { .gallery-masonry { column-count: 2; } }
     @media (min-width: 1024px) { .gallery-masonry { column-count: 3; } }
 
@@ -212,7 +412,6 @@ const rest = artworks.filter((a) => a.pinRank == null);
       break-inside: avoid;
       margin-bottom: 1rem;
       cursor: pointer;
-
       content-visibility: auto;
       contain-intrinsic-size: 600px;
     }
@@ -221,7 +420,6 @@ const rest = artworks.filter((a) => a.pinRank == null);
       width: 100%;
       display: block;
       border-radius: 8px;
-      object-fit: cover;
       background: #e2e8f0;
     }
 
@@ -232,17 +430,9 @@ const rest = artworks.filter((a) => a.pinRank == null);
       text-align: center;
     }
 
-    /* --- Pinned block: spans all columns but looks identical --- */
-    .pin-span {
-      column-span: all;
-      margin-bottom: 1rem;
-    }
-
-    .pin-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
+    /* Pinned block */
+    .pin-span { column-span: all; margin-bottom: 1rem; }
+    .pin-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
     @media (min-width: 640px) { .pin-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .pin-grid { grid-template-columns: repeat(3, 1fr); } }
 
@@ -258,19 +448,11 @@ const rest = artworks.filter((a) => a.pinRank == null);
     .lightbox-content {
       position: relative;
       max-width: 90vw; max-height: 90vh;
-      background: transparent;
       display: flex; flex-direction: column; align-items: center;
       gap: .5rem;
     }
-    .lb-img {
-      max-width: 100%; max-height: 80vh;
-      border-radius: 8px;
-    }
-    .lb-title {
-      color: #fff;
-      font-size: 1.125rem;
-      text-align: center;
-    }
+    .lb-img { max-width: 100%; max-height: 80vh; border-radius: 8px; }
+    .lb-title { color: #fff; font-size: 1.125rem; text-align: center; }
     .lb-close {
       position: absolute; top: .5rem; right: .5rem;
       background: transparent; border: none;
