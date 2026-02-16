@@ -28,7 +28,7 @@ published: true
 
 
 <iframe
-  src="/mnemora/mnemora.pdf"
+  src="/mnemora/mnemora_pdf.pdf"
   title="Presentation"
   style="width:100%;height:700px;border:0;display:block;"
 ></iframe>
