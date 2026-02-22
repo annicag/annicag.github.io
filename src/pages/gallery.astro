@@ -20,6 +20,23 @@ function stripExt(file) {
   return file.replace(/\.[^/.]+$/, "");
 }
 
+function stripPinPrefix(name) {
+  return name.replace(/^\d{2}__+/, "");
+}
+
+function getKindFromFilename(filename) {
+  const noPin = stripPinPrefix(filename);
+  if (/^P_/i.test(noPin)) return "painting";
+  if (/^S_/i.test(noPin)) return "sketch";
+  return "other";
+}
+
+function displayNameFromBase(base) {
+  // base has no extension
+  // remove optional "00__" then optional "P_" / "S_"
+  return base.replace(/^\d{2}__+/, "").replace(/^[PS]_/i, "");
+}
+
 // ---- Import all images from src/assets/art (recursive + uppercase extensions) ----
 const modules = import.meta.glob(
   "/src/assets/art/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}",
@@ -62,6 +79,7 @@ for (const [filepath, mod] of Object.entries(modules)) {
   const img = mod.default; // ImageMetadata
   const file = filepath.split("/").pop();
   const base = stripExt(file);
+  const kind = getKindFromFilename(file);
 
   // Stat for sorting by newest (mirrors your old behavior)
   const absPath = path.join(process.cwd(), filepath.slice(1)); // remove leading "/"
@@ -78,7 +96,8 @@ for (const [filepath, mod] of Object.entries(modules)) {
 
   artworks.push({
     file,
-    name: base.replace(/^\d{2}__+/, ""),
+    kind,
+    name: displayNameFromBase(base),
     mtime: stat.mtime.getTime(),
     pinRank: getPinRank(file),
 
@@ -100,7 +119,7 @@ for (const [filepath, mod] of Object.entries(modules)) {
   });
 }
 
-// Sort pinned first, then newest
+// Sort pinned first, then newest (same as before)
 artworks.sort((a, b) => {
   if (a.pinRank != null || b.pinRank != null) {
     if (a.pinRank == null) return 1;
@@ -110,92 +129,189 @@ artworks.sort((a, b) => {
   return b.mtime - a.mtime;
 });
 
-const pinned = artworks.filter((a) => a.pinRank != null).sort((a, b) => a.pinRank - b.pinRank);
+const pinned = artworks
+  .filter((a) => a.pinRank != null)
+  .sort((a, b) => a.pinRank - b.pinRank);
+
 const rest = artworks.filter((a) => a.pinRank == null);
+
+// NEW: split rest into paintings first, then sketches, then other
+const paintings = rest.filter((a) => a.kind === "painting");
+const sketches = rest.filter((a) => a.kind === "sketch");
+const other = rest.filter((a) => a.kind === "other");
 ---
 
 <BaseLayout title="Gallery" sideBarActiveItemID="gallery">
   <div class="pb-8 mt-5">
     <h1 class="text-5xl font-bold">Gallery</h1>
     <p class="text-slate-600 mt-2 max-w-2xl">Look at my art!</p>
-    <div class="mt-4 text-sm text-slate-600">{artworks.length} images</div>
+    <div class="mt-4 text-sm text-slate-600">
+      {artworks.length} images
+      {paintings.length + sketches.length > 0 && (
+        <span>
+          {" "}• {paintings.length} paintings • {sketches.length} sketches
+        </span>
+      )}
+    </div>
   </div>
 
   <section>
-    <div class="gallery-masonry">
-      {/* Pinned block spans all columns but blends in visually */}
-      {pinned.length > 0 && (
-        <div class="pin-span">
-          <div class="pin-grid">
-            {pinned.map((a) => (
-              <figure
-                class="gallery-item"
-                role="button"
-                tabindex="0"
-                aria-label={`Open ${a.name}`}
-                data-thumb={a.thumb}
-                data-large1200={a.large1200}
-                data-large2000={a.large2000}
-                data-original={a.original}
-                data-title={a.name}
-                onclick="openFromFigure(this)"
-                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFromFigure(this)}"
-                onmouseenter="prefetchFromFigure(this)"
-                onfocus="prefetchFromFigure(this)"
-              >
-                {/* Pinned images load immediately, but they’re thumbs now */}
-                <img
-                  src={a.thumb}
-                  srcset={a.thumbSrcSet}
-                  sizes={a.sizes}
-                  width={a.w}
-                  height={a.h}
-                  alt={a.name}
-                  loading="eager"
-                  decoding="async"
-                  fetchpriority="high"
-                  class="gallery-img"
-                />
-                <figcaption class="gallery-cap">{a.name}</figcaption>
-              </figure>
-            ))}
-          </div>
+    {/* Pinned favorites */}
+    {pinned.length > 0 && (
+      <div class="pin-block">
+        <div class="pin-grid">
+          {pinned.map((a) => (
+            <figure
+              class="gallery-item"
+              role="button"
+              tabindex="0"
+              aria-label={`Open ${a.name}`}
+              data-thumb={a.thumb}
+              data-large1200={a.large1200}
+              data-large2000={a.large2000}
+              data-original={a.original}
+              data-title={a.name}
+              onclick="openFromFigure(this)"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFromFigure(this)}"
+              onmouseenter="prefetchFromFigure(this)"
+              onfocus="prefetchFromFigure(this)"
+            >
+              <img
+                src={a.thumb}
+                srcset={a.thumbSrcSet}
+                sizes={a.sizes}
+                width={a.w}
+                height={a.h}
+                alt={a.name}
+                loading="eager"
+                decoding="async"
+                fetchpriority="high"
+                class="gallery-img"
+              />
+              <figcaption class="gallery-cap">{a.name}</figcaption>
+            </figure>
+          ))}
         </div>
-      )}
+      </div>
+    )}
 
-      {/* Masonry for the rest */}
-      {rest.map((a) => (
-        <figure
-          class="gallery-item"
-          role="button"
-          tabindex="0"
-          aria-label={`Open ${a.name}`}
-          data-thumb={a.thumb}
-          data-large1200={a.large1200}
-          data-large2000={a.large2000}
-          data-original={a.original}
-          data-title={a.name}
-          onclick="openFromFigure(this)"
-          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFromFigure(this)}"
-          onmouseenter="prefetchFromFigure(this)"
-          onfocus="prefetchFromFigure(this)"
-        >
-          <img
-            src={PLACEHOLDER}
-            data-src={a.thumb}
-            data-srcset={a.thumbSrcSet}
-            data-sizes={a.sizes}
-            width={a.w}
-            height={a.h}
-            alt={a.name}
-            loading="lazy"
-            decoding="async"
-            class="gallery-img"
-          />
-          <figcaption class="gallery-cap">{a.name}</figcaption>
-        </figure>
-      ))}
-    </div>
+    {/* Paintings section (always above sketches) */}
+    {paintings.length > 0 && (
+      <div class="gallery-section">
+        <div class="gallery-masonry">
+          {paintings.map((a) => (
+            <figure
+              class="gallery-item"
+              role="button"
+              tabindex="0"
+              aria-label={`Open ${a.name}`}
+              data-thumb={a.thumb}
+              data-large1200={a.large1200}
+              data-large2000={a.large2000}
+              data-original={a.original}
+              data-title={a.name}
+              onclick="openFromFigure(this)"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFromFigure(this)}"
+              onmouseenter="prefetchFromFigure(this)"
+              onfocus="prefetchFromFigure(this)"
+            >
+              <img
+                src={PLACEHOLDER}
+                data-src={a.thumb}
+                data-srcset={a.thumbSrcSet}
+                data-sizes={a.sizes}
+                width={a.w}
+                height={a.h}
+                alt={a.name}
+                loading="lazy"
+                decoding="async"
+                class="gallery-img"
+              />
+              <figcaption class="gallery-cap">{a.name}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {/* Sketches section */}
+    {sketches.length > 0 && (
+      <div class="gallery-section">
+        <div class="gallery-masonry">
+          {sketches.map((a) => (
+            <figure
+              class="gallery-item"
+              role="button"
+              tabindex="0"
+              aria-label={`Open ${a.name}`}
+              data-thumb={a.thumb}
+              data-large1200={a.large1200}
+              data-large2000={a.large2000}
+              data-original={a.original}
+              data-title={a.name}
+              onclick="openFromFigure(this)"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFromFigure(this)}"
+              onmouseenter="prefetchFromFigure(this)"
+              onfocus="prefetchFromFigure(this)"
+            >
+              <img
+                src={PLACEHOLDER}
+                data-src={a.thumb}
+                data-srcset={a.thumbSrcSet}
+                data-sizes={a.sizes}
+                width={a.w}
+                height={a.h}
+                alt={a.name}
+                loading="lazy"
+                decoding="async"
+                class="gallery-img"
+              />
+              <figcaption class="gallery-cap">{a.name}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {/* Anything without P_/S_ */}
+    {other.length > 0 && (
+      <div class="gallery-section">
+        <h2 class="gallery-section-title">Other</h2>
+        <div class="gallery-masonry">
+          {other.map((a) => (
+            <figure
+              class="gallery-item"
+              role="button"
+              tabindex="0"
+              aria-label={`Open ${a.name}`}
+              data-thumb={a.thumb}
+              data-large1200={a.large1200}
+              data-large2000={a.large2000}
+              data-original={a.original}
+              data-title={a.name}
+              onclick="openFromFigure(this)"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFromFigure(this)}"
+              onmouseenter="prefetchFromFigure(this)"
+              onfocus="prefetchFromFigure(this)"
+            >
+              <img
+                src={PLACEHOLDER}
+                data-src={a.thumb}
+                data-srcset={a.thumbSrcSet}
+                data-sizes={a.sizes}
+                width={a.w}
+                height={a.h}
+                alt={a.name}
+                loading="lazy"
+                decoding="async"
+                class="gallery-img"
+              />
+              <figcaption class="gallery-cap">{a.name}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    )}
   </section>
 
   <!-- LIGHTBOX -->
@@ -431,10 +547,19 @@ const rest = artworks.filter((a) => a.pinRank == null);
     }
 
     /* Pinned block */
-    .pin-span { column-span: all; margin-bottom: 1rem; }
+    .pin-block { margin-bottom: 1.5rem; }
     .pin-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
     @media (min-width: 640px) { .pin-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .pin-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    /* Section headings */
+    .gallery-section { margin-top: 1.5rem; }
+    .gallery-section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: .75rem;
+      color: #0f172a;
+    }
 
     /* Lightbox */
     .lightbox {
