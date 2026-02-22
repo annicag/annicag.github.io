@@ -3,8 +3,8 @@ title: "Mnemora"
 url: "mnemora"
 description: "Designing a mobile-first PWA that leverages cognitive-psychology principles—context-dependent learning, dual-coding flashcards, interleaved quizzes, and spaced retrieval—to help students study and memorize effectively."
 pubDate: "May 01 2025"
-heroImage: "/mnemora/mnemora-1.png"
-thumbnail: "/mnemora/mnem_thumbnail.png"
+heroImage: "/mnemora-1.png"
+thumbnail: "/mnem_thumbnail.png"
 category: "design-web"
 tags: ["UI UX", "Product Design", "Cognitive Psychology", "EdTech"]
 roles: ["UI/UX Designer", "Figma Prototyper"]
@@ -28,7 +28,7 @@ published: true
 
 
 <iframe
-  src="/mnemora/mnemora_pdf.pdf"
+  src="/mnemora_pdf.pdf"
   title="Presentation"
   style="width:100%;height:700px;border:0;display:block;"
 ></iframe>
@@ -138,7 +138,7 @@ Students struggle to form lasting memories because typical flashcard apps ignore
 ---
 
 ## 9. Demo
-![Demo](/mnemora/mnem_demo.gif)
+![Demo](/mnem_demo.gif)
 
 ---
 
