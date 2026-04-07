@@ -11,7 +11,7 @@ tags: ["Human Factors", "Medical Devices", "Requirements Engineering"]
 roles: ["Human Factors Engineer", "Requirements Analyst"]
 team: ["Tufts ENP 110 – Individual Project"]
 duration: "1 week"
-featured: true
+featured: false
 published: true
 ---
 

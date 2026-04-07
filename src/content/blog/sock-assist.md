@@ -1,7 +1,7 @@
 ---
 title: "Sock Assist"
 url: "sock-assist"
-description: "A Wordle-style web game built in vanilla JavaScript with responsive UI, input validation, and real-time feedback."
+description: "A sock assist web game built in vanilla JavaScript with responsive UI, input validation, and real-time feedback."
 pubDate: "Jan 2026"
 heroImage: "/wordle/wordle_banner.png"
 category: "human-factors"

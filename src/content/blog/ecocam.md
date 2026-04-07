@@ -3,7 +3,7 @@ title: "Ecocam"
 pitch: "Interface Design - Kids' Exploration Toy" 
 url: "ecocam"
 
-description: "Designing a children's toy camera with an intuitive interface that promotes outdoor play, exploration, learning, and creativity through scrapbooking."
+description: "Designed a children’s toy camera interface that encourages outdoor exploration, creativity, and intuitive interaction."
 
 pubDate: "Dec 10 2024"
 
@@ -18,7 +18,7 @@ tools: ["Figma", "Google Docs", "Qualtrics"]
 
 duration: "2 months"
 
-featured: true
+featured: false
 published: true
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Grandfather Clock — SolidWorks Modeling, Drawings & Exploded-View Animation"
+title: "Grandfather Clock"
 url: "grandfather-clock"
 description: "SolidWorks clock assembly with parametric parts, mate-driven assembly, detailed drawings, and an exploded-view animation."
 pubDate: 2024-04-01

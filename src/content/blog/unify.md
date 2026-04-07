@@ -1,7 +1,7 @@
 ---
 title: "Unify - Group Project for CS120"
 url: "unify"
-description: "An interactive web application expanding social music engagement using Spotify data."
+description: "Built a web application that uses Spotify API data to support shared music discovery and social engagement."
 pubDate: "August 2024"
 heroImage: "/unify/unify1.png"
 category: "coding"

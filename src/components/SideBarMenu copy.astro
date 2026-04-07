@@ -1,0 +1,27 @@
+---
+const { sideBarActiveItemID } = Astro.props;
+const activeClass = "bg-base-300"; // For primary color replace with `active` class
+---
+
+<ul class="menu grow shrink menu-md overflow-y-auto">
+    <li><a class="py-3 text-base" id="home" href="/">home</a></li>
+    <li><a class="py-3 text-base" id="projects" href="/projects">projects</a></li>
+    <!-- <li><a class="py-3 text-base" id="services" href="/services">services</a></li> -->
+    <!-- <li><a class="py-3 text-base" id="store" href="/store">store</a></li> -->
+    <!-- <li><a class="py-3 text-base" id="blog" href="/blog/">blog</a></li> -->
+    <li><a class="py-3 text-base" id="gallery" href="/gallery">art gallery</a></li>
+    <li><a class="py-3 text-base" id="about" href="/about">about</a></li>
+    <li>
+        <a
+            class="py-3 text-base"
+            href="mailto:annica.grote@gmail.com"
+            target="_blank"
+            referrerpolicy="no-referrer-when-downgrade">contact</a
+        >
+    </li>
+</ul>
+
+<script define:vars={{ sideBarActiveItemID: sideBarActiveItemID, activeClass: activeClass }}>
+const activeItemElem = document.getElementById(sideBarActiveItemID);
+activeItemElem && activeItemElem.classList.add(activeClass);
+</script>

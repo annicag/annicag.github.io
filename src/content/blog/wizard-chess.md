@@ -1,5 +1,5 @@
 ---
-title: "Wizard Chess Set — CAD Modeling, Rendering & Animation"
+title: "Wizard Chess Set"
 url: "wizard-chess"
 description: "CAD-modeled chess set with clean geometry, presentation renders, and a short cinematic animation."
 pubDate: 2025-09-22

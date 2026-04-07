@@ -10,7 +10,7 @@ category: "design-web"
 tags: ["UI/UX", "Case Study"]
 roles: ["UI/UX Researcher", "UI/UX Designer"]
 duration: "1 week"
-featured: true
+featured: false
 published: true
 ---
 

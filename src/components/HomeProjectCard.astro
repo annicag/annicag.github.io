@@ -1,0 +1,104 @@
+---
+const {
+  title,
+  pitch,
+  img,
+  desc,
+  url,
+  tags = [],
+  roles = [],
+  duration,
+  target = "_self",
+} = Astro.props;
+
+import { Image } from "astro:assets";
+---
+
+<a
+  href={url}
+  target={target}
+  class="group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-base-300/60 bg-base-100 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-primary/30"
+>
+  {img && (
+    <figure class="relative aspect-[4/3] w-full overflow-hidden bg-base-200">
+      <Image
+        src={img}
+        width={900}
+        height={675}
+        format="webp"
+        alt={title}
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/18 via-black/0 to-transparent pointer-events-none"></div>
+    </figure>
+  )}
+
+  <div class="flex flex-1 flex-col p-5 md:p-6">
+    <div class="flex items-start justify-between gap-4">
+      <div class="min-w-0">
+        {pitch && (
+          <p class="text-[0.72rem] md:text-[0.78rem] font-semibold uppercase tracking-[0.18em] text-base-content/45">
+            {pitch}
+          </p>
+        )}
+
+        <h3 class="mt-2 text-[1.08rem] md:text-[1.16rem] font-semibold tracking-tight leading-snug text-base-content">
+          {title}
+        </h3>
+      </div>
+
+      <span class="mt-0.5 shrink-0 text-base-content/30 transition-all duration-200 group-hover:text-base-content/75 group-hover:translate-x-0.5">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 12h14"></path>
+          <path d="M13 5l7 7-7 7"></path>
+        </svg>
+      </span>
+    </div>
+
+    {desc && (
+      <p class="mt-3 text-[0.94rem] leading-relaxed text-base-content/68 line-clamp-3">
+        {desc}
+      </p>
+    )}
+
+    {(roles.length > 0 || duration) && (
+      <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.8rem] text-base-content/50">
+        {roles.length > 0 && (
+          <span class="truncate">
+            {roles.slice(0, 2).join(" · ")}
+          </span>
+        )}
+        {roles.length > 0 && duration && (
+          <span class="text-base-content/25">•</span>
+        )}
+        {duration && (
+          <span>{duration}</span>
+        )}
+      </div>
+    )}
+
+    {tags.length > 0 && (
+      <div class="mt-5 flex flex-wrap gap-2">
+        {tags.slice(0, 2).map((t) => (
+          <span class="inline-flex items-center rounded-full border border-base-300/70 bg-base-200/35 px-2.5 py-1 text-[0.72rem] font-medium text-base-content/62">
+            {t}
+          </span>
+        ))}
+      </div>
+    )}
+  </div>
+
+  <div class="pointer-events-none absolute inset-0 rounded-[1.5rem] ring-1 ring-transparent transition duration-300 group-hover:ring-base-content/8"></div>
+</a>

@@ -1,5 +1,5 @@
 ---
-title: "Stirling Engine — SolidWorks Modeling, Assembly & Drawing Package"
+title: "Stirling Engine"
 url: "sterling-engine"
 description: "SolidWorks engine CAD with a mate-driven assembly and fully dimensioned drawing set (materials + BOM-ready documentation)."
 pubDate: 2024-09-22

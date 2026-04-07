@@ -1,7 +1,7 @@
 ---
-title: "Manual Food Chopper — SolidWorks Modeling, Assembly & Drawing Package"
+title: "Manual Food Chopper"
 url: "food-chopper"
-description: "SolidWorks CAD of a manual food chopper with a cam-driven ratcheting mechanism, full assembly, and a complete drawing set."
+description: "Modeled a manual food chopper in SolidWorks, including a cam-driven ratcheting mechanism, full assembly, and production-style drawings."
 pubDate: 2024-09-22
 heroImage: "/chopper/chopper_banner.png"
 category: "builds-cad"

@@ -1,5 +1,5 @@
 ---
-title: "Mike’s Eye-Gaze Canopy"
+title: "Wheelchair Mounted Canopy"
 pitch: "Assistive Tech: Wheelchair Canopy"
 url: "mikes-canopy"
 description: "Designing a foldable, stroller-style canopy for a Permobil F3 to reduce sun glare on a Tobii eye-gaze tablet and provide rain protection."

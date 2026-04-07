@@ -1,16 +1,15 @@
 ---
-import BaseHead    from "../components/BaseHead.astro";
-import Header      from "../components/Header.astro";
-import Footer      from "../components/Footer.astro";
-import SideBar     from "../components/SideBar.astro";
+import BaseHead from "../components/BaseHead.astro";
+import Footer from "../components/Footer.astro";
+import TopNav from "../components/TopNav.astro";
 import { ViewTransitions } from "astro:transitions";
 import { SITE_TITLE, SITE_DESCRIPTION, TRANSITION_API } from "../config";
 
 const {
   image,
-  title             = SITE_TITLE,
-  description       = SITE_DESCRIPTION,
-  includeSidebar    = true,
+  title = SITE_TITLE,
+  description = SITE_DESCRIPTION,
+  includeSidebar = true,
   sideBarActiveItemID,
   ogType,
 } = Astro.props;
@@ -31,36 +30,79 @@ const {
 
     {TRANSITION_API && <ViewTransitions />}
 
-    <!-- Preconnect for performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Single:wght@100..900&family=Doto&family=Fira+Code:wght@300..700&family=Kanit&family=Prompt&family=Sixtyfour&family=VT323&family=Workbench&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
 
-    <!-- Consolidated Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Single:wght@100..900&family=Doto&family=Fira+Code:wght@300..700&family=Kanit&family=Prompt&family=Sixtyfour&family=VT323&family=Workbench&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <style is:global>
+      html {
+        scroll-behavior: smooth;
+      }
 
-    <!-- First-load only fade -->
-    <script>
-      ;(function() {
-        if (!sessionStorage.getItem('hasLoaded')) {
-          const content = document.querySelector('.drawer-content');
-          if (content) {
-            content.classList.add('animate-fade-in');
-          }
-          sessionStorage.setItem('hasLoaded', 'true');
-        }
-      })();
-    </script>
+      body {
+        position: relative;
+        min-height: 100vh;
+      }
+
+      .site-backdrop {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .backdrop-gradient,
+      .backdrop-grid,
+      .backdrop-texture {
+        position: absolute;
+        inset: 0;
+      }
+
+.backdrop-gradient {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(138, 112, 140, 0.22), transparent 30%),
+    radial-gradient(circle at 82% 20%, rgba(108, 128, 138, 0.22), transparent 28%),
+    radial-gradient(circle at 22% 82%, rgba(112, 132, 120, 0.18), transparent 26%),
+    radial-gradient(circle at 88% 78%, rgba(146, 124, 108, 0.18), transparent 26%);
+  filter: blur(14px);
+  transform: scale(1.04);
+}
+
+.backdrop-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  opacity: 0.42;
+  mask-image: radial-gradient(circle at center, black 62%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle at center, black 62%, transparent 100%);
+}
+
+.backdrop-texture {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.06) 0.7px, transparent 0.7px);
+  background-size: 9px 9px;
+  opacity: 0.24;
+}
+
+      .site-shell {
+        position: relative;
+        z-index: 10;
+      }
+    </style>
   </head>
 
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-K0SQQMWE0E"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-K0SQQMWE0E');
-</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K0SQQMWE0E"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-K0SQQMWE0E');
+  </script>
 
   <script>
     document.addEventListener('contextmenu', e => {
@@ -68,25 +110,23 @@ const {
     });
   </script>
 
-  <body>
-    <div class="bg-base-100 drawer lg:drawer-open">
-      <input id="my-drawer" type="checkbox" class="drawer-toggle" />
+  <body class="bg-base-100 text-base-content">
+    <div aria-hidden="true" class="site-backdrop">
+      <div class="backdrop-gradient"></div>
+      <div class="backdrop-grid"></div>
+      <div class="backdrop-texture"></div>
+    </div>
 
-      <!-- Content fades only on first load -->
-      <div class="drawer-content bg-base-100">
-        <Header title={SITE_TITLE} />
-        <div class="md:flex md:justify-center">
-          <main class="p-6 pt-10 w-full md:w-[70%] max-w-[100vw]">
-            <slot />
-          </main>
-        </div>
-        <Footer />
+    <div class="site-shell">
+      {includeSidebar && <TopNav sideBarActiveItemID={sideBarActiveItemID} />}
+
+      <div class="min-h-screen">
+        <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-12">
+          <slot />
+        </main>
       </div>
 
-      <!-- Sidebar stays persistent across transitions -->
-      {includeSidebar && (
-        <SideBar sideBarActiveItemID={sideBarActiveItemID} />
-      )}
+      <Footer />
     </div>
   </body>
 </html>

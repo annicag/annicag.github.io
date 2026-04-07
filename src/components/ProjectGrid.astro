@@ -2,31 +2,31 @@
 import HorizontalCard from "./HorizontalCard.astro";
 import { getCollection } from "astro:content";
 
-const projects = (await getCollection("blog")).filter(({ data }) => data.featured);
+const projects = (await getCollection("blog"))
+  .filter(({ data }) => data.featured)
+  .slice(0, 6);
 ---
 
-<div class="grid gap-6 md:grid-cols-2 grid-projects">
+<div class="grid-projects grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8">
   {projects.map(({ data }) => (
-    <div class="project-card" key={data.slug}>
+    <div class="project-card">
       <HorizontalCard
         title={data.title}
         img={data.thumbnail}
-        pitch={data.pitch}
         desc={data.description}
         url={`/blog/${data.url}`}
-        tags={data.tags}
       />
     </div>
   ))}
 </div>
 
 <style>
-    .project-card {
+  .project-card {
     display: flex;
     height: 100%;
   }
 
   .project-card > * {
-    flex: 1; /* Makes HorizontalCard fill the wrapper */
+    flex: 1;
   }
 </style>

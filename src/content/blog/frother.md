@@ -1,5 +1,5 @@
 ---
-title: "Frother — SolidWorks Modeling, ID Sketches, Drawings & Exploded-View Animation"
+title: "Frother"
 url: "frother"
 description: "Handheld milk frother modeled in SolidWorks with iterative industrial design sketches, a parametric assembly, and detailed drawings."
 pubDate: 2026-02-22

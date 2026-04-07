@@ -5,176 +5,177 @@ import fs from "node:fs";
 import path from "node:path";
 import { getImage } from "astro:assets";
 
-const PLACEHOLDER =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'%3E%3C/svg%3E";
+const SIZES = "(min-width: 1280px) 30vw, (min-width: 768px) 45vw, 100vw";
 
-const SIZES = "(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw";
-
-// Pin favorites by filename prefix like "00__my-fav.jpg"
+// Optional manual ordering only inside featured/, e.g. 00__piece.jpg
 function getPinRank(filename) {
   const m = filename.match(/^(\d{2})__+/);
   return m ? Number(m[1]) : null;
 }
 
-function stripExt(file) {
-  return file.replace(/\.[^/.]+$/, "");
-}
+function getKindFromPath(filepath) {
+  const rel = filepath.replace("/src/assets/art/", "").toLowerCase();
 
-function stripPinPrefix(name) {
-  return name.replace(/^\d{2}__+/, "");
-}
-
-function getKindFromFilename(filename) {
-  const noPin = stripPinPrefix(filename);
-  if (/^P_/i.test(noPin)) return "painting";
-  if (/^S_/i.test(noPin)) return "sketch";
+  if (rel.startsWith("featured/")) return "featured";
+  if (rel.startsWith("paintings/")) return "painting";
+  if (rel.startsWith("studies/")) return "study";
+  if (rel.startsWith("3d-work/")) return "3d";
   return "other";
 }
 
-function displayNameFromBase(base) {
-  // base has no extension
-  // remove optional "00__" then optional "P_" / "S_"
-  return base.replace(/^\d{2}__+/, "").replace(/^[PS]_/i, "");
+function displayNameFromFile(file) {
+  return file
+    .replace(/\.[^/.]+$/, "")
+    .replace(/^\d{2}__+/, "")
+    .replace(/[-_]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
-// ---- Import all images from src/assets/art (recursive + uppercase extensions) ----
 const modules = import.meta.glob(
   "/src/assets/art/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}",
   { eager: true }
 );
 
-// ---- Optional build-time warning if disk has images not imported (unsupported format/ext) ----
-function listImageFilesRecursive(dirAbs) {
-  const out = [];
-  const entries = fs.readdirSync(dirAbs, { withFileTypes: true });
-  for (const e of entries) {
-    const full = path.join(dirAbs, e.name);
-    if (e.isDirectory()) out.push(...listImageFilesRecursive(full));
-    else if (/\.(jpe?g|png|webp|avif)$/i.test(e.name)) out.push(full);
-  }
-  return out;
-}
+const artworks = await Promise.all(
+  Object.entries(modules).map(async ([filepath, mod]) => {
+    const img = mod.default;
+    const file = path.basename(filepath);
+    const kind = getKindFromPath(filepath);
 
-const artDirAbs = path.join(process.cwd(), "src/assets", "art");
-if (fs.existsSync(artDirAbs)) {
-  const diskFiles = listImageFilesRecursive(artDirAbs).map(
-    (abs) => "/src/assets/art/" + path.relative(artDirAbs, abs).replaceAll(path.sep, "/")
-  );
-  const imported = new Set(Object.keys(modules));
-  const missing = diskFiles.filter((p) => !imported.has(p));
-  if (missing.length) {
-    console.warn(
-      "Gallery: These files exist but were not imported (check extension/format):",
-      missing
-    );
-  }
-} else {
-  console.warn("Gallery: `src/assets/art` folder not found.");
-}
+    const absPath = path.join(process.cwd(), filepath.slice(1));
+    const stat = fs.statSync(absPath);
 
-let artworks = [];
+    const t480 = await getImage({ src: img, width: 480, format: "webp", quality: 74 });
+    const t900 = await getImage({ src: img, width: 900, format: "webp", quality: 76 });
+    const large1600 = await getImage({ src: img, width: 1600, format: "webp", quality: 82 });
+    const xl2400 = await getImage({ src: img, width: 2400, format: "webp", quality: 84 });
 
-// Build optimized variants for each image
-for (const [filepath, mod] of Object.entries(modules)) {
-  const img = mod.default; // ImageMetadata
-  const file = filepath.split("/").pop();
-  const base = stripExt(file);
-  const kind = getKindFromFilename(file);
+    return {
+      file,
+      name: displayNameFromFile(file),
+      kind,
+      mtime: stat.mtime.getTime(),
+      pinRank: getPinRank(file),
+      thumb: t900.src,
+      thumbSrcSet: `${t480.src} 480w, ${t900.src} 900w`,
+      sizes: SIZES,
+      large: large1600.src,
+      xl: xl2400.src,
+      original: img.src,
+      w: img.width,
+      h: img.height,
+    };
+  })
+);
 
-  // Stat for sorting by newest (mirrors your old behavior)
-  const absPath = path.join(process.cwd(), filepath.slice(1)); // remove leading "/"
-  const stat = fs.statSync(absPath);
+// Default sort newest first
+artworks.sort((a, b) => b.mtime - a.mtime);
 
-  // Thumbs for grid
-  const t320 = await getImage({ src: img, width: 320, format: "webp", quality: 72 });
-  const t640 = await getImage({ src: img, width: 640, format: "webp", quality: 72 });
-  const t960 = await getImage({ src: img, width: 960, format: "webp", quality: 72 });
-
-  // Lightbox sizes (2-step: medium first, then high-res if needed)
-  const l1200 = await getImage({ src: img, width: 1200, format: "webp", quality: 80 });
-  const l2000 = await getImage({ src: img, width: 2000, format: "webp", quality: 82 });
-
-  artworks.push({
-    file,
-    kind,
-    name: displayNameFromBase(base),
-    mtime: stat.mtime.getTime(),
-    pinRank: getPinRank(file),
-
-    // fallback original hashed URL
-    original: img.src,
-
-    // grid thumb + responsive set
-    thumb: t640.src,
-    thumbSrcSet: `${t320.src} 320w, ${t640.src} 640w, ${t960.src} 960w`,
-    sizes: SIZES,
-
-    // lightbox
-    large1200: l1200.src,
-    large2000: l2000.src,
-
-    // keep intrinsic ratio stable
-    w: img.width,
-    h: img.height,
+const featured = artworks
+  .filter((a) => a.kind === "featured")
+  .sort((a, b) => {
+    if (a.pinRank != null || b.pinRank != null) {
+      if (a.pinRank == null) return 1;
+      if (b.pinRank == null) return -1;
+      return a.pinRank - b.pinRank;
+    }
+    return b.mtime - a.mtime;
   });
-}
 
-// Sort pinned first, then newest (same as before)
-artworks.sort((a, b) => {
-  if (a.pinRank != null || b.pinRank != null) {
-    if (a.pinRank == null) return 1;
-    if (b.pinRank == null) return -1;
-    return a.pinRank - b.pinRank;
-  }
-  return b.mtime - a.mtime;
-});
+const paintings = artworks.filter((a) => a.kind === "painting");
+const studies = artworks.filter((a) => a.kind === "study");
+const work3d = artworks.filter((a) => a.kind === "3d");
+const other = artworks.filter((a) => a.kind === "other");
 
-const pinned = artworks
-  .filter((a) => a.pinRank != null)
-  .sort((a, b) => a.pinRank - b.pinRank);
+const sections = [
+  { id: "featured", label: "Featured Works", navLabel: "Featured", items: featured },
+  { id: "paintings", label: "Paintings", navLabel: "Paintings", items: paintings },
+  { id: "studies", label: "Studies", navLabel: "Studies", items: studies },
+  { id: "3d-work", label: "3D Work", navLabel: "3D Work", items: work3d },
+  { id: "other", label: "Other", navLabel: "Other", items: other },
+].filter((section) => section.items.length > 0);
 
-const rest = artworks.filter((a) => a.pinRank == null);
-
-// NEW: split rest into paintings first, then sketches, then other
-const paintings = rest.filter((a) => a.kind === "painting");
-const sketches = rest.filter((a) => a.kind === "sketch");
-const other = rest.filter((a) => a.kind === "other");
+let galleryIndex = 0;
+const indexedSections = sections.map((section) => ({
+  ...section,
+  items: section.items.map((item) => ({
+    ...item,
+    galleryIndex: galleryIndex++,
+  })),
+}));
 ---
 
 <BaseLayout title="Gallery" sideBarActiveItemID="gallery">
-  <div class="pb-8 mt-5">
-    <h1 class="text-5xl font-bold">Gallery</h1>
-    <p class="text-slate-600 mt-2 max-w-2xl">Look at my art!</p>
-    <div class="mt-4 text-sm text-slate-600">
-      {artworks.length} images
-      {paintings.length + sketches.length > 0 && (
+  <div class="mt-6 md:mt-10 pb-8 border-b border-base-300/60">
+    <p class="text-sm uppercase tracking-[0.18em] text-base-content/60 font-semibold mb-3">
+      Art Gallery
+    </p>
+    <h1 class="text-4xl md:text-6xl font-bold tracking-tight leading-none">
+      My Digital Sketchbook
+    </h1>
+    <p class="mt-4 max-w-3xl text-base md:text-lg text-base-content/75 leading-relaxed">
+      A selection of paintings, studies, 3D work, and visual experiments.
+    </p>
+
+    <div class="mt-4 text-sm text-base-content/55">
+      {artworks.length} works
+      {(paintings.length + studies.length + work3d.length) > 0 && (
         <span>
-          {" "}• {paintings.length} paintings • {sketches.length} sketches
+          {" "}• {paintings.length} paintings • {studies.length} studies • {work3d.length} 3D works
         </span>
       )}
     </div>
   </div>
 
-  <section>
-    {/* Pinned favorites */}
-    {pinned.length > 0 && (
-      <div class="pin-block">
-        <div class="pin-grid">
-          {pinned.map((a) => (
+  {indexedSections.length > 1 && (
+<div class="mt-6 bg-transparent">
+        <div class="flex flex-wrap gap-2 py-3">
+        {indexedSections.map((section) => (
+          <a
+            href={`#${section.id}`}
+            data-section-link={section.id}
+            class="section-btn btn btn-outline rounded-full px-4 md:px-5 h-10 text-[0.88rem] md:text-[0.94rem] font-semibold tracking-tight"
+            aria-current="false"
+          >
+            {section.navLabel}
+          </a>
+        ))}
+      </div>
+    </div>
+  )}
+
+  <section class="flex flex-col mt-10 md:mt-14 gap-16 md:gap-20">
+    {indexedSections.map((section, idx) => (
+      <section id={section.id} data-gallery-section class="scroll-mt-32">
+        <div class="flex justify-start mb-8 md:mb-10">
+          <div class="max-w-fit">
+            <p class="text-xs md:text-sm uppercase tracking-[0.18em] text-base-content/50 font-semibold mb-2">
+              {String(idx + 1).padStart(2, "0")}
+            </p>
+            <h2 class="text-2xl md:text-4xl font-bold tracking-tight leading-tight">
+              {section.label}
+            </h2>
+            <div class="mt-3 h-[2px] w-16 bg-accent rounded-full"></div>
+          </div>
+        </div>
+
+        <div class="gallery-masonry">
+          {section.items.map((a) => (
             <figure
-              class="gallery-item"
+              class="gallery-card"
+              style={`--stagger:${a.galleryIndex % 12};`}
               role="button"
               tabindex="0"
               aria-label={`Open ${a.name}`}
-              data-thumb={a.thumb}
-              data-large1200={a.large1200}
-              data-large2000={a.large2000}
-              data-original={a.original}
+              data-gallery-item
+              data-index={a.galleryIndex}
               data-title={a.name}
+              data-large={a.large}
+              data-xl={a.xl}
+              data-original={a.original}
               onclick="openFromFigure(this)"
               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFromFigure(this)}"
-              onmouseenter="prefetchFromFigure(this)"
-              onfocus="prefetchFromFigure(this)"
             >
               <img
                 src={a.thumb}
@@ -183,405 +184,342 @@ const other = rest.filter((a) => a.kind === "other");
                 width={a.w}
                 height={a.h}
                 alt={a.name}
-                loading="eager"
-                decoding="async"
-                fetchpriority="high"
-                class="gallery-img"
-              />
-              <figcaption class="gallery-cap">{a.name}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    )}
-
-    {/* Paintings section (always above sketches) */}
-    {paintings.length > 0 && (
-      <div class="gallery-section">
-        <div class="gallery-masonry">
-          {paintings.map((a) => (
-            <figure
-              class="gallery-item"
-              role="button"
-              tabindex="0"
-              aria-label={`Open ${a.name}`}
-              data-thumb={a.thumb}
-              data-large1200={a.large1200}
-              data-large2000={a.large2000}
-              data-original={a.original}
-              data-title={a.name}
-              onclick="openFromFigure(this)"
-              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFromFigure(this)}"
-              onmouseenter="prefetchFromFigure(this)"
-              onfocus="prefetchFromFigure(this)"
-            >
-              <img
-                src={PLACEHOLDER}
-                data-src={a.thumb}
-                data-srcset={a.thumbSrcSet}
-                data-sizes={a.sizes}
-                width={a.w}
-                height={a.h}
-                alt={a.name}
                 loading="lazy"
                 decoding="async"
                 class="gallery-img"
+                onload="this.closest('.gallery-card')?.classList.add('is-visible')"
+                onerror="this.closest('.gallery-card')?.classList.add('is-visible')"
               />
               <figcaption class="gallery-cap">{a.name}</figcaption>
             </figure>
           ))}
         </div>
-      </div>
-    )}
-
-    {/* Sketches section */}
-    {sketches.length > 0 && (
-      <div class="gallery-section">
-        <div class="gallery-masonry">
-          {sketches.map((a) => (
-            <figure
-              class="gallery-item"
-              role="button"
-              tabindex="0"
-              aria-label={`Open ${a.name}`}
-              data-thumb={a.thumb}
-              data-large1200={a.large1200}
-              data-large2000={a.large2000}
-              data-original={a.original}
-              data-title={a.name}
-              onclick="openFromFigure(this)"
-              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFromFigure(this)}"
-              onmouseenter="prefetchFromFigure(this)"
-              onfocus="prefetchFromFigure(this)"
-            >
-              <img
-                src={PLACEHOLDER}
-                data-src={a.thumb}
-                data-srcset={a.thumbSrcSet}
-                data-sizes={a.sizes}
-                width={a.w}
-                height={a.h}
-                alt={a.name}
-                loading="lazy"
-                decoding="async"
-                class="gallery-img"
-              />
-              <figcaption class="gallery-cap">{a.name}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    )}
-
-    {/* Anything without P_/S_ */}
-    {other.length > 0 && (
-      <div class="gallery-section">
-        <h2 class="gallery-section-title">Other</h2>
-        <div class="gallery-masonry">
-          {other.map((a) => (
-            <figure
-              class="gallery-item"
-              role="button"
-              tabindex="0"
-              aria-label={`Open ${a.name}`}
-              data-thumb={a.thumb}
-              data-large1200={a.large1200}
-              data-large2000={a.large2000}
-              data-original={a.original}
-              data-title={a.name}
-              onclick="openFromFigure(this)"
-              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openFromFigure(this)}"
-              onmouseenter="prefetchFromFigure(this)"
-              onfocus="prefetchFromFigure(this)"
-            >
-              <img
-                src={PLACEHOLDER}
-                data-src={a.thumb}
-                data-srcset={a.thumbSrcSet}
-                data-sizes={a.sizes}
-                width={a.w}
-                height={a.h}
-                alt={a.name}
-                loading="lazy"
-                decoding="async"
-                class="gallery-img"
-              />
-              <figcaption class="gallery-cap">{a.name}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    )}
+      </section>
+    ))}
   </section>
 
-  <!-- LIGHTBOX -->
-  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Artwork viewer">
     <div class="lightbox-backdrop" onclick="closeLightbox()"></div>
-    <div class="lightbox-content">
-      <button class="lb-close" onclick="closeLightbox()">×</button>
-      <img id="lb-img" class="lb-img" alt="" />
-      <div id="lb-title" class="lb-title"></div>
+
+    <div class="lightbox-shell">
+      <button class="lb-close" onclick="closeLightbox()" aria-label="Close lightbox">
+        ×
+      </button>
+
+      <button class="lb-nav lb-prev" onclick="prevLightbox()" aria-label="Previous artwork">
+        ‹
+      </button>
+
+      <div class="lightbox-content">
+        <img id="lb-img" class="lb-img" alt="" />
+        <div id="lb-title" class="lb-title"></div>
+      </div>
+
+      <button class="lb-nav lb-next" onclick="nextLightbox()" aria-label="Next artwork">
+        ›
+      </button>
     </div>
   </div>
 
   <script is:inline>
-    // ---------------- Lightbox + prefetch ----------------
-    let lbToken = 0; // increments to cancel in-flight swaps
-    const prefetched = new Set();
+    (() => {
+      const figures = Array.from(document.querySelectorAll("[data-gallery-item]"));
+      const lightbox = document.getElementById("lightbox");
+      const imgEl = document.getElementById("lb-img");
+      const titleEl = document.getElementById("lb-title");
 
-    const conn = navigator.connection;
-    const CAN_PREFETCH =
-      !conn?.saveData && !["slow-2g", "2g"].includes(conn?.effectiveType || "");
+      let activeIndex = -1;
+      let token = 0;
 
-    // Keep these conservative so you don't accidentally pull tons of big images.
-    const PREFETCH_NEAR_BUDGET = 10;   // near-viewport prefetch count
-    const PREFETCH_HOVER_BUDGET = 20;  // hover/focus prefetch count
-    let prefetchedNear = 0;
-    let prefetchedHover = 0;
-
-    function bestLarge(large1200, large2000) {
-      const dpr = window.devicePixelRatio || 1;
-      const target = Math.min(window.innerWidth * dpr, 2000);
-      return target <= 1400 ? large1200 : large2000;
-    }
-
-    function prefetch(url, kind) {
-      if (!CAN_PREFETCH) return;
-      if (!url || prefetched.has(url)) return;
-
-      if (kind === "near") {
-        if (prefetchedNear >= PREFETCH_NEAR_BUDGET) return;
-        prefetchedNear++;
-      } else if (kind === "hover") {
-        if (prefetchedHover >= PREFETCH_HOVER_BUDGET) return;
-        prefetchedHover++;
+      function bestSource(fig) {
+        const dpr = window.devicePixelRatio || 1;
+        const target = window.innerWidth * dpr;
+        return target > 1700 ? (fig.dataset.xl || fig.dataset.large) : fig.dataset.large;
       }
 
-      prefetched.add(url);
-      const im = new Image();
-      im.decoding = "async";
-      try { im.fetchPriority = "low"; } catch {}
-      im.src = url;
-    }
+      function preload(url) {
+        if (!url) return;
+        const img = new Image();
+        img.decoding = "async";
+        img.src = url;
+      }
 
-    function prefetchFromFigure(fig) {
-      const l1200 = fig.dataset.large1200;
-      const l2000 = fig.dataset.large2000;
+      function openAt(index) {
+        if (!figures.length) return;
 
-      // Always prefetch medium on hover/focus (best “feel” improvement)
-      prefetch(l1200, "hover");
+        activeIndex = (index + figures.length) % figures.length;
+        const fig = figures[activeIndex];
+        const myToken = ++token;
 
-      // Prefetch high-res only if likely needed
-      const best = bestLarge(l1200, l2000);
-      if (best && best !== l1200) prefetch(best, "hover");
-    }
+        titleEl.textContent = fig.dataset.title || "";
+        imgEl.alt = fig.dataset.title || "";
+        imgEl.src = fig.dataset.large || fig.dataset.original || "";
 
-    function openFromFigure(fig) {
-      openLightbox(
-        fig.dataset.thumb,
-        fig.dataset.large1200,
-        fig.dataset.large2000,
-        fig.dataset.original,
-        fig.dataset.title
-      );
-    }
+        lightbox.classList.remove("hidden");
+        document.documentElement.style.overflow = "hidden";
 
-    async function loadDecoded(url) {
-      const loader = new Image();
-      loader.decoding = "async";
-      try { loader.fetchPriority = "high"; } catch {}
+        const best = bestSource(fig);
+        if (best && best !== imgEl.src) {
+          const hi = new Image();
+          hi.decoding = "async";
+          hi.onload = async () => {
+            try { await hi.decode(); } catch {}
+            if (myToken !== token) return;
+            imgEl.src = best;
+          };
+          hi.src = best;
+        }
 
-      await new Promise((resolve, reject) => {
-        loader.onload = resolve;
-        loader.onerror = reject;
-        loader.src = url;
+        const prevFig = figures[(activeIndex - 1 + figures.length) % figures.length];
+        const nextFig = figures[(activeIndex + 1) % figures.length];
+        preload(prevFig?.dataset.large);
+        preload(nextFig?.dataset.large);
+      }
+
+      window.openFromFigure = (fig) => {
+        const index = Number(fig.dataset.index || 0);
+        openAt(index);
+      };
+
+      window.closeLightbox = () => {
+        lightbox.classList.add("hidden");
+        document.documentElement.style.overflow = "";
+        token++;
+      };
+
+      window.prevLightbox = () => openAt(activeIndex - 1);
+      window.nextLightbox = () => openAt(activeIndex + 1);
+
+      document.addEventListener("keydown", (e) => {
+        if (lightbox.classList.contains("hidden")) return;
+
+        if (e.key === "Escape") window.closeLightbox();
+        if (e.key === "ArrowLeft") window.prevLightbox();
+        if (e.key === "ArrowRight") window.nextLightbox();
       });
 
-      try { await loader.decode(); } catch {}
-      return url;
-    }
+      const links = Array.from(document.querySelectorAll("[data-section-link]"));
+      const sections = Array.from(document.querySelectorAll("[data-gallery-section]"));
 
-    async function openLightbox(thumbSrc, large1200, large2000, originalSrc, title) {
-      const lb = document.getElementById("lightbox");
-      const imgEl = document.getElementById("lb-img");
-
-      // Show thumb instantly (usually cached from the grid)
-      imgEl.src = thumbSrc;
-      document.getElementById("lb-title").innerText = title;
-      lb.classList.remove("hidden");
-
-      const myToken = ++lbToken;
-      const best = bestLarge(large1200, large2000);
-
-      // Step 1: medium first (fast “sharpen”)
-      try {
-        const u1 = await loadDecoded(large1200);
-        if (myToken !== lbToken) return;
-        imgEl.src = u1;
-      } catch {
-        if (myToken !== lbToken) return;
-        imgEl.src = originalSrc;
-        return;
+      function setActive(id) {
+        links.forEach((link) => {
+          const on = link.dataset.sectionLink === id;
+          link.setAttribute("aria-current", on ? "true" : "false");
+          link.classList.toggle("btn-primary", on);
+          link.classList.toggle("btn-outline", !on);
+        });
       }
 
-      // Step 2: high-res if needed
-      if (best !== large1200) {
-        try {
-          const u2 = await loadDecoded(best);
-          if (myToken !== lbToken) return;
-          imgEl.src = u2;
-        } catch {
-          // medium already shown; ignore
-        }
-      }
-    }
+      links.forEach((link) => {
+        link.addEventListener("click", (e) => {
+          const id = link.dataset.sectionLink;
+          const el = document.getElementById(id);
+          if (!el) return;
 
-    function closeLightbox() {
-      document.getElementById("lightbox").classList.add("hidden");
-      lbToken++; // cancel any in-flight loads/swaps
-    }
+          e.preventDefault();
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          history.replaceState({}, "", `#${id}`);
+          setActive(id);
+        });
+      });
 
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeLightbox();
-    });
-
-    // ---------------- Viewport-priority loading for masonry thumbs ----------------
-    const imgs = Array.from(document.querySelectorAll("img[data-src]"));
-
-    const MAX_CONCURRENT = 6;
-    const HIGH_PRIORITY_BUDGET = 8;
-    let active = 0;
-    let highUsed = 0;
-    const queue = [];
-
-    function startNext() {
-      while (active < MAX_CONCURRENT && queue.length) {
-        const img = queue.shift();
-        if (!img || img.dataset.loaded === "1") continue;
-
-        img.dataset.loaded = "1";
-        active++;
-
-        if (highUsed < HIGH_PRIORITY_BUDGET) {
-          img.setAttribute("fetchpriority", "high");
-          highUsed++;
-        }
-
-        const done = () => {
-          active--;
-          startNext();
-        };
-
-        img.addEventListener("load", done, { once: true });
-        img.addEventListener("error", done, { once: true });
-
-        if (img.dataset.srcset) img.srcset = img.dataset.srcset;
-        if (img.dataset.sizes) img.sizes = img.dataset.sizes;
-        img.src = img.dataset.src;
-      }
-    }
-
-    function enqueue(img) {
-      queue.push(img);
-      startNext();
-    }
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            io.unobserve(entry.target);
-            enqueue(entry.target);
+      if (sections.length && links.length) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            let best = null;
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              if (!best || entry.intersectionRatio > best.intersectionRatio) best = entry;
+            }
+            if (best?.target?.id) setActive(best.target.id);
+          },
+          {
+            root: null,
+            rootMargin: "-30% 0px -55% 0px",
+            threshold: [0.1, 0.25, 0.5, 0.75],
           }
-        }
-      },
-      { rootMargin: "800px 0px", threshold: 0.01 }
-    );
+        );
 
-    imgs.forEach((img) => io.observe(img));
+        sections.forEach((section) => observer.observe(section));
 
-    // ---------------- Near-viewport prefetch (helps mobile a lot) ----------------
-    const figures = Array.from(document.querySelectorAll("figure.gallery-item"));
-    const figIO = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            figIO.unobserve(entry.target);
-            // Prefetch medium for items about to scroll into view
-            prefetch(entry.target.dataset.large1200, "near");
-          }
-        }
-      },
-      { rootMargin: "1200px 0px", threshold: 0.01 }
-    );
-
-    figures.forEach((f) => figIO.observe(f));
+        const initial = (location.hash || "").replace("#", "");
+        if (initial && document.getElementById(initial)) setActive(initial);
+        else setActive(sections[0].id);
+      }
+    })();
   </script>
 
   <style>
-    /* Masonry via CSS columns */
-    .gallery-masonry { column-count: 1; column-gap: 1rem; }
-    @media (min-width: 640px) { .gallery-masonry { column-count: 2; } }
-    @media (min-width: 1024px) { .gallery-masonry { column-count: 3; } }
+    .gallery-masonry {
+      column-count: 1;
+      column-gap: 1rem;
+    }
 
-    .gallery-item {
+    @media (min-width: 640px) {
+      .gallery-masonry {
+        column-count: 2;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .gallery-masonry {
+        column-count: 3;
+        column-gap: 1.25rem;
+      }
+    }
+
+    .gallery-card {
       break-inside: avoid;
       margin-bottom: 1rem;
       cursor: pointer;
-      content-visibility: auto;
-      contain-intrinsic-size: 600px;
+      opacity: 0;
+      transform: translateY(22px);
+      transition:
+        opacity 0.55s ease,
+        transform 0.55s ease,
+        filter 0.25s ease;
+      transition-delay: calc(var(--stagger, 0) * 35ms);
+    }
+
+    .gallery-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .gallery-img {
       width: 100%;
       display: block;
-      border-radius: 8px;
-      background: #e2e8f0;
+      border-radius: 1rem;
+      background: oklch(var(--b2) / 1);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      transition:
+        transform 0.35s ease,
+        filter 0.35s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .gallery-card:hover .gallery-img,
+    .gallery-card:focus-visible .gallery-img {
+      transform: scale(1.012);
+      filter: brightness(0.985);
     }
 
     .gallery-cap {
-      margin-top: .5rem;
-      font-size: .875rem;
-      color: #475569;
+      margin-top: 0.6rem;
+      padding-inline: 0.2rem;
+      font-size: 0.92rem;
+      line-height: 1.35;
+      color: oklch(var(--bc) / 0.62);
       text-align: center;
     }
 
-    /* Pinned block */
-    .pin-block { margin-bottom: 1.5rem; }
-    .pin-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
-    @media (min-width: 640px) { .pin-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1024px) { .pin-grid { grid-template-columns: repeat(3, 1fr); } }
-
-    /* Section headings */
-    .gallery-section { margin-top: 1.5rem; }
-    .gallery-section-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: .75rem;
-      color: #0f172a;
-    }
-
-    /* Lightbox */
     .lightbox {
-      position: fixed; inset: 0;
-      display: flex; align-items: center; justify-content: center;
-      background: rgba(0,0,0,0.8);
-      z-index: 50;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      background: rgba(0, 0, 0, 0.84);
     }
-    .lightbox.hidden { display: none; }
-    .lightbox-backdrop { position: absolute; inset: 0; }
-    .lightbox-content {
+
+    .lightbox.hidden {
+      display: none;
+    }
+
+    .lightbox-backdrop {
+      position: absolute;
+      inset: 0;
+    }
+
+    .lightbox-shell {
       position: relative;
-      max-width: 90vw; max-height: 90vh;
-      display: flex; flex-direction: column; align-items: center;
-      gap: .5rem;
+      z-index: 1;
+      width: min(96vw, 1400px);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem;
     }
-    .lb-img { max-width: 100%; max-height: 80vh; border-radius: 8px; }
-    .lb-title { color: #fff; font-size: 1.125rem; text-align: center; }
+
+    .lightbox-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .lb-img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 0.9rem;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .lb-title {
+      color: white;
+      font-size: 0.98rem;
+      line-height: 1.35;
+      text-align: center;
+      opacity: 0.88;
+    }
+
     .lb-close {
-      position: absolute; top: .5rem; right: .5rem;
-      background: transparent; border: none;
-      color: #fff; font-size: 2rem; cursor: pointer;
+      position: absolute;
+      top: 0.1rem;
+      right: 0.55rem;
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 2rem;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0.88;
+    }
+
+    .lb-close:hover {
+      opacity: 1;
+    }
+
+    .lb-nav {
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+      width: 2.8rem;
+      height: 2.8rem;
+      border-radius: 9999px;
+      font-size: 2rem;
+      line-height: 1;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .lb-nav:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: scale(1.03);
+    }
+
+    @media (max-width: 767px) {
+      .lightbox-shell {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .lb-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      .lb-prev {
+        left: 0.5rem;
+      }
+
+      .lb-next {
+        right: 0.5rem;
+      }
     }
   </style>
 </BaseLayout>
