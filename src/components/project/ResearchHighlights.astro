@@ -1,0 +1,26 @@
+---
+const { methods = [], findings = [] } = Astro.props;
+---
+
+<section class="not-prose mt-8 grid grid-cols-1 xl:grid-cols-[0.9fr_1.3fr] gap-5 items-stretch">
+  <article class="h-full rounded-[1.6rem] border border-base-300/60 bg-base-100 shadow-sm p-5 md:p-6">
+    <p class="text-xs uppercase tracking-[0.18em] text-base-content/50 font-semibold mb-4">Research methods</p>
+    <div class="flex flex-wrap gap-2 content-start">
+      {methods.map((item) => (
+        <span class="badge badge-outline badge-lg h-auto py-3 px-4 leading-snug whitespace-normal text-left">{item}</span>
+      ))}
+    </div>
+  </article>
+
+  <article class="h-full rounded-[1.8rem] border border-accent/20 bg-accent/10 shadow-sm p-5 md:p-6">
+    <p class="text-xs uppercase tracking-[0.18em] text-base-content/50 font-semibold mb-3">What it revealed</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:auto-rows-fr">
+      {findings.map((item, index) => (
+        <div class="min-w-0 h-full rounded-[1.3rem] bg-base-100/85 border border-base-300/40 p-4 md:p-5 shadow-sm">
+          <p class="text-[0.72rem] uppercase tracking-[0.18em] text-base-content/45 font-semibold">Insight {index + 1}</p>
+          <p class="mt-2 text-sm md:text-[0.96rem] leading-relaxed text-base-content/78 text-pretty">{item}</p>
+        </div>
+      ))}
+    </div>
+  </article>
+</section>

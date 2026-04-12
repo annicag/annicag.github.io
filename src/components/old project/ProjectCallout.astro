@@ -1,0 +1,20 @@
+---
+const { title, tone = "default" } = Astro.props;
+
+const toneClasses = {
+  default: "bg-base-200/50 border-base-300/60",
+  accent: "bg-accent/10 border-accent/30",
+  success: "bg-success/10 border-success/30",
+};
+
+const boxClass = toneClasses[tone] ?? toneClasses.default;
+---
+
+<div class={`rounded-3xl border p-5 md:p-6 ${boxClass}`}>
+  {title && (
+    <h3 class="text-lg md:text-xl font-semibold text-base-content">{title}</h3>
+  )}
+  <div class={title ? "mt-3 text-base-content/75 leading-relaxed" : "text-base-content/75 leading-relaxed"}>
+    <slot />
+  </div>
+</div>

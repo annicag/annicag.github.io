@@ -1,0 +1,56 @@
+---
+title: "Manual Food Chopper"
+url: "food-chopper"
+subtitle: "SolidWorks · Mechanism + Assembly"
+summary: "Manual chopper with cam-driven ratchet mechanism, full assembly, and drawing package."
+date: 2025-09-22
+type: "cad"
+tags: ["SolidWorks", "Mechanism", "Assembly"]
+roles: ["CAD Modeling", "Mechanism Design", "Drawings"]
+team: ["Individual project"]
+tools: ["SolidWorks"]
+duration: "2 weeks"
+cardImage: "/chopper/chopper_banner.png"
+heroImage: "/chopper/chopper_banner.png"
+heroTint: "rgba(120, 140, 120, 0.25)"
+featured: false
+draft: false
+---
+
+import { ProjectSection } from "../../components/project";
+import PdfViewer from "../../components/project/PdfViewer.astro";
+import AudienceCards from "../../components/project/AudienceCards.astro";
+
+<AudienceCards
+    people={[
+      {
+        label: "Overview",
+        age: "",
+        points: [
+          "Designed a manual food chopper featuring a cam-driven ratcheting mechanism that converts linear motion into rotational blade motion.",
+        ],
+      },
+      {
+        label: "Key Focus",
+        age: "",
+        points: [
+          "Mechanism-driven design (cam + ratchet).",
+          "Fully constrained assembly.",
+          "Clear documentation of drivetrain components.",
+        ],
+      },
+    ]}
+/>
+
+<ProjectSection title="Assembly Drawing">
+  <PdfViewer src="/chopper/Chopper_Assembly_Drawing.pdf" />
+</ProjectSection>
+
+<ProjectSection title="Key Components">
+  <PdfViewer src="/chopper/Part_02_Drive_Shaft.pdf" />
+  <PdfViewer src="/chopper/Part_03_Pinion_Gear.pdf" />
+</ProjectSection>
+
+<ProjectSection title="Product Breakdown">
+  <PdfViewer src="/chopper/Product_Decomposition.pdf" />
+</ProjectSection>

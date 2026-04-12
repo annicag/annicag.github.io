@@ -1,0 +1,23 @@
+---
+const { quote, attribution, role, compact = false } = Astro.props;
+const sectionSpace = compact ? 'mt-10 md:mt-12' : 'mt-24 md:mt-28';
+---
+
+<section class={`not-prose ${sectionSpace}`}>
+  <div class="rounded-[1.8rem] border border-base-300/60 bg-base-100 shadow-sm p-6 md:p-8">
+    <div class="max-w-4xl">
+      <div class="flex gap-4 md:gap-5">
+        <p class="text-5xl md:text-6xl leading-none text-base-content/18 select-none">“</p>
+        <div class="min-w-0">
+          <blockquote class="text-xl md:text-3xl leading-relaxed italic font-medium text-base-content/90 text-balance">
+            {quote}
+          </blockquote>
+          <div class="mt-6 text-sm text-base-content/58">
+            <p class="font-semibold text-base-content/72">{attribution}</p>
+            {role && <p>{role}</p>}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

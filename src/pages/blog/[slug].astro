@@ -1,13 +1,13 @@
 ---
-import { CollectionEntry, getCollection } from "astro:content";
-import { BlogSchema } from "../../content/config";
+import { type CollectionEntry, getCollection } from "astro:content";
 import PostLayout from "../../layouts/PostLayout.astro";
-import createSlug from "../../lib/createSlug";
+import ProjectHero from "../../components/project/ProjectHero.astro";
 
 export async function getStaticPaths() {
-  const postEntries = await getCollection("blog");
-  return postEntries.map((entry) => ({
-    params: { slug: createSlug(entry.data.url, entry.slug) },
+  const entries = await getCollection("blog", ({ data }) => !data.draft && !!data.url);
+
+  return entries.map((entry) => ({
+    params: { slug: entry.data.url },
     props: { entry },
   }));
 }
@@ -17,10 +17,26 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const post: BlogSchema = entry.data;
 const { Content } = await entry.render();
+const post = entry.data;
 ---
 
 <PostLayout {...post}>
+  <Fragment slot="hero">
+    <ProjectHero
+      title={post.title}
+      subtitle={post.subtitle}
+      summary={post.summary}
+      heroImage={post.heroImage}
+      type={post.type}
+      tags={post.tags}
+      roles={post.roles}
+      team={post.team}
+      tools={post.tools}
+      duration={post.duration}
+      heroTint={post.heroTint}
+    />
+  </Fragment>
+
   <Content />
 </PostLayout>

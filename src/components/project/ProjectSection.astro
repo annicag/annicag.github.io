@@ -1,0 +1,12 @@
+---
+const { eyebrow, title, intro } = Astro.props;
+---
+
+<section class="not-prose min-h-[72vh] md:min-h-[84vh] py-10 md:py-16 flex flex-col justify-center mt-24 md:mt-32">
+  {eyebrow && <p class="text-sm uppercase tracking-[0.18em] text-base-content/50 font-semibold mb-2">{eyebrow}</p>}
+  {title && <h2 class="m-0 text-3xl md:text-5xl font-bold tracking-tight leading-tight text-base-content text-balance">{title}</h2>}
+  {intro && <p class="mt-4 max-w-3xl text-base md:text-xl leading-relaxed text-base-content/68 text-pretty">{intro}</p>}
+  <div class="mt-8 md:mt-10 space-y-6 md:space-y-8">
+    <slot />
+  </div>
+</section>

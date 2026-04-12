@@ -1,0 +1,109 @@
+---
+const { id, title, items = [], autoAdvanceMs = 4000 } = Astro.props;
+const carouselId = id ?? `carousel-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<section class="not-prose mt-8 relative left-1/2 w-screen -translate-x-1/2">
+  {title && (
+    <div class="mx-auto max-w-6xl px-4 md:px-6 mb-4 flex items-end justify-between gap-4">
+      <h3 class="text-xl md:text-2xl font-semibold tracking-tight text-base-content">{title}</h3>
+      {items.length > 1 && (
+        <div class="flex gap-2 shrink-0">
+          <button type="button" class="btn btn-sm btn-outline rounded-full" data-prev aria-label="Previous slide">←</button>
+          <button type="button" class="btn btn-sm btn-outline rounded-full" data-next aria-label="Next slide">→</button>
+        </div>
+      )}
+    </div>
+  )}
+
+  <div class="w-full px-4 md:px-6 lg:px-8">
+    <div id={carouselId} class="carousel carousel-center w-full gap-4 rounded-[1.8rem] border border-base-300/60 bg-base-200/40 p-4 overflow-x-auto scroll-smooth">
+      {items.map((item) => (
+        <div class="carousel-item w-[92vw] sm:w-[84vw] md:w-[72vw] lg:w-[62vw] xl:w-[54vw] 2xl:w-[48vw] max-w-[1100px]">
+          <figure class="overflow-hidden rounded-[1.6rem] border border-base-300/60 bg-base-100 shadow-sm w-full h-full flex flex-col">
+            <div class="bg-base-200/50 flex items-center justify-center min-h-[18rem] md:min-h-[24rem] lg:min-h-[28rem]">
+              <img src={item.src} alt={item.alt ?? ''} class="block w-full h-auto max-h-[70vh] object-contain" loading="lazy" />
+            </div>
+            {(item.caption || item.note) && (
+              <figcaption class="p-4 md:p-5">
+                {item.caption && <p class="font-medium text-base-content">{item.caption}</p>}
+                {item.note && <p class="mt-1 text-sm text-base-content/65 leading-relaxed text-pretty">{item.note}</p>}
+              </figcaption>
+            )}
+          </figure>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  {items.length > 1 && (
+    <div class="mt-4 flex justify-center gap-2">
+      {items.map((_, i) => <button type="button" class="h-2.5 w-2.5 rounded-full bg-base-content/20 transition-colors" data-dot data-index={i} aria-label={`Go to slide ${i + 1}`}></button>)}
+    </div>
+  )}
+
+  <script define:vars={{ carouselId, autoAdvanceMs }}>
+    const root = document.getElementById(carouselId);
+    if (root) {
+      const section = root.closest('section');
+      const prevBtn = section?.querySelector('[data-prev]');
+      const nextBtn = section?.querySelector('[data-next]');
+      const dots = Array.from(section?.querySelectorAll('[data-dot]') ?? []);
+      const slides = Array.from(root.querySelectorAll('.carousel-item'));
+      let currentIndex = 0;
+      let autoplay = null;
+      let userInteracted = false;
+      let scrollTimeout = null;
+
+      const updateDots = (idx) => {
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('bg-base-content/70', i === idx);
+          dot.classList.toggle('bg-base-content/20', i !== idx);
+        });
+      };
+
+      const scrollToIndex = (idx, smooth = true) => {
+        const slide = slides[idx];
+        if (!slide) return;
+        const offset = slide.offsetLeft - (root.clientWidth - slide.clientWidth) / 2;
+        root.scrollTo({ left: offset, behavior: smooth ? 'smooth' : 'auto' });
+        currentIndex = idx;
+        updateDots(idx);
+      };
+
+      const stopAutoplay = () => { if (autoplay) { window.clearInterval(autoplay); autoplay = null; } };
+      const startAutoplay = () => {
+        if (userInteracted || slides.length <= 1 || autoplay) return;
+        autoplay = window.setInterval(() => scrollToIndex((currentIndex + 1) % slides.length), autoAdvanceMs);
+      };
+      const markInteracted = () => { userInteracted = true; stopAutoplay(); };
+
+      prevBtn?.addEventListener('click', () => { markInteracted(); scrollToIndex((currentIndex - 1 + slides.length) % slides.length); });
+      nextBtn?.addEventListener('click', () => { markInteracted(); scrollToIndex((currentIndex + 1) % slides.length); });
+      dots.forEach((dot) => dot.addEventListener('click', () => { markInteracted(); scrollToIndex(Number(dot.dataset.index)); }));
+
+      root.addEventListener('mouseenter', stopAutoplay);
+      root.addEventListener('mouseleave', startAutoplay);
+      root.addEventListener('pointerdown', markInteracted, { passive: true });
+      root.addEventListener('touchstart', markInteracted, { passive: true });
+      root.addEventListener('wheel', markInteracted, { passive: true });
+      root.addEventListener('scroll', () => {
+        window.clearTimeout(scrollTimeout);
+        scrollTimeout = window.setTimeout(() => {
+          const center = root.scrollLeft + root.clientWidth / 2;
+          let closest = 0; let minDiff = Infinity;
+          slides.forEach((slide, i) => {
+            const slideCenter = slide.offsetLeft + slide.clientWidth / 2;
+            const diff = Math.abs(center - slideCenter);
+            if (diff < minDiff) { minDiff = diff; closest = i; }
+          });
+          currentIndex = closest;
+          updateDots(closest);
+        }, 80);
+      });
+
+      scrollToIndex(0, false);
+      startAutoplay();
+    }
+  </script>
+</section>

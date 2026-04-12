@@ -1,0 +1,355 @@
+---
+title: "CVS App Redesign"
+url: "cvs"
+subtitle: "UX/UI Design · Mobile savings experience"
+summary: "Redesigned the CVS savings experience to help busy shoppers find deals faster through clearer hierarchy, less clutter, and a more accessible mobile interface."
+
+date: 2022-09-12
+
+type: "ux-ui"
+tags: ["UI/UX", "Accessibility", "Mobile Design"]
+
+roles: ["UI/UX Researcher", "UI/UX Designer"]
+team: ["Independent academic project"]
+tools: ["Figma", "User Interviews", "Usability Testing"]
+
+duration: "1 week"
+
+cardImage: "/cvs/cvs0.png"
+heroImage: "/cvs/cvs0.png"
+heroTint: "rgb(199, 153, 153)"
+
+featured: true
+draft: false
+---
+
+import {
+  ProblemSolution,
+  ProjectTimeline,
+  EmphasisBlock,
+  ProjectSection,
+  ResearchHighlights,
+  InsightCards,
+  PersonaProfiles,
+  DecisionPrinciples,
+  BeforeAfter,
+  FeatureGallery,
+  ReflectionBlock,
+} from "../../components/project";
+
+<ProblemSolution
+  problemTitle="The savings experience was cluttered when users most needed speed."
+  problemBody="The CVS savings tab asked users to process dense information, repeated actions, and visually crowded layouts at moments when many of them were shopping in-store and trying to move quickly. The experience created unnecessary friction for a task that should feel efficient and reassuring."
+  solutionTitle="A cleaner, faster, and more accessible savings flow."
+  solutionBody="I redesigned the experience in two ways: first by refining the existing interface to reduce friction, and second by proposing a more ambitious visual and structural overhaul. Both directions focused on readability, clearer hierarchy, and faster access to savings-related actions."
+/>
+
+<ProjectTimeline
+  items={[
+    {
+      step: "01",
+      eyebrow: "Research",
+      title: "Understanding where the friction lived",
+      body: "I used interviews, surveys, and usability testing to identify what made the current savings experience feel confusing, cluttered, and slow to use.",
+    },
+    {
+      step: "02",
+      eyebrow: "Analysis",
+      title: "Breaking down the current interface",
+      body: "A close audit of the existing CVS UI highlighted strengths in branding and trust, but also exposed redundant controls, dense content blocks, and weak visual prioritization.",
+    },
+    {
+      step: "03",
+      eyebrow: "Iteration",
+      title: "Developing two redesign directions",
+      body: "I explored both an incremental improvement path and a more innovative redesign so I could compare what should be preserved versus what needed more radical simplification.",
+    },
+    {
+      step: "04",
+      eyebrow: "Outcome",
+      title: "Reframing savings as a quick mobile task",
+      body: "The final concepts focused on helping users reach deals and rewards more quickly while making the interface feel lighter, more modern, and easier to scan on the go.",
+    },
+  ]}
+/>
+
+<EmphasisBlock eyebrow="The challenge" title="How might a pharmacy rewards interface feel simpler and faster without losing brand trust?">
+  CVS users often interact with the app in practical, time-sensitive situations. That context makes clutter more than a cosmetic problem. A visually heavy interface can slow decisions, obscure important actions, and make deal-hunting feel more frustrating than rewarding.
+</EmphasisBlock>
+
+<ProjectSection
+  eyebrow="Context"
+  title="Why this page mattered"
+  intro="The project focused specifically on the savings tab inside the CVS mobile rewards app."
+>
+  <p class="text-base md:text-lg leading-relaxed text-base-content/72 text-pretty">
+    This is a task-oriented surface. People are not opening it to browse leisurely. They are usually looking for something specific: current deals, accessible offers, and a fast path to savings. That meant the redesign needed to support speed, legibility, and confidence more than visual novelty alone.
+  </p>
+
+  <p class="text-base md:text-lg leading-relaxed text-base-content/72 text-pretty">
+    At the same time, the page still needed to feel recognizably CVS. In a retail-health context, visual trust matters. The redesign therefore aimed to make the interface lighter and more usable while preserving the sense of familiarity users already associated with the brand.
+  </p>
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Research"
+  title="What users were struggling with"
+  intro="The research methods were lightweight, but they consistently pointed to the same usability issues."
+>
+  <ResearchHighlights
+    methods={[
+      "User interviews",
+      "Online surveys",
+      "Usability testing sessions",
+      "Current UI analysis",
+    ]}
+    findings={[
+      "Users had trouble locating important features quickly.",
+      "The page felt visually outdated and crowded.",
+      "Dense text and repeated actions slowed common tasks.",
+      "The in-store context made speed and clarity especially important.",
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Users"
+  title="Who this redesign was really for"
+  intro="The original project included multiple personas. Rather than preserve the carousel format, I reframed them here as distilled user types tied more directly to design implications."
+>
+  <PersonaProfiles
+    profiles={[
+      {
+        eyebrow: "Speed-sensitive user",
+        title: "The on-the-go shopper",
+        role: "Trying to save time in-store",
+        summary: "Uses the app mid-task and wants essential savings information immediately, with minimal reading and no hunting through cluttered screens.",
+        motivations: [
+          "Find savings quickly.",
+          "Make decisions while already shopping.",
+          "Avoid unnecessary taps and reading."
+        ],
+        needs: [
+          "Strong hierarchy.",
+          "Immediate visibility of key actions.",
+          "A layout that can be scanned at a glance."
+        ],
+        implication: "Primary actions and active deals should be surfaced clearly above lower-priority content."
+      },
+      {
+        eyebrow: "Practical household user",
+        title: "The busy parent",
+        role: "Managing shopping efficiently",
+        summary: "Needs the app to support a fast, low-friction shopping routine rather than demand focused attention.",
+        motivations: [
+          "Save money without adding complexity.",
+          "Move through tasks efficiently.",
+          "Trust that the app is not hiding useful offers."
+        ],
+        needs: [
+          "Predictable navigation.",
+          "Less redundancy.",
+          "Readable content blocks and clearer grouping."
+        ],
+        implication: "The redesign should reduce repeated controls and make information architecture feel cleaner and more dependable."
+      },
+      {
+        eyebrow: "Deal-motivated user",
+        title: "The bargain hunter",
+        role: "Highly engaged with discounts and rewards",
+        summary: "Is willing to explore offers, but still benefits from better organization and clearer pathways to relevant deals.",
+        motivations: [
+          "Maximize savings.",
+          "Compare available offers quickly.",
+          "Keep track of rewards without confusion."
+        ],
+        needs: [
+          "Clear category structure.",
+          "Visual prioritization of the most relevant savings.",
+          "A layout that feels modern and easy to parse."
+        ],
+        implication: "The interface should support both quick grabbing and slightly deeper exploration without becoming visually noisy."
+      }
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Current state"
+  title="What was working and what was not"
+  intro="The existing design was not failing across the board. Some of its strengths were worth preserving."
+>
+  <BeforeAfter
+    before={{
+      src: "/cvs/cvs_investigate.png",
+      alt: "Current CVS UI analysis",
+      caption: "The existing page carried recognizable CVS branding and visual trust, but it packed in too much information and too many repeated actions for a mobile savings task.",
+    }}
+    after={{
+      src: "/cvs/cvs_modify1.png",
+      alt: "Modified CVS redesign",
+      caption: "The first redesign direction simplified the current experience rather than replacing it entirely, focusing on clearer hierarchy and reduced clutter.",
+    }}
+  />
+
+  <InsightCards
+    items={[
+      {
+        eyebrow: "Strength",
+        title: "Brand familiarity already supported trust",
+        body: "The CVS color palette, typography, and overall tone felt professional and recognizable, which is valuable in a pharmacy-retail context.",
+      },
+      {
+        eyebrow: "Problem",
+        title: "Too much text competed for attention",
+        body: "Large amounts of copy and redundant interface elements made it harder for users to identify the actions and offers that mattered most.",
+      },
+      {
+        eyebrow: "Consequence",
+        title: "Common tasks took longer than they should",
+        body: "Users looking for deals had to work through more content and more visual noise than the task really required.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<EmphasisBlock eyebrow="Core insight" title="The issue was not a lack of information. It was weak prioritization.">
+  The most important design move was not adding new capability. It was deciding what deserved attention first. By clarifying hierarchy and reducing clutter, the savings page could better support the real-world pace at which users were trying to interact with it.
+</EmphasisBlock>
+
+<ProjectSection
+  eyebrow="Approach"
+  title="Two redesign directions"
+  intro="I explored the problem through both a conservative and a more ambitious lens. This made it easier to separate immediate usability fixes from larger structural opportunities."
+>
+  <DecisionPrinciples
+    items={[
+      {
+        title: "Design for in-store speed",
+        body: "The page should support quick scanning and decision-making, especially for users who are already shopping.",
+      },
+      {
+        title: "Preserve brand trust",
+        body: "The experience could become cleaner and more contemporary without losing the familiarity that makes a healthcare-adjacent app feel credible.",
+      },
+      {
+        title: "Reduce cognitive load",
+        body: "Content density, repeated actions, and weak grouping all needed to be simplified so the interface asked less of the user.",
+      },
+      {
+        title: "Improve accessibility through clarity",
+        body: "Readability, spacing, and visual hierarchy were treated as core usability improvements, not decorative refinements.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Direction one"
+  title="Design modification: improve the current experience"
+  intro="The first route respected the existing CVS interface and focused on resolving the most immediate pain points."
+>
+  <FeatureGallery
+    items={[
+      {
+        src: "/cvs/cvs_modify2.png",
+        alt: "Before modification",
+        caption: "Before",
+      },
+      {
+        src: "/cvs/cvs_modify1.png",
+        alt: "After modification",
+        caption: "After",
+      }
+    ]}
+  />
+
+  <InsightCards
+    items={[
+      {
+        eyebrow: "Structure",
+        title: "Navigation was made easier to parse",
+        body: "Key actions were reorganized to feel less buried and more logically grouped within the page.",
+      },
+      {
+        eyebrow: "Clarity",
+        title: "Redundant elements were reduced",
+        body: "Removing repetition and giving information more breathing room made the interface easier to scan.",
+      },
+      {
+        eyebrow: "Readability",
+        title: "Hierarchy and spacing did more work",
+        body: "Adjustments to content grouping and emphasis helped users identify useful savings information more quickly.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Direction two"
+  title="Innovative redesign: reimagine the page more holistically"
+  intro="The second route treated the brief as an opportunity to rethink the experience with a more modern visual and navigational structure."
+>
+  <BeforeAfter
+    before={{
+      src: "/cvs/cvs_wireframe.png",
+      alt: "CVS wireframes",
+      caption: "Early ideation explored a cleaner structure and fresher layout patterns before moving into the final redesign direction.",
+    }}
+    after={{
+      src: "/cvs/cvs_innovation.png",
+      alt: "Final innovative redesign",
+      caption: "The final redesign pushed further toward a streamlined, mobile-first interface with clearer pathways to savings and rewards.",
+    }}
+  />
+
+  <FeatureGallery
+    items={[
+      {
+        src: "/cvs/cvs_phones.png",
+        alt: "Final redesigned mobile screens",
+        caption: "Final mobile screens",
+        note: "The redesigned set emphasizes speed, lighter visual density, and stronger content prioritization."
+      }
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Outcome"
+  title="What the redesign improves"
+  intro="Both redesign directions responded to the same central usability issues, but the more ambitious concept made the intended experience especially clear."
+>
+  <InsightCards
+    items={[
+      {
+        eyebrow: "Navigation",
+        title: "Important pathways became easier to find",
+        body: "The redesign aimed to reduce the feeling of searching through the interface for rewards and deals.",
+      },
+      {
+        eyebrow: "Visual load",
+        title: "The page felt less crowded and easier to scan",
+        body: "A cleaner layout helped shift attention toward high-value content instead of overwhelming users with dense text blocks.",
+      },
+      {
+        eyebrow: "Accessibility",
+        title: "Clarity improvements supported a wider range of users",
+        body: "By emphasizing readability, spacing, and hierarchy, the redesign made the savings experience more usable under realistic mobile conditions.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ReflectionBlock
+  learnings={[
+    "Retail app usability depends heavily on context. A page that is merely acceptable at home can feel frustrating when used quickly in-store.",
+    "Accessibility improvements often begin with fundamental hierarchy and content-reduction decisions, not specialized add-ons.",
+    "Exploring both a conservative revision and a more radical redesign is useful for clarifying what should be preserved versus rethought.",
+  ]}
+  nextSteps={[
+    "Validate the redesigned directions with additional task-based testing focused on speed and comprehension.",
+    "Push accessibility further with more explicit attention to contrast, tap targets, and assistive-support considerations.",
+    "Refine the information architecture so rewards, deals, and supporting content are even more clearly prioritized.",
+  ]}
+/>

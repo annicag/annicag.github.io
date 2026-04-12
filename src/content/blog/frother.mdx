@@ -1,0 +1,58 @@
+---
+title: "Milk Frother"
+url: "frother"
+subtitle: "Industrial Design Sketches · SolidWorks CAD · Drawings"
+summary: "A handheld frother developed through quick ID sketching, SolidWorks modeling, and an exploded assembly drawing."
+date: 2026-02-22
+type: "cad"
+tags: ["SolidWorks", "CAD", "Industrial Design", "Sketching", "Assembly", "Technical Drawings"]
+roles: ["Industrial Design", "CAD Modeler", "Drafting"]
+team: ["Individual project"]
+tools: ["SolidWorks"]
+duration: "2 weeks"
+cardImage: "/frother/cad.png"
+heroImage: "/frother/cad.png"
+heroTint: "rgb(168, 173, 178)"
+featured: false
+draft: false
+---
+
+import { ProjectSection } from "../../components/project";
+import PdfViewer from "../../components/project/PdfViewer.astro";
+import AudienceCards from "../../components/project/AudienceCards.astro";
+
+
+  <AudienceCards
+    people={[
+      {
+        label: "Overview",
+        age: "",
+        points: [
+          "Designed a handheld milk frother starting from quick industrial design sketches, then translated into a parametric SolidWorks assembly.",
+        ],
+      },
+      {
+        label: "Key Focus",
+        age: "",
+        points: [
+          "Ergonomic handle form and grip geometry.",
+          "Parametric modeling with clean feature structure.",
+          "Stable assembly with clear mate strategy.",
+          "Exploded-view documentation.",
+        ],
+      },
+    ]}
+  />
+
+<ProjectSection title="ID Sketches">
+  <img src="/frother/frother.jpg" class="rounded-xl w-full" />
+</ProjectSection>
+
+<ProjectSection title="CAD Views">
+  <img src="/frother/cad.png" class="rounded-xl w-full" />
+  <img src="/frother/close-up.png" class="rounded-xl w-full mt-4" />
+</ProjectSection>
+
+<ProjectSection title="Assembly Drawing">
+  <PdfViewer src="/frother/frother_drawing.pdf" />
+</ProjectSection>

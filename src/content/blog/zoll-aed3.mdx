@@ -1,0 +1,228 @@
+---
+title: "ZOLL AED 3"
+url: "zoll-aed3-risk-analysis"
+subtitle: "Human Factors · Use-related risk analysis"
+summary: "Performed a use-related risk analysis for a public-access AED, mapping task steps to use errors, hazardous scenarios, harms, and mitigation opportunities."
+
+date: 2025-10-07
+
+type: "human-factors"
+tags: ["Human Factors", "MedTech", "Risk Analysis", "uFMEA"]
+
+roles: ["Human Factors Researcher", "Risk Analyst"]
+team: ["ARC Consulting Group"]
+tools: ["Task analysis", "uFMEA", "Risk matrix", "IFU review"]
+
+duration: "1 week"
+
+cardImage: "/medtech/zoll.png"
+heroImage: "/medtech/zoll.png"
+heroTint: "rgb(226, 232, 240)"
+
+featured: true
+draft: false
+---
+
+import {
+  ProblemSolution,
+  ProjectTimeline,
+  EmphasisBlock,
+  ProjectSection,
+  ResearchHighlights,
+  InsightCards,
+  DecisionPrinciples,
+  ResultsBlock,
+  ReflectionBlock,
+} from "../../components/project";
+
+<ProblemSolution
+  problemTitle="Layperson AED use is fast, stressful, and unforgiving of hesitation."
+  problemBody="For a public-access defibrillator, even small breakdowns in prompting, readiness, or task execution can delay therapy in moments where seconds matter. The challenge was to identify where use-related risk concentrates across the AED workflow."
+  solutionTitle="A task-based risk analysis tied to concrete hazardous scenarios."
+  solutionBody="I translated the device workflow into a structured uFMEA, identifying likely use errors, potential harms, severity, frequency, and risk priority numbers, then summarized the highest-risk areas to inform mitigation priorities."
+/>
+
+<ProjectTimeline
+  items={[
+    {
+      step: "01",
+      eyebrow: "Inputs",
+      title: "Study the product and intended users",
+      body: "Reviewed the AED workflow through the owner’s manual, training materials, and public sources to understand layperson use and the conditions surrounding rescue.",
+    },
+    {
+      step: "02",
+      eyebrow: "Task analysis",
+      title: "Break the rescue flow into user tasks",
+      body: "Mapped the sequence from pad placement through shock delivery, CPR coaching, readiness checks, maintenance, and post-use restoration.",
+    },
+    {
+      step: "03",
+      eyebrow: "Risk analysis",
+      title: "Identify use errors and hazardous scenarios",
+      body: "For each task, defined the likely use error, resulting hazard, potential harm, severity, frequency, and risk priority.",
+    },
+    {
+      step: "04",
+      eyebrow: "Prioritization",
+      title: "Classify the biggest risks",
+      body: "Used the completed uFMEA and risk matrix to highlight the scenarios most in need of mitigation attention.",
+    },
+  ]}
+/>
+
+<EmphasisBlock eyebrow="Key takeaway" title="The most important risks were not hidden—they were concentrated in the moments that most directly affect time to therapy.">
+  The highest-risk scenarios clustered around pad placement, shock delivery, and CPR continuity. That pattern reinforced an important human factors principle: in emergency devices, interaction quality has a direct impact on clinical timing and therefore on patient outcome.
+</EmphasisBlock>
+
+<ProjectSection
+  eyebrow="Context"
+  title="What the analysis was trying to answer"
+  intro="This project focused on retrospective use-related risk analysis for the ZOLL AED 3 when used by a layperson. The objective was to identify where user interaction could break down and what kinds of harm those breakdowns could create."
+>
+  <p class="text-base md:text-lg leading-relaxed text-base-content/72 text-pretty">
+    Instead of treating the AED as a black box, I looked at the user-device interaction step by step. The goal was to understand which behaviors, omissions, misunderstandings, or readiness failures were most consequential and how they should be prioritized.
+  </p>
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Method"
+  title="A uFMEA grounded in the rescue workflow"
+  intro="The process combined task analysis, documented use guidance, and structured risk scoring."
+>
+  <ResearchHighlights
+    methods={[
+      "IFU and owner’s manual review",
+      "Review of training videos and public materials",
+      "Task decomposition of the rescue and maintenance workflow",
+      "Severity and frequency scoring with risk priority calculation",
+    ]}
+    findings={[
+      "The highest-risk scenarios involved pad placement, delayed shock delivery, and prolonged pauses around compressions.",
+      "Readiness risks such as battery issues, expired pads, and poor maintenance remained significant because they can make therapy unavailable when needed.",
+      "Prompting, visual guidance, and recovery cues are central mitigations because users are likely to be stressed and inexperienced.",
+      "Not all failures are equal: some primarily affect documentation or convenience, while others directly affect survival-critical timing.",
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Risk structure"
+  title="What the analysis revealed"
+  intro="Looking across the uFMEA, the most consequential hazards were the ones that interrupt or delay effective defibrillation and CPR."
+>
+  <InsightCards
+    items={[
+      {
+        eyebrow: "Immediate rescue tasks",
+        title: "Pad placement and shock execution carried the highest stakes",
+        body: "Misplaced pads or delayed shock delivery can prevent effective therapy at the exact point where rapid response matters most.",
+      },
+      {
+        eyebrow: "CPR continuity",
+        title: "Pauses around compressions were a major risk theme",
+        body: "Extended interruptions during coached CPR increase no-flow time and reduce the overall effectiveness of the rescue sequence.",
+      },
+      {
+        eyebrow: "Device readiness",
+        title: "Maintenance failures create invisible but serious risk",
+        body: "Battery installation, inspection lapses, expired accessories, and failure to restore readiness after use all threaten therapy availability before a rescue even begins.",
+      },
+      {
+        eyebrow: "Lower-severity issues",
+        title: "Some errors affected data capture or handling more than patient outcome",
+        body: "Event-data tasks and accessory handling were still worth documenting, but they did not carry the same consequence profile as therapy-delaying failures.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Implications"
+  title="What should be mitigated first"
+  intro="The value of the risk analysis was not the table alone, but the priorities it made visible."
+>
+  <DecisionPrinciples
+    items={[
+      {
+        title: "Clarify pad placement",
+        body: "Pad graphics, adherence cues, and skin-preparation guidance should reduce placement ambiguity in stressful conditions.",
+      },
+      {
+        title: "Reduce hesitation around shock delivery",
+        body: "Prompts and controls should make it unmistakably clear when a shock is advised and what action the user must take next.",
+      },
+      {
+        title: "Protect compression continuity",
+        body: "Coaching should minimize unnecessary pauses and help users resume compressions promptly after shocks and checks.",
+      },
+      {
+        title: "Make readiness visible before emergencies happen",
+        body: "Status indicators, maintenance routines, and post-use restoration steps should be easy to understand and hard to neglect.",
+      },
+      {
+        title: "Design for stress, not ideal conditions",
+        body: "Noise, fear, poor lighting, and limited experience should be treated as normal operating conditions for a public-access AED.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ResultsBlock
+  items={[
+    {
+      value: "15",
+      label: "Risks mapped in the uFMEA",
+      note: "The analysis covered both live rescue tasks and supporting readiness tasks such as battery handling, inspections, and post-use procedures.",
+    },
+    {
+      value: "3 high-priority themes",
+      label: "Pad placement, shock timing, and CPR pauses",
+      note: "These emerged as the most consequential risk areas because they directly affect the timeliness and effectiveness of therapy.",
+    },
+    {
+      value: "Actionable",
+      label: "Output for mitigation planning",
+      note: "The risk matrix and rationales create a strong starting point for interface, labeling, and maintenance-focused improvements.",
+    },
+  ]}
+/>
+
+<ProjectSection
+  eyebrow="Portfolio value"
+  title="Why this project matters for medtech roles"
+  intro="This case study demonstrates practical HF/UE thinking in a regulated-style context."
+>
+  <InsightCards
+    items={[
+      {
+        eyebrow: "Risk mindset",
+        title: "I can analyze interactions in terms of harm, not just friction",
+        body: "The project shows that I am comfortable reasoning from task failure to hazardous scenario to potential patient impact.",
+      },
+      {
+        eyebrow: "Structured analysis",
+        title: "I know how to organize ambiguous workflows into usable risk artifacts",
+        body: "Turning an emergency workflow into a uFMEA requires clear decomposition, prioritization, and judgment about consequence.",
+      },
+      {
+        eyebrow: "Design relevance",
+        title: "The findings point toward real design action",
+        body: "This is not abstract safety language. It directly informs prompts, graphics, maintenance cues, and interaction design priorities.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ReflectionBlock
+  learnings={[
+    "In safety-critical workflows, the riskiest moments are often the simplest-looking ones: place, press, resume.",
+    "Risk analysis becomes more useful when it stays close to the actual user task flow instead of remaining at the level of abstract hazards.",
+    "Readiness and maintenance behavior deserve as much UX attention as the live-use interface because failures there can make therapy impossible.",
+  ]}
+  nextSteps={[
+    "Link the highest-risk scenarios to specific design mitigations and labeling proposals.",
+    "Prioritize top risks for formative evaluation with representative users.",
+    "Use the analysis to inform critical-task definition for later HF validation planning.",
+  ]}
+/>

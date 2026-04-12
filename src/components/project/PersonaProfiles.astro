@@ -1,0 +1,98 @@
+---
+const { profiles = [] } = Astro.props;
+const count = profiles.length;
+
+const gridClass =
+  count === 1
+    ? "grid-cols-1 max-w-3xl"
+    : count === 2
+    ? "grid-cols-1 md:grid-cols-2"
+    : count === 3
+    ? "grid-cols-1 md:grid-cols-3"
+    : "grid-cols-1 md:grid-cols-2 xl:grid-cols-3";
+---
+
+{profiles.length > 0 && (
+  <section class="not-prose mt-10">
+    <div class={`grid ${gridClass} md:auto-rows-fr gap-5`}>
+      {profiles.map((profile) => (
+        <article class="relative min-w-0 h-full rounded-[1.75rem] border border-base-300/60 bg-base-100 p-5 md:p-6 shadow-sm flex flex-col overflow-hidden">
+          <div class="absolute inset-x-0 top-0 h-1.5 bg-accent/70"></div>
+
+          <div class="pt-2">
+            {profile.eyebrow && (
+              <p class="text-[0.72rem] uppercase tracking-[0.18em] text-base-content/45 font-semibold">
+                {profile.eyebrow}
+              </p>
+            )}
+
+            {profile.title && (
+              <h3 class="mt-3 text-lg md:text-xl font-semibold leading-snug tracking-tight text-base-content">
+                {profile.title}
+              </h3>
+            )}
+
+            {(profile.role || profile.age) && (
+              <p class="mt-2 text-sm text-base-content/50 leading-relaxed">
+                {[profile.role, profile.age].filter(Boolean).join(" · ")}
+              </p>
+            )}
+
+            {profile.summary && (
+              <p class="mt-4 text-sm md:text-[0.96rem] leading-relaxed text-base-content/72">
+                {profile.summary}
+              </p>
+            )}
+          </div>
+
+          <div class="mt-5 space-y-4">
+            {profile.motivations?.length > 0 && (
+              <div>
+                <p class="text-[0.72rem] uppercase tracking-[0.18em] text-base-content/45 font-semibold">
+                  Motivations
+                </p>
+                <ul class="mt-2 space-y-2 text-sm md:text-[0.96rem] leading-relaxed text-base-content/72">
+                  {profile.motivations.map((item) => (
+                    <li class="flex gap-2">
+                      <span class="mt-[0.45em] h-1.5 w-1.5 shrink-0 rounded-full bg-base-content/35"></span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {profile.needs?.length > 0 && (
+              <div>
+                <p class="text-[0.72rem] uppercase tracking-[0.18em] text-base-content/45 font-semibold">
+                  Needs
+                </p>
+                <ul class="mt-2 space-y-2 text-sm md:text-[0.96rem] leading-relaxed text-base-content/72">
+                  {profile.needs.map((item) => (
+                    <li class="flex gap-2">
+                      <span class="mt-[0.45em] h-1.5 w-1.5 shrink-0 rounded-full bg-base-content/35"></span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+
+          {profile.implication && (
+            <div class="mt-auto pt-6">
+              <div class="rounded-[1.25rem] border border-accent/25 bg-accent/10 px-4 py-4">
+                <p class="text-[0.72rem] uppercase tracking-[0.18em] text-base-content/45 font-semibold">
+                  Design implication
+                </p>
+                <p class="mt-2 text-sm md:text-[0.96rem] leading-relaxed text-base-content/78">
+                  {profile.implication}
+                </p>
+              </div>
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+)}

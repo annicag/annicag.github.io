@@ -1,0 +1,53 @@
+---
+title: "Wizard Chess Set"
+url: "wizard-chess"
+subtitle: "CAD Modeling · Rendering · Animation"
+summary: "A stylized chess set modeled in CAD and presented through still renders and a short animation."
+date: 2025-09-22
+type: "cad"
+tags: ["CAD", "3D Modeling", "Rendering", "Animation", "Visualization"]
+roles: ["CAD Modeler", "Rendering", "Animation"]
+team: ["Individual project"]
+tools: ["CAD", "Rendering tools"]
+duration: "3 weeks"
+cardImage: "/chess/banner.png"
+heroImage: "/chess/banner.png"
+heroTint: "rgb(122, 117, 138)"
+featured: false
+draft: false
+---
+
+import { ProjectSection } from "../../components/project";
+import AudienceCards from "../../components/project/AudienceCards.astro";
+
+<AudienceCards
+    people={[
+      {
+        label: "Overview",
+        age: "",
+        points: [
+          "Modeled a stylized chess set with emphasis on consistent proportions and clean geometry.",
+        ],
+      },
+      {
+        label: "Key Focus",
+        age: "",
+        points: [
+          "Consistent scale and silhouette across pieces.",
+          "Clean, render-ready geometry.",
+          "Visualization through lighting and animation.",
+        ],
+      },
+    ]}
+/>
+
+<ProjectSection title="Animation">
+  <video controls class="w-full rounded-xl">
+    <source src="/chess/animation.mp4" type="video/mp4" />
+  </video>
+</ProjectSection>
+
+<ProjectSection title="Renders">
+  <img src="/chess/image1.jpg" class="rounded-xl w-full" />
+  <img src="/chess/image2.jpg" class="rounded-xl w-full mt-4" />
+</ProjectSection>

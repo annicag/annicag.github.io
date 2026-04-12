@@ -1,0 +1,110 @@
+---
+const {
+  title,
+  subtitle,
+  summary,
+  heroImage,
+  type,
+  tags = [],
+  roles = [],
+  team = [],
+  tools = [],
+  duration,
+} = Astro.props;
+---
+
+<section class="pt-8 md:pt-12">
+  <div class="max-w-4xl">
+    {type && (
+      <p class="text-sm uppercase tracking-[0.18em] text-base-content/55 font-semibold mb-4">
+        {type}
+      </p>
+    )}
+
+    <h1 class="text-4xl md:text-6xl font-bold tracking-tight leading-none text-base-content">
+      {title}
+    </h1>
+
+    {subtitle && (
+      <p class="mt-4 text-xl md:text-2xl text-base-content/72 leading-relaxed">
+        {subtitle}
+      </p>
+    )}
+
+    {summary && (
+      <p class="mt-6 max-w-3xl text-base md:text-lg text-base-content/68 leading-relaxed">
+        {summary}
+      </p>
+    )}
+  </div>
+
+  <section class="mt-8 rounded-[1.5rem] border border-base-300/60 bg-base-100 shadow-sm p-5 md:p-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 text-sm">
+      {roles.length > 0 && (
+        <div>
+          <p class="text-[0.7rem] uppercase tracking-[0.16em] text-base-content/45 font-semibold">
+            Role
+          </p>
+          <ul class="mt-2 space-y-1 text-base-content/80 leading-relaxed">
+            {roles.map((role) => <li>{role}</li>)}
+          </ul>
+        </div>
+      )}
+
+      {team.length > 0 && (
+        <div>
+          <p class="text-[0.7rem] uppercase tracking-[0.16em] text-base-content/45 font-semibold">
+            Team
+          </p>
+          <ul class="mt-2 space-y-1 text-base-content/80 leading-relaxed">
+            {team.map((member) => <li>{member}</li>)}
+          </ul>
+        </div>
+      )}
+
+      {duration && (
+        <div>
+          <p class="text-[0.7rem] uppercase tracking-[0.16em] text-base-content/45 font-semibold">
+            Timeline
+          </p>
+          <p class="mt-2 text-base-content/80 leading-relaxed">{duration}</p>
+        </div>
+      )}
+
+      {tags.length > 0 && (
+        <div>
+          <p class="text-[0.7rem] uppercase tracking-[0.16em] text-base-content/45 font-semibold">
+            Skills
+          </p>
+          <div class="mt-2 flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <span class="badge badge-outline">{tag}</span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {tools.length > 0 && (
+        <div>
+          <p class="text-[0.7rem] uppercase tracking-[0.16em] text-base-content/45 font-semibold">
+            Tools
+          </p>
+          <ul class="mt-2 space-y-1 text-base-content/80 leading-relaxed">
+            {tools.map((tool) => <li>{tool}</li>)}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {heroImage && (
+    <div class="mt-8 md:mt-10 overflow-hidden rounded-[1.75rem] border border-base-300/60 bg-base-200 shadow-sm">
+      <img
+        src={heroImage}
+        alt={title}
+        class="block w-full h-auto"
+        loading="eager"
+      />
+    </div>
+  )}
+</section>

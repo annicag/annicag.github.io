@@ -1,0 +1,17 @@
+---
+const { people = [] } = Astro.props;
+---
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+  {people.map((person) => (
+    <div class="rounded-3xl border border-base-300/60 bg-base-100 p-5 shadow-sm">
+      <p class="text-sm uppercase tracking-[0.18em] text-base-content/50 font-semibold">
+        {person.label}
+      </p>
+      {person.age && <p class="mt-1 text-sm text-base-content/55">{person.age}</p>}
+      <ul class="mt-4 space-y-2 text-sm leading-relaxed text-base-content/75">
+        {person.points.map((point) => <li>• {point}</li>)}
+      </ul>
+    </div>
+  ))}
+</div>

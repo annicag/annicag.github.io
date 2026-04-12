@@ -1,0 +1,59 @@
+---
+title: "Grandfather Clock"
+url: "grandfather-clock"
+subtitle: "SolidWorks CAD · Assembly · Drawings · Animation"
+summary: "A SolidWorks clock assembly featuring parametric parts, technical drawings, and an exploded-view animation."
+date: 2024-04-01
+type: "cad"
+tags: ["SolidWorks", "CAD", "Assembly", "Technical Drawings", "Animation"]
+roles: ["CAD Modeler", "Assembly Designer", "Drafting"]
+team: ["Individual project"]
+tools: ["SolidWorks"]
+duration: "4 weeks"
+cardImage: "/clock/banner_small.jpg"
+heroImage: "/clock/banner.jpg"
+heroTint: "rgb(160, 150, 132)"
+featured: false
+draft: false
+---
+
+import { ProjectSection } from "../../components/project";
+import PdfViewer from "../../components/project/PdfViewer.astro";
+import AudienceCards from "../../components/project/AudienceCards.astro";
+
+<AudienceCards
+    people={[
+      {
+        label: "Overview",
+        age: "",
+        points: [
+          "Modeled a grandfather clock in SolidWorks, focusing on clean assembly structure and clear documentation.",
+        ],
+      },
+      {
+        label: "Key Focus",
+        age: "",
+        points: [
+          "Fully constrained assembly with organized mate structure.",
+          "Parametric part modeling.",
+          "Exploded views and animation.",
+          "Detailed drawing package.",
+        ],
+      },
+    ]}
+/>
+
+<ProjectSection title="Animation">
+  <video controls class="w-full rounded-xl">
+    <source src="/clock/Clock Animation.mp4" type="video/mp4" />
+  </video>
+</ProjectSection>
+
+<ProjectSection title="Assembly Drawing">
+  <PdfViewer src="/clock/Assembly Drawing - Exploded.pdf" />
+</ProjectSection>
+
+<ProjectSection title="Part Drawings">
+  <PdfViewer src="/clock/Part Drawing - Gear.pdf" />
+  <PdfViewer src="/clock/Part Drawing - Cross.pdf" />
+</ProjectSection>

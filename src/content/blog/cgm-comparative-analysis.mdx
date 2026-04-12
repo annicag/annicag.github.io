@@ -1,0 +1,224 @@
+---
+title: "Continuous Glucose Monitoring Systems"
+url: "cgm-comparative-analysis"
+subtitle: "Human Factors · Comparative product analysis"
+summary: "Compared two leading CGM systems through a human factors lens, evaluating setup, wear burden, interface clarity, adhesion, and accessibility to identify strengths, tradeoffs, and future design opportunities."
+
+date: 2025-09-16
+
+type: "human-factors"
+tags: ["Human Factors", "MedTech", "Comparative Analysis", "Diabetes Devices"]
+
+roles: ["Human Factors Researcher", "UX Researcher"]
+team: ["ARC Consulting Group"]
+tools: ["Literature review", "FDA decision summaries", "Competitive analysis"]
+
+duration: "1 weeks"
+
+cardImage: "/medtech/gms_thumbnail.png"
+heroImage: "/medtech/gms_thumbnail.png"
+heroTint: "rgb(226, 232, 240)"
+
+featured: true
+draft: false
+---
+
+import {
+  ProblemSolution,
+  ProjectTimeline,
+  EmphasisBlock,
+  ProjectSection,
+  ResearchHighlights,
+  InsightCards,
+  DecisionPrinciples,
+  ResultsBlock,
+  ReflectionBlock,
+} from "../../components/project";
+
+<ProblemSolution
+  problemTitle="Choosing between mature medical devices still involves real UX tradeoffs."
+  problemBody="CGMs promise continuous data and greater independence, but daily experience is shaped by much more than accuracy alone. Setup burden, wear duration, adhesion, comfort, readability, and device dependence all affect whether a system feels usable and sustainable."
+  solutionTitle="A comparative HFE review focused on the lived experience of use."
+  solutionBody="I compared the Dexcom G7 and FreeStyle Libre 3 across use-safety, effectiveness, usability, and appeal, then synthesized the tradeoffs into product recommendations and future design opportunities."
+/>
+
+<ProjectTimeline
+  items={[
+    {
+      step: "01",
+      eyebrow: "Scope",
+      title: "Define the comparison criteria",
+      body: "Framed the review around use-safety, effectiveness, usability, and appeal so the comparison would stay focused on human factors rather than marketing claims.",
+    },
+    {
+      step: "02",
+      eyebrow: "Research",
+      title: "Review public evidence",
+      body: "Pulled from FDA summaries, manufacturer onboarding materials, and comparative product reviews to understand setup, wear, interaction, and lifestyle fit.",
+    },
+    {
+      step: "03",
+      eyebrow: "Synthesis",
+      title: "Compare strengths and shortcomings",
+      body: "Mapped the differences between systems in terms of application, wear duration, interface clarity, adhesion, waterproofing, and user burden.",
+    },
+    {
+      step: "04",
+      eyebrow: "Recommendation",
+      title: "Translate tradeoffs into design implications",
+      body: "Concluded with a recommendation and next-generation opportunities based on usability and access, not just technical performance.",
+    },
+  ]}
+/>
+
+<EmphasisBlock eyebrow="Core insight" title="A better medical device is not always the one that does one thing best—it is the one that reduces burden across everyday use.">
+  This analysis made the tradeoff especially clear: Dexcom G7 stood out for ease of application and interface clarity, while FreeStyle Libre 3 offered lower long-term cost, longer wear duration, and stronger adhesion. The most compelling recommendation came from looking at total user burden rather than a single metric.
+</EmphasisBlock>
+
+<ProjectSection
+  eyebrow="Context"
+  title="What the comparison was meant to reveal"
+  intro="This project evaluated two widely used commercial CGM systems as products people have to live with day after day, not just devices that perform in ideal conditions."
+>
+  <p class="text-base md:text-lg leading-relaxed text-base-content/72 text-pretty">
+    Continuous glucose monitors sit at the intersection of clinical function and everyday usability. They must be learnable, tolerable on the body, compatible with routines, and trustworthy across a wide range of users. That makes them especially strong subjects for comparative human factors analysis.
+  </p>
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Method"
+  title="A literature-driven HFE review"
+  intro="The analysis used public documentation to assess how each product supports safe and usable self-management over time."
+>
+  <ResearchHighlights
+    methods={[
+      "Review of FDA 510(k) summaries",
+      "Manufacturer onboarding and start-guide review",
+      "Comparative review of public product information",
+      "Synthesis around use-safety, effectiveness, usability, and appeal",
+    ]}
+    findings={[
+      "Dexcom G7 reduced setup complexity and supported strong ease-of-use impressions.",
+      "FreeStyle Libre 3 reduced long-term burden through longer wear time and lower cost.",
+      "Adhesion, removability, smartphone dependence, and waterproofing meaningfully shape lived experience.",
+      "The best recommendation depends on the whole user experience, not just one headline feature.",
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Comparative findings"
+  title="Where each system stood out"
+  intro="The strongest synthesis came from treating the devices as different bundles of tradeoffs rather than searching for a single absolute winner."
+>
+  <InsightCards
+    items={[
+      {
+        eyebrow: "Dexcom G7",
+        title: "Lower setup burden and clearer interaction",
+        body: "The G7 stood out for ease of application, reduced task complexity, and strong instruction quality. Its interface and onboarding materials appeared especially supportive for learnability.",
+      },
+      {
+        eyebrow: "Dexcom G7",
+        title: "Potential burden from wear duration and skin issues",
+        body: "Shorter wear time and reports of adhesion or skin-reaction issues suggest that ease of setup does not fully eliminate ongoing user burden.",
+      },
+      {
+        eyebrow: "FreeStyle Libre 3",
+        title: "Longer wear and lower ongoing cost",
+        body: "Libre 3 stood out as the lower-burden option over time because longer wear duration and lower monthly cost reduce the frequency and cost of reinsertion.",
+      },
+      {
+        eyebrow: "FreeStyle Libre 3",
+        title: "Strong lifestyle fit, but some dependence tradeoffs",
+        body: "Adhesion and comfort were strengths, but smartphone dependence and limitations around water use or removability suggested room for improvement.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Recommendation logic"
+  title="Why Libre 3 emerged as the overall pick"
+  intro="The recommendation favored the system that seemed to reduce ongoing user burden most effectively across everyday use."
+>
+  <DecisionPrinciples
+    items={[
+      {
+        title: "Optimize for sustained use, not just first use",
+        body: "Longer wear duration and lower monthly cost matter because these devices are part of everyday life, not one-time tasks.",
+      },
+      {
+        title: "Treat adhesion as a usability issue",
+        body: "Secure wear, gentle removal, and comfort over time affect trust and continued adoption as much as interface screens do.",
+      },
+      {
+        title: "Reduce system dependence where possible",
+        body: "Reliance on smartphones, compatible software, or background app behavior can create friction and exclude some users.",
+      },
+      {
+        title: "Support diverse users explicitly",
+        body: "Accessibility, health literacy, age-related differences, and routine variability all shape whether a CGM feels manageable.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ResultsBlock
+  items={[
+    {
+      value: "2",
+      label: "Commercial CGM systems compared",
+      note: "The project focused on Dexcom G7 and FreeStyle Libre 3 as two leading, current-generation options.",
+    },
+    {
+      value: "4 criteria",
+      label: "Use-safety, effectiveness, usability, and appeal",
+      note: "Using multiple criteria helped keep the comparison grounded in human factors rather than a single technical metric.",
+    },
+    {
+      value: "User burden",
+      label: "Became the key differentiator",
+      note: "The final recommendation centered on how the device fits into life over time, especially wear duration, cost, and adhesion reliability.",
+    },
+  ]}
+/>
+
+<ProjectSection
+  eyebrow="Portfolio value"
+  title="What this case says about my medtech approach"
+  intro="This project shows how I evaluate medical products beyond surface-level feature lists."
+>
+  <InsightCards
+    items={[
+      {
+        eyebrow: "Comparative thinking",
+        title: "I can identify meaningful tradeoffs between mature products",
+        body: "The analysis moved beyond specs to compare how different strengths and burdens accumulate across setup, wear, maintenance, and trust.",
+      },
+      {
+        eyebrow: "Human factors framing",
+        title: "I center lived use, not just technical performance",
+        body: "Burden, comfort, clarity, and accessibility were treated as core product qualities rather than secondary concerns.",
+      },
+      {
+        eyebrow: "Recommendation quality",
+        title: "I can synthesize research into product direction",
+        body: "The output was useful because it did not just describe two products. It explained what future designs should improve.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ReflectionBlock
+  learnings={[
+    "Comparative medtech analysis becomes much stronger when it looks at total burden across repeated use, not only first-use simplicity.",
+    "Adhesion, removability, and device dependence are easy to dismiss as minor details, but they can shape adoption and satisfaction dramatically.",
+    "A strong recommendation often comes from balancing tradeoffs rather than declaring one device universally superior.",
+  ]}
+  nextSteps={[
+    "Expand the comparison with direct user interviews or observational data.",
+    "Translate the findings into next-generation concept directions for wearability, onboarding, and accessibility.",
+    "Test which burdens most strongly affect willingness to adopt and continue using each device.",
+  ]}
+/>

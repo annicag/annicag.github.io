@@ -1,0 +1,18 @@
+---
+const { before, after } = Astro.props;
+const mediaHeight = 'h-72 md:h-80';
+---
+
+<section class="not-prose mt-8 grid grid-cols-1 xl:grid-cols-2 gap-5 md:auto-rows-fr">
+  {[{label:'Before', ...before}, {label:'After', ...after}].map((item) => (
+    <figure class="overflow-hidden rounded-[1.7rem] border border-base-300/60 bg-base-100 shadow-sm h-full flex flex-col">
+      <div class="flex items-center justify-between p-4 border-b border-base-300/60 bg-base-200/40">
+        <p class="text-xs uppercase tracking-[0.18em] text-base-content/45 font-semibold">{item.label}</p>
+      </div>
+      <div class={`${mediaHeight} w-full bg-base-200/50 flex items-center justify-center p-4`}>
+        <img src={item.src} alt={item.alt ?? item.label} class="h-full w-full object-contain" loading="lazy" />
+      </div>
+      {item.caption && <figcaption class="p-4 md:p-5 text-sm text-base-content/68 leading-relaxed text-pretty">{item.caption}</figcaption>}
+    </figure>
+  ))}
+</section>

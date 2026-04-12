@@ -1,0 +1,19 @@
+---
+const { leftTitle, leftItems = [], rightTitle, rightItems = [] } = Astro.props;
+---
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+  <div class="rounded-3xl border border-base-300/60 bg-base-100 p-5 shadow-sm">
+    <h3 class="text-lg font-semibold text-base-content">{leftTitle}</h3>
+    <ul class="mt-4 space-y-2 text-sm leading-relaxed text-base-content/75">
+      {leftItems.map((item) => <li>• {item}</li>)}
+    </ul>
+  </div>
+
+  <div class="rounded-3xl border border-base-300/60 bg-base-100 p-5 shadow-sm">
+    <h3 class="text-lg font-semibold text-base-content">{rightTitle}</h3>
+    <ul class="mt-4 space-y-2 text-sm leading-relaxed text-base-content/75">
+      {rightItems.map((item) => <li>• {item}</li>)}
+    </ul>
+  </div>
+</div>

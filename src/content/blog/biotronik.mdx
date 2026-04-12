@@ -1,0 +1,385 @@
+---
+title: "BIOTRONIK Remote Assistant Redesign"
+url: "biotronik"
+subtitle: "Human Factors + UX · Medical device capstone"
+summary: "Researched and concepted a clearer, more confidence-building patient experience for BIOTRONIK’s Remote Assistant, focusing on form factor, feedback, and usability during stressful cardiac events."
+
+date: 2026-04-11
+
+type: "human-factors"
+tags: ["Human Factors", "UX Research", "Medical Device", "Interaction Design"]
+
+roles: ["UX Researcher", "Human Factors Designer", "Interaction Designer"]
+team: ["Tufts Human Factors senior capstone team"]
+tools: ["Figma", "PowerPoint", "Excel", "Interview synthesis"]
+
+duration: "Spring 2026"
+
+cardImage: "/biotronik/hero-card.png"
+heroImage: "/biotronik/hero-banner.png"
+heroTint: "rgba(88, 124, 170, 0.30)"
+
+featured: false
+draft: true
+
+links:
+  figma: "https://www.figma.com"
+  report: "https://www.figma.com"
+
+---
+
+import {
+  ProblemSolution,
+  ProjectTimeline,
+  EmphasisBlock,
+  ProjectSection,
+  ResearchHighlights,
+  InsightCards,
+  PersonaProfiles,
+  DecisionPrinciples,
+  MediaCarousel,
+  BeforeAfter,
+  FeatureGallery,
+  ResultsBlock,
+  QuoteBlock,
+  ReflectionBlock,
+} from "../../components/project";
+
+<ProblemSolution
+  problemTitle="Patients need certainty during a stressful moment."
+  problemBody="BIOTRONIK’s Remote Assistant is used when patients experience symptoms and need to mark an event for later clinical review. The challenge is that these interactions happen under stress, often away from home, and with little margin for ambiguity. Early research suggested that carrying behavior, weak feedback, and uncertainty about whether the device worked all lowered user confidence."
+  solutionTitle="Redesign around confidence, carryability, and unmistakable feedback."
+  solutionBody="This capstone explored how the Remote Assistant could become easier to carry, easier to interpret, and easier to trust. The work focused on form factor concepts, clearer multimodal feedback, and interaction flows that help patients know what is happening now, what happened successfully, and what to do next."
+/>
+
+<div class="mt-12 md:mt-16">
+  <ProjectTimeline
+    items={[
+      {
+        step: "01",
+        eyebrow: "Discovery",
+        title: "Understand the current ecosystem",
+        body: "We began with desk research, competitor review, kickoff discussions with BIOTRONIK, and outreach planning to understand the current product, user group, and context of use.",
+      },
+      {
+        step: "02",
+        eyebrow: "Research",
+        title: "Map confidence breakdowns",
+        body: "Patient interviews, field-rep insights, a diary study, and a journey map helped us identify where patients feel uncertain and what kind of feedback would reduce that uncertainty.",
+      },
+      {
+        step: "03",
+        eyebrow: "Concepting",
+        title: "Explore form + interaction",
+        body: "We prototyped different carry models and interaction patterns to evaluate what helps patients find, understand, and trust the device more easily.",
+      },
+      {
+        step: "04",
+        eyebrow: "Refinement",
+        title: "Translate findings into design direction",
+        body: "The final concept direction focused on clearer state changes, stronger progress cues, and form factors better suited to real-life carrying and retrieval.",
+      },
+    ]}
+  />
+</div>
+
+<EmphasisBlock eyebrow="The challenge" title="How might a medical accessory feel more reliable in the moment it matters most?">
+  The Remote Assistant is not a daily productivity tool. It is used when a patient feels symptoms, may be physically stressed, and needs reassurance that the device is doing the right thing. That makes confidence, clarity, and feedback more important than novelty. The project became less about “making it look better” and more about reducing hesitation in a high-stakes interaction.
+</EmphasisBlock>
+
+<ProjectSection
+  eyebrow="Context"
+  title="What the Remote Assistant is and why it matters"
+  intro="BIOTRONIK’s system includes an insertable cardiac monitor and supporting tools for remote monitoring. The Remote Assistant helps patients mark symptomatic events so clinicians can review relevant data later."
+>
+  <p class="text-base md:text-lg leading-relaxed text-base-content/72 text-pretty">
+    The user group skews older, often 60+, and includes patients with varying levels of physical limitation. The device may be used while standing, walking, lying down, indoors or outdoors, and often while the user is already feeling unwell. That context made it clear that the experience needed to be simple, legible, and forgiving under stress.
+  </p>
+
+  <p class="text-base md:text-lg leading-relaxed text-base-content/72 text-pretty">
+    Early project direction from BIOTRONIK also pointed toward two broad opportunity areas: make the product easier to carry and make the feedback easier to understand. Those became the backbone of the case study.
+  </p>
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Research"
+  title="Where we focused the research"
+  intro="The research was designed to answer two questions: what makes patients feel uncertain with the current experience, and what kinds of form and feedback would make the interaction feel easier to trust?"
+>
+  <ResearchHighlights
+    methods={[
+      "Desk research on BIOTRONIK and competitor ecosystems",
+      "Field-rep and stakeholder conversations",
+      "Patient interview and contextual questioning",
+      "Simulated diary study with three low-fidelity carry models",
+      "Journey mapping of the current device experience",
+      "Rapid Figma interaction testing"
+    ]}
+    findings={[
+      "Patients often do not want to carry an extra device with them.",
+      "Confidence was lower than ideal across the current journey, especially when locating the device and interpreting feedback.",
+      "Clear progress, unmistakable completion, and stronger multimodal feedback emerged as core design needs.",
+      "Carryability and retrieval mattered as much as the button interaction itself."
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Evidence"
+  title="What patients and stakeholders told us"
+  intro="The most useful research inputs were not abstract preferences. They were practical friction points: carrying the device, understanding whether something worked, and deciding what to do next."
+>
+  <QuoteBlock
+    compact={true}
+    quote="I’d be okay with a screen if it’s used in moderation and serves an educational purpose. I wouldn’t want it to feel like just another device that encourages more screen time."
+    attribution="Use this as a placeholder if you want a direct quote image later"
+    role="Replace with BIOTRONIK patient quote if desired"
+  />
+
+  <InsightCards
+    items={[
+      {
+        eyebrow: "Field-rep insight",
+        title: "Many patients simply do not want to carry another object",
+        body: "Early conversations suggested that real-world adherence is shaped as much by portability and carrying behavior as by interface simplicity. Men without bags or pockets they trust were called out as especially ambivalent about carrying the current device.",
+      },
+      {
+        eyebrow: "Patient insight",
+        title: "Confidence depends on clear state changes",
+        body: "A Boston Scientific user described their current product as intuitive because the lights change clearly and indicate when information is being sent. That reinforced how central feedback design is to trust.",
+      },
+      {
+        eyebrow: "Journey-map insight",
+        title: "Uncertainty accumulates across the whole flow",
+        body: "The problem was not one single button press. Confidence dropped across multiple steps, from experiencing symptoms to locating the assistant to knowing whether the interaction succeeded.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Personas"
+  title="Three user lenses shaped the concept"
+  intro="Rather than over-indexing on one idealized patient, I synthesized the research into three practical user lenses: the symptomatic patient, the reluctant carrier, and the support network around the device."
+>
+  <PersonaProfiles
+    profiles={[
+      {
+        eyebrow: "Primary user",
+        title: "The symptomatic patient",
+        role: "Older adult using the Remote Assistant during a cardiac event",
+        summary: "Needs an interaction that feels obvious even when stressed, physically uncomfortable, or cognitively overloaded.",
+        motivations: [
+          "Record symptoms correctly and quickly",
+          "Feel sure the device worked",
+          "Avoid complicated interpretation in the moment",
+        ],
+        needs: [
+          "Immediate feedback",
+          "Clear progression through the interaction",
+          "Minimal ambiguity between success, connecting, and failure",
+        ],
+        implication: "The experience should start instantly, show progress clearly, and signal completion unmistakably."
+      },
+      {
+        eyebrow: "Behavioral friction",
+        title: "The reluctant carrier",
+        role: "Patient who does not want to keep track of another device",
+        summary: "May understand the device, but resists carrying it consistently because it is one more object to remember or explain.",
+        motivations: [
+          "Keep daily life simple",
+          "Avoid clutter or a medicalized feeling",
+          "Have the device available without thinking about it constantly",
+        ],
+        needs: [
+          "Portable form factor",
+          "Easy retrieval",
+          "A carry model that fits real routines"
+        ],
+        implication: "Form factor is not secondary to UX here; it is part of the UX."
+      },
+      {
+        eyebrow: "Secondary stakeholder",
+        title: "The educator / support person",
+        role: "Field rep, clinician, or family member helping patients use the device",
+        summary: "Wants a product that is easy to explain, easy to trust, and easy to recover from when something goes wrong.",
+        motivations: [
+          "Help patients use the product correctly",
+          "Reduce confusion during teaching",
+          "Avoid repeated explanations of unclear states",
+        ],
+        needs: [
+          "Simple mental model",
+          "Clear feedback language",
+          "Strong success and retry cues"
+        ],
+        implication: "The device should teach itself through feedback, not rely on long explanations."
+      }
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Design principles"
+  title="The principles that emerged from the research"
+  intro="The journey map made the direction unusually clear. Four principles became the foundation for the concept work."
+>
+  <DecisionPrinciples
+    items={[
+      {
+        title: "Start instantly",
+        body: "When patients feel symptoms, the device should not make them wonder whether the interaction has begun."
+      },
+      {
+        title: "Show clear progress",
+        body: "The experience needs visible progression so users can tell that something is actively happening, not just guess."
+      },
+      {
+        title: "Signal completion unmistakably",
+        body: "The success state should feel distinct from both connecting and error states."
+      },
+      {
+        title: "Always guide the next step",
+        body: "At any point in the flow, the device should reduce uncertainty about what the patient should do now."
+      }
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Form factor study"
+  title="Exploring how the device might be carried"
+  intro="The diary study shifted the project from a pure interface problem to a real-world carry and retrieval problem."
+>
+  <BeforeAfter
+    before={{
+      src: "/biotronik/current-device.png",
+      alt: "Current Remote Assistant",
+      caption: "Current-device context",
+    }}
+    after={{
+      src: "/biotronik/form-factor-prototypes.png",
+      alt: "Keychain, clip, and wristband concepts",
+      caption: "Three carry concepts tested through a simulated diary study",
+    }}
+  />
+
+  <InsightCards
+    items={[
+      {
+        eyebrow: "Study setup",
+        title: "Three adults carried three low-fidelity prototypes",
+        body: "The diary study compared a keychain, small clip, and wristband concept over four days to understand where the device was kept, how quickly it could be found, and how easy it felt to retrieve and use.",
+      },
+      {
+        eyebrow: "Why it mattered",
+        title: "Retrieval behavior was part of the product experience",
+        body: "The research highlighted that the interaction starts before pressing a button. If the device is difficult to carry or find, the overall experience is already failing before the core task begins.",
+      },
+      {
+        eyebrow: "Design implication",
+        title: "Carryability should be treated as a UX variable",
+        body: "The capstone direction became stronger once form factor was treated as part of usability rather than a separate industrial-design concern."
+      }
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Interaction studies"
+  title="Testing how feedback should behave"
+  intro="Rapid Figma interactions were used to test which signals felt most interpretable and confidence-building."
+>
+  <FeatureGallery
+    items={[
+      {
+        src: "/biotronik/figma-flows-overview.png",
+        alt: "Figma interaction study flows",
+        caption: "Rapid interaction studies",
+        note: "Use stills or GIFs exported from the flow recordings in your archive."
+      }
+    ]}
+  />
+
+  <InsightCards
+    items={[
+      {
+        eyebrow: "Color meaning",
+        title: "Multiple colors outperformed single-color feedback",
+        body: "Testing suggested that users preferred multiple colors for communicating state changes because single-color feedback was more ambiguous.",
+      },
+      {
+        eyebrow: "Placement",
+        title: "Light near the button felt easier to interpret",
+        body: "Button-centered feedback was understood more specifically than lighting spread across the whole device.",
+      },
+      {
+        eyebrow: "Direction",
+        title: "The concept moved toward multimodal feedback",
+        body: "Partner feedback emphasized combining light, sound, haptics, and motion so patients could understand device state more quickly and with less guesswork.",
+      }
+    ]}
+  />
+</ProjectSection>
+
+<EmphasisBlock eyebrow="Key takeaway" title="The redesign problem was not just about aesthetics. It was about trust under stress.">
+  The most important shift in the project was recognizing that confidence is shaped by the entire experience: carrying the device, finding it quickly, understanding whether it started, reading progress cues, and knowing when the action completed successfully. That meant the redesign needed to connect industrial form, feedback language, and interaction flow rather than treating them as separate layers.
+</EmphasisBlock>
+
+<ProjectSection
+  eyebrow="Concept direction"
+  title="What the redesign was trying to achieve"
+  intro="By the end of the capstone phase, the concept direction was clear: make the device easier to carry, easier to interpret, and more reassuring during use."
+>
+  <FeatureGallery
+    items={[
+      {
+        src: "/biotronik/journey-map.png",
+        alt: "Journey map of the current Remote Assistant experience",
+        caption: "Current-state journey map",
+      },
+      {
+        src: "/biotronik/low-fi-carry-models.png",
+        alt: "Carry-model exploration",
+        caption: "Carry model exploration",
+      }
+    ]}
+  />
+
+  <p class="text-base md:text-lg leading-relaxed text-base-content/72 text-pretty">
+    I would present the outcome less as a finished industrial design and more as a research-grounded concept direction: a smaller, more carryable assistant with clearer state communication, stronger completion feedback, and a simpler mental model for patients and support staff alike.
+  </p>
+</ProjectSection>
+
+<ResultsBlock
+  items={[
+    {
+      value: "3 carry models",
+      label: "Compared in a simulated diary study",
+      note: "The study reframed the problem from pure button usability to real-world carryability and retrieval."
+    },
+    {
+      value: "4 core principles",
+      label: "Defined from the journey map",
+      note: "Start instantly, show progress, signal completion unmistakably, and guide the next step."
+    },
+    {
+      value: "Interaction patterns",
+      label: "Refined toward clearer multimodal feedback",
+      note: "Testing suggested that state changes should be more explicit, differentiated, and confidence-building."
+    }
+  ]}
+/>
+
+<ReflectionBlock
+  learnings={[
+    "For medical-device accessories, the user experience often begins before interaction starts. Carrying, retrieval, and context matter as much as the button press itself.",
+    "Confidence is a design variable. When the user is already stressed, ambiguous feedback becomes a major usability problem.",
+    "Research methods complemented each other well here: the interview surfaced expectations, the diary study exposed real-world behavior, and the journey map turned scattered findings into actionable principles."
+  ]}
+  nextSteps={[
+    "Prototype a higher-fidelity form factor that integrates carryability with clearer physical affordances.",
+    "Test multimodal feedback combinations more rigorously, especially for success, progress, and retry states.",
+    "Validate the concept with a broader sample of actual BIOTRONIK patient populations and support staff."
+  ]}
+/>

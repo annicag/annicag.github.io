@@ -1,0 +1,21 @@
+---
+const {
+  src,
+  title = "PDF",
+  height = "85vh",
+} = Astro.props;
+---
+
+<div class="w-full rounded-xl border border-base-300/60 overflow-hidden bg-base-200">
+  <iframe
+    src={`${src}#toolbar=0&navpanes=0&scrollbar=0&view=FitH&zoom=page-width&pagemode=none`}
+    title={title}
+    class="w-full block"
+    style={`height:${height}; border:0;`}
+  ></iframe>
+</div>
+
+<div class="mt-2 text-sm text-base-content/60 flex gap-4">
+  <a href={src} target="_blank" rel="noopener">Open in new tab</a>
+  <a href={src} download>Download</a>
+</div>

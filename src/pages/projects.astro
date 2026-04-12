@@ -5,54 +5,38 @@ import ProjectCardVertical from "../components/ProjectCardVertical.astro";
 import ProjectsGrid from "../components/ProjectsGrid.astro";
 import { getCollection } from "astro:content";
 
-// Load and filter blog posts
-const rawPosts = (await getCollection("blog")).filter(({ data }) => data.published);
+// Load and filter projects
+const rawPosts = (await getCollection("blog"))
+  .filter(({ data }) => !data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-// Tag → category mapping (keep unchanged for metadata compatibility)
-const FEATURE_MAP: Record<string, string> = {
-  CAD: "builds-cad",
-  Hardware: "builds-cad",
-  "Human Factors": "human-factors",
-  "UI/UX": "design-web",
-  "Web Design": "design-web",
-  Coding: "coding",
-  JavaScript: "coding",
-  TypeScript: "coding",
-};
-
-// Keep ids the same, only change labels
 const CATS = [
   { id: "human-factors", label: "Human Factors & Research", navLabel: "Human Factors" },
-  { id: "builds-cad", label: "Mechanical & Physical Prototyping", navLabel: "Prototyping" },
-  { id: "design-web", label: "UX & Interaction Design", navLabel: "UX Design" },
-  { id: "coding", label: "Product & Interface Development", navLabel: "Product Dev" },
-  { id: "misc", label: "Experimental Work", navLabel: "Experimental" },
+  { id: "assistive-design", label: "Assistive Design", navLabel: "Assistive Design" },
+  { id: "ux-ui", label: "UX & Interaction Design", navLabel: "UX Design" },
+  { id: "cad", label: "CAD & Physical Prototyping", navLabel: "CAD" },
+  { id: "coding", label: "Product & Interface Development", navLabel: "Coding" },
 ] as const;
 
 const CAT_ORDER = CATS.map((c) => c.id);
 const CAT_SET = new Set(CAT_ORDER);
 
-function normalizeCategory(v: any) {
+function normalizeType(v: unknown) {
   const s = String(v ?? "").trim();
-  return CAT_SET.has(s) ? s : "misc";
+  return CAT_SET.has(s) ? s : "coding";
 }
 
-const projects = rawPosts.map(({ data }) => {
-  const tags = data.tags ?? [];
-  const matched = tags.map((t) => FEATURE_MAP[t]).filter(Boolean) as string[];
-  const secondaryCats = matched.length ? matched : ["misc"];
-
-  const primaryCategory = normalizeCategory((data as any).category);
+const projects = rawPosts.map((entry) => {
+  const data = entry.data;
 
   return {
-    primaryCategory,
-    categories: Array.from(new Set([primaryCategory, ...secondaryCats])),
+    primaryCategory: normalizeType(data.type),
     title: data.title,
-    img: data.thumbnail ?? data.heroImage,
-    pitch: data.pitch,
-    desc: data.description,
-    url: `/blog/${data.url}`,
-    tags,
+    img: data.cardImage ?? data.heroImage,
+    subtitle: data.subtitle,
+    desc: data.summary,
+    url: `/blog/${entry.data.url}`,
+    tags: data.tags ?? [],
   };
 });
 
@@ -61,7 +45,7 @@ const grouped: Record<string, typeof projects> = Object.fromEntries(
 );
 
 projects.forEach((p) => {
-  (grouped[p.primaryCategory] ?? grouped["misc"]).push(p);
+  grouped[p.primaryCategory]?.push(p);
 });
 ---
 
@@ -78,8 +62,8 @@ projects.forEach((p) => {
     </p>
   </div>
 
-<div class="mt-6 bg-transparent">
-      <div class="flex flex-wrap gap-2 py-3">
+  <div class="mt-6 bg-transparent">
+    <div class="flex flex-wrap gap-2 py-3">
       {CATS.map((c) => (
         <a
           href={`#${c.id}`}
@@ -203,7 +187,7 @@ projects.forEach((p) => {
 
       const initial = (location.hash || "").replace("#", "");
       if (initial && document.getElementById(initial)) setActive(initial);
-      else setActive(sections[0].id);
+      else if (sections[0]) setActive(sections[0].id);
     }
 
     initSectionNav();

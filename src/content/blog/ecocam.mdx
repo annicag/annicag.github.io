@@ -1,0 +1,532 @@
+---
+title: "EcoCam"
+url: "ecocam"
+subtitle: "UX/UI Design · Exploration toy for children"
+summary: "Designed a camera-based toy interface that encourages children to explore outdoors, document discoveries, and learn through tactile, non-touch interaction."
+
+date: 2024-12-10
+
+type: "ux-ui"
+tags: ["UI/UX", "Product Design"]
+
+roles: ["UX Researcher", "Interaction Designer", "UI Designer"]
+team: ["Tufts ENP undergraduates (team of 5)"]
+tools: ["Figma", "Google Docs", "Qualtrics"]
+
+duration: "2 months"
+
+cardImage: "/ecocam/banner.png"
+heroImage: "/ecocam/wide_banner.png"
+heroTint: "rgb(188, 213, 163)"
+
+featured: true
+draft: false
+
+links:
+  figma: "https://www.figma.com/proto/8bOz5KNn4eZdbv2usQYypO/ECOCAM---Constrained-Design-Project?page-id=703%3A34536&node-id=703-34557&p=f&viewport=2638%2C2469%2C0.85&t=bRWFsOsgsvKK2HHp-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=703%3A34557"
+---
+
+import {
+  ProjectStats,
+  ProblemSolution,
+  ProjectTimeline,
+  EmphasisBlock,
+  ProjectSection,
+  ResearchHighlights,
+  InsightCards,
+  AudienceCards,
+  PersonaProfiles,
+  ComparisonCards,
+  DecisionPrinciples,
+  MediaCarousel,
+  BeforeAfter,
+  FeatureGallery,
+  PrototypeLinkCard,
+  ResultsBlock,
+  QuoteBlock,
+  ReflectionBlock,
+} from "../../components/project";
+
+
+<ProblemSolution
+  problemTitle="Parents wanted outdoor exploration, not just another screen."
+  problemBody="The product needed to use a screen without behaving like a phone or tablet. Research showed that caregivers were wary of anything that felt too device-like, while children still needed enough novelty, story, and reward to stay engaged."
+  solutionTitle="A tactile camera toy that turns discoveries into a scrapbook."
+  solutionBody="EcoCam reframed the interface as part of a child-held toy: large physical controls, lightweight gamification, object recognition, and a scrapbook metaphor that made discoveries feel personal, collectible, and grounded in the real world."
+/>
+
+<div class="mt-12 md:mt-16">
+  <FeatureGallery
+    items={[
+      {
+        src: "/ecocam/ecocam_demo.gif",
+        alt: "EcoCam final product demo animation",
+        caption: "Final product demo",
+        note: "A quick look at the final interaction style, visual tone, and scrapbook-inspired collection flow."
+      }
+    ]}
+  />
+</div>
+
+<ProjectTimeline
+  items={[
+    {
+      step: "01",
+      eyebrow: "Discovery",
+      title: "Research + paper prototype",
+      body: "Comparative product analysis, toy-aisle observation, caregiver interviews, and a phone-in-cardboard prototype clarified the opportunity and the core task flow.",
+    },
+    {
+      step: "02",
+      eyebrow: "Structure",
+      title: "Wireframes + interaction model",
+      body: "The team mapped onboarding, camera use, scrapbook pages, badges, quests, and settings into a button-friendly, non-touch experience.",
+    },
+    {
+      step: "03",
+      eyebrow: "Refinement",
+      title: "Visual system + device language",
+      body: "An earthy, scrapbook-inspired UI and child-sized hardware concepts made the toy feel distinct from phones and tablets.",
+    },
+    {
+      step: "04",
+      eyebrow: "Validation",
+      title: "Final prototype + testing",
+      body: "Later rounds improved onboarding, navigation, and overall polish, with stronger reactions from both adults and children.",
+    },
+  ]}
+/>
+
+<EmphasisBlock eyebrow="The challenge" title="How might a toy camera encourage curiosity without becoming a miniature smartphone?">
+  EcoCam was designed to help children photograph the world around them, identify what they found, and build a scrapbook of discoveries over time. The challenge was not just making that interaction usable. It was making it feel meaningfully different from a phone or tablet so that the product encouraged outdoor exploration instead of simply moving screen time outside.
+</EmphasisBlock>
+
+<ProjectSection
+  eyebrow="Context"
+  title="What the product needed to do"
+  intro="EcoCam was imagined as a child-held exploration toy that combines object recognition, gamified tasks, and scrapbook-style collecting to make outdoor learning feel playful and personal."
+>
+  <p class="text-base md:text-lg leading-relaxed text-base-content/72 text-pretty">
+    The product had to serve multiple audiences at once. For children, it needed to feel fun, collectible, and easy to understand. For parents and educators, it needed to feel educational, durable, and less screen-dependent than a typical electronic device.
+  </p>
+
+  <p class="text-base md:text-lg leading-relaxed text-base-content/72 text-pretty">
+    That dual audience shaped the concept from the start. The strongest version of EcoCam would not be the most feature-heavy one. It would be the one that made children want to look outward, notice more, and document what they found without getting trapped in a screen-first interaction model.
+  </p>
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Research"
+  title="Understanding the problem space"
+  intro="The early research combined market observation, interviews, comparative analysis, and low-fidelity testing to define where EcoCam could be genuinely different."
+>
+  <ResearchHighlights
+    methods={[
+      "Comparative product analysis",
+      "Retail observation in a Target toy aisle",
+      "Interviews with a parent, a camp counselor, and a child",
+      "Paper prototyping and usability testing",
+    ]}
+    findings={[
+      "Most toys in this space prioritized entertainment over outdoor learning.",
+      "Physical controls felt more age-appropriate than touch interaction.",
+      "Story and collectability increased engagement, but only when the experience stayed simple.",
+      "Trust, safety, and clarity mattered just as much as delight.",
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="User interviews"
+  title="What caregivers and children actually needed"
+  intro="Interviews made the stakes clearer: adults wanted the product to feel educational and non-device-like, while children wanted delight, collectability, and clear interactions."
+>
+  <QuoteBlock
+    compact={true}
+    quote="I’d be okay with a screen if it’s used in moderation and serves an educational purpose. I wouldn’t want it to feel like just another device that encourages more screen time."
+    attribution="Parent interview participant"
+    role="Mother of two children, ages 5 and 7"
+  />
+
+  <AudienceCards
+    people={[
+      {
+        label: "Parent",
+        age: "36 years old",
+        points: [
+          "Wanted educational value without adding more screen dependence.",
+          "Preferred a calmer, nature-inspired visual tone over a device-like aesthetic.",
+          "Favored buttons over touch interaction.",
+          "Wanted the toy to encourage kids to look at the world around them, not just the screen.",
+        ],
+      },
+      {
+        label: "Camp counselor",
+        age: "21 years old",
+        points: [
+          "Wanted something engaging enough to compete with screens.",
+          "Raised safety concerns around running, dropping, and lens protection.",
+          "Suggested stronger story and gamification to hold attention.",
+          "Recommended rubberized, more impact-tolerant materials.",
+        ],
+      },
+      {
+        label: "Child",
+        age: "7 years old",
+        points: [
+          "Loved photographing flowers, bugs, and animals.",
+          "Wanted fun facts about discoveries.",
+          "Preferred buttons over touchscreens.",
+          "Responded positively to bright, playful color choices.",
+        ],
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Personas"
+  title="Three user archetypes the design needed to satisfy"
+  intro="I replaced the original persona graphics with cleaner, synthesized personas built from the interviews and testing themes. These were more useful for the final case study because they show how research translated into design priorities."
+>
+  <PersonaProfiles
+    profiles={[
+      {
+        eyebrow: "Primary user",
+        title: "The curious explorer",
+        role: "Child ages 5–10",
+        summary: "Wants discovery to feel playful, immediate, and rewarding. Drawn to collecting, badges, and visual charm more than dense information.",
+        motivations: [
+          "Find interesting things outside and learn what they are.",
+          "Earn stickers, badges, and scrapbook entries.",
+          "Use something that feels like a special toy rather than schoolwork.",
+        ],
+        needs: [
+          "Big, obvious actions and tactile controls.",
+          "Friendly guidance and encouraging feedback.",
+          "A sense of progress without too much reading."
+        ],
+        implication: "EcoCam needs a camera-first flow, simple button logic, and a scrapbook system that makes discoveries feel collectible and personal."
+      },
+      {
+        eyebrow: "Decision-maker",
+        title: "The screen-wary caregiver",
+        role: "Parent or guardian",
+        summary: "Supports technology when it has a clear educational purpose, but quickly rejects anything that feels like passive screen time in disguise.",
+        motivations: [
+          "Encourage outdoor play and curiosity.",
+          "Feel confident that the toy is safe and worthwhile.",
+          "Offer children something more meaningful than another device.",
+        ],
+        needs: [
+          "A toy-like form with physical controls.",
+          "Clear educational value and easy-to-understand interactions.",
+          "Signals that the product is durable, moderated, and age-appropriate."
+        ],
+        implication: "The interface and industrial design both need to feel less like a tablet and more like a durable exploration tool."
+      },
+      {
+        eyebrow: "Contextual stakeholder",
+        title: "The outdoor guide",
+        role: "Camp counselor or educator",
+        summary: "Evaluates the product through group use, safety, and whether it is compelling enough to pull children into shared outdoor activity.",
+        motivations: [
+          "Keep children engaged in the environment around them.",
+          "Use activities that can hold attention in a group setting.",
+          "Trust that the product can survive active, messy use."
+        ],
+        needs: [
+          "Story and gamification strong enough to compete with screens.",
+          "Rugged materials and safer handling.",
+          "Simple interactions that can be learned quickly in context."
+        ],
+        implication: "EcoCam needs durable affordances, clear progression, and enough narrative energy to feel exciting in real-world outdoor settings."
+      }
+    ]}
+  />
+
+</ProjectSection>
+
+
+<ProjectSection
+  eyebrow="Reference products"
+  title="What adjacent products suggested"
+  intro="These references helped define the interaction model, physical feel, and level of complexity EcoCam should aim for."
+>
+    <FeatureGallery
+    items={[
+      {
+        src: "/ecocam/store.png",
+        alt: "Target toy aisle observation",
+        caption: "Retail observation",
+        note: "Most toys in the target age range leaned toward entertainment, while educational toys skewed younger and very few encouraged outdoor discovery.",
+      },
+    ]}
+  />
+  <ComparisonCards
+    id="ecocam-reference-products"
+    items={[
+      {
+        title: "Protective iPad case with ergonomic grip",
+        image: "/ecocam/competetive_4.jpeg",
+        summary: "A child-oriented accessory focused on grip, comfort, and drop protection.",
+        takeaway: "EcoCam should feel ergonomic and durable, not fragile or slippery.",
+      },
+      {
+        title: "Nintendo DS / Switch",
+        image: "/ecocam/competetive_3.jpeg",
+        summary: "Portable devices with strong tactile inputs and familiar button-based navigation.",
+        takeaway: "Physical controls could make the toy feel intuitive while reinforcing non-touch interaction.",
+      },
+      {
+        title: "Kids toy camera",
+        image: "/ecocam/competetive_2.jpeg",
+        summary: "A photo-first product with simple capture behavior and easy-to-grip handles.",
+        takeaway: "Photography needed to stay at the center of the experience.",
+      },
+      {
+        title: "Pokedex",
+        image: "/ecocam/competetive_1.jpeg",
+        summary: "A playful model for identification, collecting, and review.",
+        takeaway: "Recognition could be framed as discovery instead of pure instruction.",
+      },
+      {
+        title: "Kids digital magnifying toy",
+        image: "/ecocam/competetive_6.jpeg",
+        summary: "A product built around close looking and curiosity.",
+        takeaway: "EcoCam should reward attention and noticing, not just capturing.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<EmphasisBlock eyebrow="Key insight" title="The strongest concept was the one that felt least like a smart device.">
+  EcoCam became more compelling whenever it behaved like a toy that happened to contain an interface, not a miniature phone for children. Tactile controls, collectible discoveries, and a scrapbook metaphor all made the concept feel more trustworthy, memorable, and appropriate for outdoor play.
+</EmphasisBlock>
+
+
+<ProjectSection
+  eyebrow="Designing for small hands"
+  title="The hardware constraints shaped the interface"
+  intro="The later design work made the physical affordances much more explicit, which strengthened the UX case significantly."
+>
+  <InsightCards
+    items={[
+      {
+        eyebrow: "Ergonomics",
+        title: "Grips and dimensions were part of the interaction model",
+        body: "The concept targeted a compact child-held form with rounded grips sized for smaller hand spans and a weight light enough to avoid fatigue during outdoor use.",
+      },
+      {
+        eyebrow: "Buttons",
+        title: "Large, spaced controls reduced complexity",
+        body: "The device was designed with fewer, larger, more widely spaced buttons that require minimal force. That made the interface physically approachable and visually clearer.",
+      },
+      {
+        eyebrow: "Display",
+        title: "A small screen changed what the UI could be",
+        body: "Because the display needed to stay compact and readable, the interface had to rely on strong hierarchy, simple iconography, and straightforward flows instead of dense information.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Design principles"
+  title="The ideas that guided the interface"
+  intro="Once the product direction was clearer, the design work was shaped by a handful of rules."
+>
+  <DecisionPrinciples
+    items={[
+      {
+        title: "Keep the camera central",
+        body: "Children should always feel like they are using a camera first and a menu system second.",
+      },
+      {
+        title: "Design for tactile confidence",
+        body: "Actions should be learnable through physical controls, strong labels, and button-friendly navigation.",
+      },
+      {
+        title: "Use gamification lightly",
+        body: "Badges, quests, and collecting should support curiosity without turning the product into an overbuilt game.",
+      },
+      {
+        title: "Make learning feel personal",
+        body: "The scrapbook metaphor turns captured discoveries into a collection rather than a disposable feed.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Iteration"
+  title="How the design evolved"
+  intro="EcoCam was tested and revised across multiple rounds, moving from paper prototyping to wireframes to a more polished high-fidelity concept."
+>
+  <BeforeAfter
+    before={{
+      src: "/ecocam/paper_prototype.png",
+      alt: "Paper prototype",
+      caption: "A phone-in-cardboard prototype used to test core tasks like taking a photo, bookmarking, navigating menus, and returning to the camera.",
+    }}
+    after={{
+      src: "/ecocam/figma1.png",
+      alt: "High-fidelity prototype",
+      caption: "A more complete prototype with clearer onboarding, scrapbook pages, badges, quests, and a more convincing toy-like visual language.",
+    }}
+  />
+
+  <FeatureGallery
+    items={[
+      {
+        src: "/ecocam/flow.png",
+        alt: "Flow diagram",
+        caption: "Flow diagram",
+      },
+      {
+        src: "/ecocam/storyboard.png",
+        alt: "Storyboard",
+        caption: "Storyboard",
+      },
+    ]}
+  />
+
+  <InsightCards
+    items={[
+      {
+        eyebrow: "Paper prototype",
+        title: "The core task flow already worked",
+        body: "Early testing showed that users could complete the main actions, but the cardboard holder obscured part of the screen and returning to the home screen after taking a photo needed to be clearer.",
+      },
+      {
+        eyebrow: "High-fidelity testing",
+        title: "Aesthetics amplified usability",
+        body: "Once branding, color, character design, and transitions became more cohesive, feedback became more enthusiastic and the overall experience felt much more polished and trustworthy.",
+      },
+      {
+        eyebrow: "Persistent friction",
+        title: "Navigation cues still mattered",
+        body: "Across later rounds, the main issues clustered around camera access after onboarding, back-button clarity, badge interaction, and the mismatch between Figma testing and the non-touch physical concept.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<EmphasisBlock eyebrow="Why the last round mattered" title="The final prototype didn’t just look better. It tested better.">
+  In the final round, onboarding went smoothly, users were able to navigate key menus with ease, and the feedback became noticeably more positive. Adults responded strongly to the fact that the product could pull children away from phones, while children responded to the scrapbook metaphor, tactile buttons, and playful visual system.
+</EmphasisBlock>
+
+<ProjectSection
+  eyebrow="Visual direction"
+  title="A polished but outdoorsy interface language"
+  intro="The visual design explored how to make EcoCam feel warm, exploratory, and playful without becoming visually noisy or too device-like."
+>
+  <p class="text-base md:text-lg leading-relaxed text-base-content/72 text-pretty">
+    The final visual direction used earthy greens, blues, oranges, and yellows to feel outdoorsy without becoming muddy or hard to read. Scrapbook-like textures, hand-drawn graphic cues, and playful transitions made the toy feel adventurous and child-friendly, while the final prototype tightened icon alignment, type consistency, and screen-to-screen flow.
+  </p>
+
+  <FeatureGallery
+    items={[
+      {
+        src: "/ecocam/visualidea2.png",
+        alt: "Visual ideation 1",
+        caption: "Visual ideation",
+      },
+      {
+        src: "/ecocam/visualidea1.png",
+        alt: "Visual ideation 2",
+        caption: "Visual ideation",
+      },
+      {
+        src: "/ecocam/figma_wireframe.png",
+        alt: "Wireframe prototype",
+        caption: "Wireframe to high-fidelity transition",
+      }
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Final design"
+  title="What the final experience looks like"
+  intro="The final concept brought the camera interaction, scrapbook metaphor, and guidance system into a much more cohesive whole."
+>
+  <MediaCarousel
+    id="ecocam-final"
+    title="Final screens"
+    items={[
+      { src: "/ecocam/ecocam1.png", alt: "EcoCam interface overview" },
+      { src: "/ecocam/finaldesign1.png", alt: "Final screen 1" },
+      { src: "/ecocam/finaldesign2.png", alt: "Final screen 2" },
+      { src: "/ecocam/finaldesign3.png", alt: "Final screen 3" },
+      { src: "/ecocam/finaldesign4.png", alt: "Final screen 4" },
+      { src: "/ecocam/finaldesign5.png", alt: "Final screen 5" },
+      { src: "/ecocam/finaldesign6.png", alt: "Final screen 6" }
+    ]}
+  />
+
+  <PrototypeLinkCard
+    title="View the interactive prototype"
+    href={frontmatter.links.figma}
+    note="Explore the full flow including onboarding, scrapbook, badges, quests, settings, and camera interactions."
+  />
+</ProjectSection>
+
+<ResultsBlock
+  items={[
+    {
+      value: "9 participants",
+      label: "Tested across three rounds",
+      note: "The concept was evaluated through paper, visual, and final-product testing with children, parents, and older proxy users.",
+    },
+    {
+      value: "Onboarding + menus",
+      label: "Became noticeably smoother in the final round",
+      note: "Later tests showed users could move through onboarding and key menus with ease, reflecting clearer cues and a more polished experience.",
+    },
+    {
+      value: "Tactile interaction",
+      label: "Became a differentiator, not a limitation",
+      note: "Adults and children both responded positively to the non-touch interaction model once the toy framing and visual language were more developed.",
+    }
+  ]}
+/>
+
+<ProjectSection
+  eyebrow="Product readiness"
+  title="What would make the concept feel more complete"
+  intro="The final documentation also pushed EcoCam beyond interface styling and into early product thinking."
+>
+  <InsightCards
+    items={[
+      {
+        eyebrow: "Storage and power",
+        title: "The concept began to account for real use over time",
+        body: "Future-facing device specs included internal storage, all-day battery life, auto shutoff, and clearer battery-status communication for parents.",
+      },
+      {
+        eyebrow: "Badge and scrapbook depth",
+        title: "Collecting could become a stronger retention mechanic",
+        body: "Later feedback suggested opportunities like auto-highlighting new badges, showing related photos, and expanding scrapbook organization.",
+      },
+      {
+        eyebrow: "Next features",
+        title: "There is room to grow without changing the core idea",
+        body: "Future directions like friends, profile customization, parental controls, and safety warnings can extend the experience while keeping the same promise of discovery.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ReflectionBlock
+  learnings={[
+    "Designing for children means designing for multiple audiences at once, especially the child using the product and the adult deciding whether to trust it.",
+    "The interface became stronger when it was shaped by the physical device rather than treated like a generic touchscreen flow.",
+    "Aesthetics were not superficial here; the playful, cohesive visual language materially changed how participants perceived trust, clarity, and delight.",
+  ]}
+  nextSteps={[
+    "Refine camera access and back-navigation behavior even further.",
+    "Prototype the physical device more realistically so button placement and tactile understanding can be tested together with the UI.",
+    "Deepen scrapbook and badge interactions to make the system feel more rewarding over longer-term use.",
+  ]}
+/>

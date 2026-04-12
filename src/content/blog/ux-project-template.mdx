@@ -1,0 +1,280 @@
+---
+title: "Project Title"
+url: "project-slug"
+subtitle: "UX/UI Design · Short descriptor"
+summary: "One sentence describing the product, the audience, and the main design goal."
+
+date: 2026-04-10
+
+type: "ux-ui"
+tags: ["UX Research", "Interaction Design", "Product Strategy"]
+
+roles: ["UX Designer", "UX Researcher"]
+team: ["Cross-functional team of 4"]
+tools: ["Figma", "Miro", "Maze"]
+
+duration: "10 weeks"
+
+cardImage: "/project/card-cover.png"
+heroImage: "/project/hero.png"
+heroTint: "rgb(188, 213, 163)"
+
+featured: false
+draft: true
+
+links:
+  figma: "https://www.figma.com/"
+---
+
+import ProjectStats from "../../components/project/ProjectStats.astro";
+import EmphasisBlock from "../../components/project/EmphasisBlock.astro";
+import ProjectSection from "../../components/project/ProjectSection.astro";
+import ResearchHighlights from "../../components/project/ResearchHighlights.astro";
+import InsightCards from "../../components/project/InsightCards.astro";
+import AudienceCards from "../../components/project/AudienceCards.astro";
+import ComparisonCards from "../../components/project/ComparisonCards.astro";
+import DecisionPrinciples from "../../components/project/DecisionPrinciples.astro";
+import MediaCarousel from "../../components/project/MediaCarousel.astro";
+import BeforeAfter from "../../components/project/BeforeAfter.astro";
+import FeatureGallery from "../../components/project/FeatureGallery.astro";
+import PrototypeLinkCard from "../../components/project/PrototypeLinkCard.astro";
+import ResultsBlock from "../../components/project/ResultsBlock.astro";
+import QuoteBlock from "../../components/project/QuoteBlock.astro";
+import ReflectionBlock from "../../components/project/ReflectionBlock.astro";
+
+<ProjectStats
+  items={[
+    { label: "Users", value: "Primary audience", desc: "plus any secondary audience" },
+    { label: "Focus", value: "Main product goal", desc: "the core thing you improved" },
+    { label: "Output", value: "What you made", desc: "research, prototype, redesign, system" },
+  ]}
+/>
+
+<EmphasisBlock eyebrow="The challenge" title="Describe the main UX problem in one clear sentence.">
+  Use this section to explain why the problem mattered. Keep it strategic and concise. This is the first big moment of the page, so it should quickly communicate the stakes and direction of the work.
+</EmphasisBlock>
+
+<ProjectSection
+  eyebrow="Context"
+  title="What the product needed to do"
+  intro="Give a short overview of the product, the audience, and the design constraints."
+>
+  <p>
+    Add one or two paragraphs here with plain narrative text. This is where you explain the product context, your role, and any important boundaries the project had.
+  </p>
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Research"
+  title="Understanding the problem space"
+  intro="Summarize the methods you used and what they helped you uncover."
+>
+  <ResearchHighlights
+    methods={[
+      "Stakeholder interviews",
+      "Competitive audit",
+      "User interviews",
+      "Usability testing",
+    ]}
+    findings={[
+      "Users struggled to understand where to start",
+      "Important actions were buried or inconsistently labeled",
+      "The experience did not build trust early enough",
+      "Visual hierarchy made dense information harder to scan",
+    ]}
+  />
+
+  <AudienceCards
+    people={[
+      {
+        label: "Primary users",
+        age: "Optional qualifier",
+        points: [
+          "A need or behavior worth calling out",
+          "Another key expectation",
+          "A pain point that influenced the design",
+        ],
+      },
+      {
+        label: "Secondary users",
+        age: "Optional qualifier",
+        points: [
+          "An adjacent stakeholder need",
+          "Another concern or motivation",
+          "A constraint they introduced",
+        ],
+      },
+    ]}
+  />
+
+  <ComparisonCards
+    items={[
+      {
+        title: "Reference product or competitor",
+        image: "/project/reference-1.png",
+        summary: "What this example does or represents.",
+        takeaway: "What you borrowed, avoided, or learned from it.",
+      },
+      {
+        title: "Another reference point",
+        image: "/project/reference-2.png",
+        summary: "What this example helped you evaluate.",
+        takeaway: "How it informed your decisions.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<EmphasisBlock eyebrow="Key insight" title="State the most important research takeaway.">
+  This should be the bridge between research and design. Use it to explain what shifted in your thinking and why the next design decisions took the shape they did.
+</EmphasisBlock>
+
+<ProjectSection
+  eyebrow="Design principles"
+  title="The ideas that guided the redesign"
+  intro="Translate the research into a few concise principles or design rules."
+>
+  <DecisionPrinciples
+    items={[
+      {
+        title: "Reduce ambiguity",
+        body: "Clarify labels, calls to action, and hierarchy so users know where to begin.",
+      },
+      {
+        title: "Make progress visible",
+        body: "Help users understand where they are and what happens next.",
+      },
+      {
+        title: "Prioritize the most valuable information",
+        body: "Surface the content and actions users care about first.",
+      },
+      {
+        title: "Keep the interaction model consistent",
+        body: "Reuse familiar patterns so the experience becomes easier to learn.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Iteration"
+  title="How the design evolved"
+  intro="Show early concepts, tradeoffs, and what changed between iterations."
+>
+  <BeforeAfter
+    before={{
+      src: "/project/before.png",
+      alt: "Before redesign",
+      caption: "Explain what made the earlier experience hard to use.",
+    }}
+    after={{
+      src: "/project/after.png",
+      alt: "After redesign",
+      caption: "Explain what improved and why.",
+    }}
+  />
+
+  <FeatureGallery
+    items={[
+      {
+        src: "/project/wireframe-1.png",
+        alt: "Wireframe 1",
+        caption: "Use 1, 2, or 4-up layouts here.",
+      },
+      {
+        src: "/project/wireframe-2.png",
+        alt: "Wireframe 2",
+        caption: "Avoid orphaned 3-up grids unless you use the built-in 3-item staggered pattern.",
+      },
+    ]}
+  />
+
+  <InsightCards
+    items={[
+      {
+        eyebrow: "Iteration 1",
+        title: "What changed after early feedback",
+        body: "Describe one meaningful revision and the feedback that led to it.",
+      },
+      {
+        eyebrow: "Iteration 2",
+        title: "What became more focused",
+        body: "Describe another key refinement or simplification.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Visual direction"
+  title="Mood, tone, and UI system"
+  intro="Use this section to show visual exploration, component decisions, or brand alignment."
+>
+  <MediaCarousel
+    id="template-moodboards"
+    title="Moodboards or concept directions"
+    items={[
+      { src: "/project/mood-1.png", alt: "Moodboard 1" },
+      { src: "/project/mood-2.png", alt: "Moodboard 2" },
+      { src: "/project/mood-3.png", alt: "Moodboard 3" },
+      { src: "/project/mood-4.png", alt: "Moodboard 4" },
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Final design"
+  title="What the final experience looks like"
+  intro="This is where the project should start to feel more polished and visual."
+>
+  <MediaCarousel
+    id="template-final"
+    title="Final screens"
+    items={[
+      { src: "/project/final-1.png", alt: "Final screen 1" },
+      { src: "/project/final-2.png", alt: "Final screen 2" },
+      { src: "/project/final-3.png", alt: "Final screen 3" },
+      { src: "/project/final-4.png", alt: "Final screen 4" },
+    ]}
+  />
+
+  <PrototypeLinkCard
+    title="View the interactive prototype"
+    href={frontmatter.links.figma}
+    note="Link to your Figma prototype, live demo, or external walkthrough."
+  />
+</ProjectSection>
+
+<ResultsBlock
+  items={[
+    {
+      value: "+X%",
+      label: "A measurable improvement",
+      note: "Use a real business, usability, or engagement result when you have one.",
+    },
+    {
+      value: "X min",
+      label: "A reduced task time or simplification",
+      note: "Qualitative outcomes also work if you do not have hard metrics.",
+    },
+  ]}
+/>
+
+<QuoteBlock
+  quote="This project finally made the product feel understandable and coherent."
+  attribution="Stakeholder or collaborator"
+  role="Optional title"
+/>
+
+<ReflectionBlock
+  learnings={[
+    "One thing the project taught you about users or systems",
+    "A design lesson you would carry into future work",
+    "A collaboration or process takeaway",
+  ]}
+  nextSteps={[
+    "What you would test next",
+    "What you would expand if the project continued",
+    "What still feels unresolved or worth exploring",
+  ]}
+/>

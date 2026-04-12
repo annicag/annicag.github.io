@@ -1,0 +1,26 @@
+---
+const { learnings = [], nextSteps = [] } = Astro.props;
+---
+
+<section class="not-prose mt-28 md:mt-36 rounded-[2rem] border border-base-300/60 bg-base-100 shadow-sm p-6 md:p-8">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10">
+    <div>
+      <p class="text-xs uppercase tracking-[0.18em] text-base-content/50 font-semibold">Reflection</p>
+      <h3 class="mt-2 text-2xl md:text-3xl font-semibold tracking-tight leading-tight text-base-content">What I learned</h3>
+      <ul class="mt-6 space-y-3 text-base md:text-lg leading-relaxed text-base-content/72">
+        {learnings.map((item) => (
+          <li class="flex gap-3"><span class="mt-[0.5em] h-2 w-2 rounded-full bg-accent/70 shrink-0"></span><span class="text-pretty">{item}</span></li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <p class="text-xs uppercase tracking-[0.18em] text-base-content/50 font-semibold">Next steps</p>
+      <h3 class="mt-2 text-2xl md:text-3xl font-semibold tracking-tight leading-tight text-base-content">What I would refine next</h3>
+      <ul class="mt-6 space-y-3 text-base md:text-lg leading-relaxed text-base-content/72">
+        {nextSteps.map((item) => (
+          <li class="flex gap-3"><span class="mt-[0.5em] h-2 w-2 rounded-full bg-base-content/30 shrink-0"></span><span class="text-pretty">{item}</span></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

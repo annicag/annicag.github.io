@@ -1,0 +1,57 @@
+---
+const { items = [] } = Astro.props;
+const count = items.length;
+const mediaHeight = 'h-64 md:h-72';
+---
+
+<section class="not-prose">
+  {count === 1 && (
+    <figure class="overflow-hidden rounded-[1.8rem] border border-base-300/60 bg-base-100 shadow-sm h-full flex flex-col">
+      <div class={`w-full ${mediaHeight} bg-base-200/50 flex items-center justify-center`}>
+        <img src={items[0].src} alt={items[0].alt ?? ''} class="h-full w-full object-contain" loading="lazy" />
+      </div>
+      {(items[0].caption || items[0].note) && (
+        <figcaption class="p-4 md:p-5">
+          {items[0].caption && <p class="font-medium text-base-content">{items[0].caption}</p>}
+          {items[0].note && <p class="mt-1 text-sm text-base-content/65 leading-relaxed text-pretty">{items[0].note}</p>}
+        </figcaption>
+      )}
+    </figure>
+  )}
+
+  {[2,3,4].includes(count) && (
+    <div class={`grid gap-5 md:auto-rows-fr ${count === 2 ? 'grid-cols-1 md:grid-cols-2' : count === 3 ? 'grid-cols-1 md:grid-cols-3' : 'grid-cols-1 md:grid-cols-2'}`}>
+      {items.map((item) => (
+        <figure class="overflow-hidden rounded-[1.6rem] border border-base-300/60 bg-base-100 shadow-sm h-full flex flex-col">
+          <div class={`w-full ${mediaHeight} bg-base-200/50 flex items-center justify-center`}>
+            <img src={item.src} alt={item.alt ?? ''} class="h-full w-full object-contain" loading="lazy" />
+          </div>
+          {(item.caption || item.note) && (
+            <figcaption class="p-4 md:p-5">
+              {item.caption && <p class="font-medium text-base-content">{item.caption}</p>}
+              {item.note && <p class="mt-1 text-sm text-base-content/65 leading-relaxed text-pretty">{item.note}</p>}
+            </figcaption>
+          )}
+        </figure>
+      ))}
+    </div>
+  )}
+
+  {count > 4 && (
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 md:auto-rows-fr">
+      {items.map((item) => (
+        <figure class="overflow-hidden rounded-[1.6rem] border border-base-300/60 bg-base-100 shadow-sm h-full flex flex-col">
+          <div class={`w-full ${mediaHeight} bg-base-200/50 flex items-center justify-center`}>
+            <img src={item.src} alt={item.alt ?? ''} class="h-full w-full object-contain" loading="lazy" />
+          </div>
+          {(item.caption || item.note) && (
+            <figcaption class="p-4 md:p-5">
+              {item.caption && <p class="font-medium text-base-content">{item.caption}</p>}
+              {item.note && <p class="mt-1 text-sm text-base-content/65 leading-relaxed text-pretty">{item.note}</p>}
+            </figcaption>
+          )}
+        </figure>
+      ))}
+    </div>
+  )}
+</section>

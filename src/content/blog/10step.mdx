@@ -1,0 +1,473 @@
+---
+title: "My 10th Step"
+url: "10step"
+subtitle: "UX/Product Design · Recovery support app"
+summary: "Redesigned key social surfaces in a recovery-support app to make accountability, community, and encouragement feel more visible, motivating, and easier to use."
+
+date: 2025-03-12
+
+type: "ux-ui"
+tags: ["UI/UX", "Product Design", "User Research"]
+
+roles: ["UI/UX Designer", "Product Designer", "UX Researcher"]
+team: ["Tufts ENP undergraduates", "Pitch15 client"]
+tools: ["Figma", "Surveys", "Usability Testing"]
+
+duration: "5 months"
+
+cardImage: "/10step/banner.png"
+heroImage: "/10step/wide_banner.png"
+heroTint: "rgb(143, 152, 204)"
+
+featured: true
+draft: false
+---
+
+import {
+  ProblemSolution,
+  ProjectTimeline,
+  EmphasisBlock,
+  ProjectSection,
+  ResearchHighlights,
+  InsightCards,
+  AudienceCards,
+  PersonaProfiles,
+  DecisionPrinciples,
+  MediaCarousel,
+  BeforeAfter,
+  FeatureGallery,
+  ResultsBlock,
+  ReflectionBlock,
+} from "../../components/project";
+
+<ProblemSolution
+  problemTitle="Recovery support felt too static and not social enough."
+  problemBody="The existing My 10th Step experience supported reflection and accountability, but several high-value surfaces felt underused, visually dense, or disconnected from the kinds of encouragement people actually wanted from peers. The app needed to feel more human, more motivating, and easier to navigate without compromising trust."
+  solutionTitle="A more social, supportive, and discoverable recovery experience."
+  solutionBody="I helped redesign the app’s messaging, squads, and profile/stat surfaces so users could share inventories, discover community spaces, and celebrate progress more naturally. The result was a more cohesive social layer built around accountability, encouragement, and lower-friction interaction."
+/>
+
+<div class="mt-12 md:mt-16">
+  <FeatureGallery
+    items={[
+      {
+        src: "/10step/feature1_demo.gif",
+        alt: "My 10th Step feature demo",
+        caption: "Selected final interactions",
+        note: "A look at the redesigned sharing flow inside chat, built to make social support feel more lightweight and immediate."
+      }
+    ]}
+  />
+</div>
+
+<ProjectTimeline
+  items={[
+    {
+      step: "01",
+      eyebrow: "Discovery",
+      title: "Surveying the recovery experience",
+      body: "We gathered survey feedback from people in and around AA communities to understand what current recovery tools were missing, where support systems broke down, and which social features felt genuinely useful.",
+    },
+    {
+      step: "02",
+      eyebrow: "Framing",
+      title: "Identifying underused product surfaces",
+      body: "The work narrowed around three areas with strong upside: messaging, squad discovery, and the stats page. Each had potential to become a more meaningful support touchpoint.",
+    },
+    {
+      step: "03",
+      eyebrow: "Iteration",
+      title: "Prototyping three feature tracks",
+      body: "I translated research and client feedback into wireframes and high-fidelity concepts for inventory sharing, discoverable squads, and a more human-centered profile experience.",
+    },
+    {
+      step: "04",
+      eyebrow: "Validation",
+      title: "Usability testing and refinement",
+      body: "Across testing rounds, feedback helped clarify labeling, visual hierarchy, feedback states, and the balance between familiar patterns and recovery-specific needs.",
+    },
+  ]}
+/>
+
+<EmphasisBlock eyebrow="The challenge" title="How might a recovery app strengthen community without feeling overwhelming, clinical, or generic?">
+  Recovery support is deeply personal. Designing for it meant balancing social connection, emotional safety, anonymity, and clarity. The strongest features were not the ones that added the most novelty. They were the ones that helped users feel encouraged, understood, and supported with the least friction.
+</EmphasisBlock>
+
+<ProjectSection
+  eyebrow="Context"
+  title="What the product needed to do"
+  intro="My 10th Step is rooted in reflection, accountability, and peer support. This phase of the project focused on making those values more visible in the product itself."
+>
+  <p class="text-base md:text-lg leading-relaxed text-base-content/72 text-pretty">
+    The project built on prior work, but our team’s contribution centered on making the app’s social layer more useful and more engaging. That meant improving how users interacted with one another in squads, how they shared reflections, and how progress was represented in a way that felt motivating rather than cold or overly metric-driven.
+  </p>
+
+  <p class="text-base md:text-lg leading-relaxed text-base-content/72 text-pretty">
+    Because the app serves people in recovery, design decisions had to support trust and reduce friction. Small choices around terminology, visibility, and feedback mattered more here than they might in a lighter-weight consumer app because confusion can easily become disengagement.
+  </p>
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Research"
+  title="Understanding user needs in a sensitive space"
+  intro="To learn what people actually wanted from a recovery app, we used a survey-based research approach that respected anonymity while still helping us identify patterns across recovery stages and support preferences."
+>
+  <ResearchHighlights
+    methods={[
+      "Anonymous survey distribution through AA-related channels",
+      "Qualitative and quantitative synthesis",
+      "Feature concept reviews with the client",
+      "Usability testing on key prototype flows",
+    ]}
+    findings={[
+      "Users wanted stronger community support, but not in a way that felt performative or intrusive.",
+      "Early-stage users often prioritized emotional support and connection over hard metrics.",
+      "Longer-term users valued structure and accountability, but not a dashboard-heavy experience.",
+      "Existing recovery apps were often seen as generic, visually dated, or not tailored enough to AA-specific needs.",
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Users"
+  title="Different recovery stages shaped different product needs"
+  intro="The research showed that one-size-fits-all support would be too blunt. People wanted different kinds of help depending on where they were in recovery and how they related to existing support systems."
+>
+  <AudienceCards
+    people={[
+      {
+        label: "Early-stage users",
+        age: "Varied",
+        points: [
+          "Needed encouragement, reassurance, and a stronger sense of community.",
+          "Responded to emotionally supportive features more than raw tracking.",
+          "Valued inclusive language and experiences that did not feel judgmental."
+        ],
+      },
+      {
+        label: "Experienced members",
+        age: "Varied",
+        points: [
+          "Wanted tools that support long-term consistency without becoming noisy.",
+          "Preferred structure and accountability over novelty for novelty’s sake.",
+          "Benefited from lightweight ways to stay connected to peers."
+        ],
+      },
+      {
+        label: "Users with relapse history",
+        age: "Varied",
+        points: [
+          "Needed reflection tools that felt non-judgmental and supportive.",
+          "Wanted more guidance and clearer structure around check-ins and steps.",
+          "Were especially sensitive to experiences that felt stigmatizing or impersonal."
+        ],
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Personas"
+  title="Three archetypes that anchored the design direction"
+  intro="The case study originally included several personas. I reframed them here in a tighter format so the connection between research and design decisions is clearer."
+>
+  <PersonaProfiles
+    profiles={[
+      {
+        eyebrow: "Primary social need",
+        title: "The isolated newcomer",
+        role: "Early in recovery",
+        summary: "Needs emotional support, belonging, and clear encouragement more than dense tracking or highly technical recovery tools.",
+        motivations: [
+          "Feel less alone in recovery.",
+          "Get small signals of support between meetings.",
+          "Build habits without shame or overwhelm."
+        ],
+        needs: [
+          "Warm, accessible social touchpoints.",
+          "Low-friction ways to engage with peers.",
+          "Language and visuals that feel supportive, not clinical."
+        ],
+        implication: "Features should make encouragement visible and easy to act on, especially inside familiar patterns like messaging and profiles."
+      },
+      {
+        eyebrow: "Sustained accountability",
+        title: "The long-term member",
+        role: "10+ years in AA",
+        summary: "Values structure and consistency, but can disengage from interfaces that feel cluttered or generic.",
+        motivations: [
+          "Maintain progress over time.",
+          "Stay connected to peers in a lightweight way.",
+          "Use tools that respect existing routines rather than replacing them."
+        ],
+        needs: [
+          "Clear organization.",
+          "Meaningful shortcuts to high-value actions.",
+          "A support tool that stays useful over the long term."
+        ],
+        implication: "The app should surface high-value actions quickly and reduce unnecessary visual or navigational friction."
+      },
+      {
+        eyebrow: "Inclusive support",
+        title: "The user seeking affirming recovery spaces",
+        role: "Needs identity-safe community",
+        summary: "Looks for support experiences that feel less stigmatizing, more welcoming, and better matched to their identity and stage of recovery.",
+        motivations: [
+          "Find community that feels relevant and safe.",
+          "Receive support without being flattened into generic wellness language.",
+          "Build resilience through reflection and connection."
+        ],
+        needs: [
+          "Discoverable communities.",
+          "Personalization and social context.",
+          "A product tone that feels human and inclusive."
+        ],
+        implication: "Discovery, personalization, and social context should make it easier to find meaningful support rather than leaving users in static or closed-off flows."
+      }
+    ]}
+  />
+</ProjectSection>
+
+<EmphasisBlock eyebrow="Core insight" title="Support features work best when they feel lightweight, familiar, and embedded in existing behavior.">
+  The project became stronger whenever support actions were integrated into already familiar interaction patterns. Sharing an inventory from chat, finding a new squad from the squads tab, or celebrating progress from a profile page all felt more natural than introducing entirely new recovery mechanics.
+</EmphasisBlock>
+
+<ProjectSection
+  eyebrow="Design principles"
+  title="Rules that guided the redesign"
+  intro="Across all three feature tracks, a few principles consistently shaped the decisions."
+>
+  <DecisionPrinciples
+    items={[
+      {
+        title: "Reduce friction around support",
+        body: "Encouragement should be fast to give and easy to receive, especially in moments when users may already feel emotionally taxed.",
+      },
+      {
+        title: "Stay within familiar patterns",
+        body: "Messaging, profiles, and tabbed browsing gave us recognizable structures that could carry recovery-specific actions without feeling alien.",
+      },
+      {
+        title: "Make community more visible",
+        body: "Helpful support networks should not feel buried. Social pathways needed to be more discoverable and more motivating.",
+      },
+      {
+        title: "Design with emotional sensitivity",
+        body: "Because this is a high-stakes context, clarity, inclusivity, and non-judgmental framing mattered as much as visual polish.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Feature 1"
+  title="Messaging redesign: sharing inventories inside squads"
+  intro="The first feature track focused on making the squad chat feel more expressive, more useful, and better aligned with the kinds of support users actually wanted to exchange."
+>
+  <BeforeAfter
+    before={{
+      src: "/10step/wireframe1.png",
+      alt: "Messaging wireframe",
+      caption: "Early wireframes explored how new commands and inventory sharing could fit into the existing chat mental model without overwhelming the conversation view.",
+    }}
+    after={{
+      src: "/10step/figma1.png",
+      alt: "Messaging redesign",
+      caption: "The later prototype used a cleaner layout and a more structured sharing flow so users could post inventories, streaks, and achievements directly in chat.",
+    }}
+  />
+
+  <InsightCards
+    items={[
+      {
+        eyebrow: "Problem",
+        title: "Chat had too few meaningful support actions",
+        body: "The existing experience emphasized limited command options and did not make inventories or progress-sharing easy to bring into conversation.",
+      },
+      {
+        eyebrow: "Design response",
+        title: "A familiar “+” menu became the social entry point",
+        body: "The redesign expanded the instant-command model so users could share inventories, streaks, achievements, and other support signals without leaving the chat context.",
+      },
+      {
+        eyebrow: "Why it mattered",
+        title: "Reflection became more social and less isolated",
+        body: "Embedding inventory sharing inside conversation made reflective content feel lighter-weight and more connected to real peer support.",
+      },
+    ]}
+  />
+
+  <FeatureGallery
+    items={[
+      {
+        src: "/10step/figma2.png",
+        alt: "Inventory search and filters",
+        caption: "Progressive retrieval tools",
+        note: "Search, filters, and date browsing helped long-term users locate specific inventories without forcing everyone into a complex default flow."
+      },
+      {
+        src: "/10step/figma3.png",
+        alt: "Inventory selection prototype",
+        caption: "Sharing flow detail",
+        note: "The final structure prioritized recent inventories first, then offered richer tools only when needed."
+      }
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Feature 2"
+  title="Discoverable squads: turning an underused tab into a community hub"
+  intro="The second feature track addressed a different problem: users had too few pathways to discover new groups and shared resources."
+>
+  <BeforeAfter
+    before={{
+      src: "/10step/feature2_wireframe.png",
+      alt: "Early squads discovery concept",
+      caption: "Early concepts tested how public squads and shared resources might fit into unused space within the existing squads tab.",
+    }}
+    after={{
+      src: "/10step/feature2_demo.gif",
+      alt: "Final squads discovery demo",
+      caption: "The updated direction separated “My Squads” from “Discover,” making browsing feel more intentional and reducing clutter.",
+    }}
+  />
+
+  <InsightCards
+    items={[
+      {
+        eyebrow: "Problem",
+        title: "Community discovery was limited",
+        body: "The original tab centered private groups and left little room for users to browse public communities or shared inventories relevant to their needs.",
+      },
+      {
+        eyebrow: "Design response",
+        title: "A dedicated Discover layer clarified the mental model",
+        body: "Separating existing groups from discovery behaviors made it easier for users to distinguish between trusted ongoing communities and new spaces to explore.",
+      },
+      {
+        eyebrow: "Opportunity",
+        title: "Support became broader, not just deeper",
+        body: "Public squads and community inventories created a path for users to find people, topics, and resources beyond their immediate private circle.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Feature 3"
+  title="Profile and stats: from dashboard to human-centered motivation"
+  intro="The third feature track rethought the app’s stat-heavy page as a more personal and socially meaningful profile surface."
+>
+  <BeforeAfter
+    before={{
+      src: "/10step/feature3_oldui.png",
+      alt: "Original stats tab",
+      caption: "The original stats experience felt dense and number-forward, with social actions hidden behind extra taps and little room for personality or celebration.",
+    }}
+    after={{
+      src: "/10step/feature3_frames.png",
+      alt: "Profile redesign",
+      caption: "The redesigned direction emphasized badges, avatars, friend actions, and encouragement so the page felt more like a person and less like a dashboard.",
+    }}
+  />
+
+  <InsightCards
+    items={[
+      {
+        eyebrow: "Problem",
+        title: "Progress was visible, but not especially motivating",
+        body: "The original page foregrounded numbers more than identity, support, or celebration, which made it feel functional but emotionally flat.",
+      },
+      {
+        eyebrow: "Design response",
+        title: "Profile patterns made support more immediate",
+        body: "By surfacing actions like nudging, messaging, and celebrating, the redesign made social encouragement more central to the page’s purpose.",
+      },
+      {
+        eyebrow: "Status",
+        title: "This direction was less validated than the other two",
+        body: "Unlike Features 1 and 2, the profile concept remained at the high-fidelity mockup stage and would benefit from formal usability testing in a future round.",
+      },
+    ]}
+  />
+
+  <FeatureGallery
+    items={[
+      {
+        src: "/10step/feature3_wireframe.png",
+        alt: "Profile ideation",
+        caption: "Profile ideation",
+      }
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Validation"
+  title="What testing showed"
+  intro="The usability work confirmed that the redesigned flows were broadly learnable, while also surfacing important details that still needed refinement."
+>
+  <ResultsBlock
+    items={[
+      {
+        value: "8 participants",
+        label: "Tested on Features 1 and 2",
+        note: "Both feature tracks were evaluated in usability sessions that focused on discoverability, task completion, and overall confidence using the redesigned flows.",
+      },
+      {
+        value: "100% success",
+        label: "On core tested tasks",
+        note: "Participants were able to complete the primary tasks in both feature areas, suggesting that the overall structures felt understandable and workable.",
+      },
+      {
+        value: "Small UI details",
+        label: "Still shaped confidence noticeably",
+        note: "Issues like low-visibility icons, unclear terminology, and missing confirmation feedback repeatedly affected how polished and trustworthy the experience felt.",
+      }
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="What changed"
+  title="The most important refinements"
+  intro="Even when the larger flows worked, the testing highlighted several smaller interaction details that mattered a lot in practice."
+>
+  <InsightCards
+    items={[
+      {
+        eyebrow: "Visibility",
+        title: "Key icons needed stronger emphasis",
+        body: "Controls like the plus button, filters, and secondary actions were easy to miss in earlier versions, so contrast and visual priority became more important.",
+      },
+      {
+        eyebrow: "Language",
+        title: "Recovery-specific terms needed clearer framing",
+        body: "Labels such as “Inventories” and “Streaks” were meaningful to some users but less obvious to others, which suggested a need for contextual support or lighter explanatory cues.",
+      },
+      {
+        eyebrow: "Feedback",
+        title: "Actions needed more response from the interface",
+        body: "Users wanted clearer confirmation after joining a squad or sending a command, reinforcing the importance of system feedback in emotionally sensitive flows.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<EmphasisBlock eyebrow="Why this mattered" title="The redesign made support feel more present in the product, not just promised by it.">
+  The most meaningful shift was not purely visual. It was structural. Messaging became a place to share more than text, squads became a place to discover community, and progress became something more personal and social. Those changes moved the app closer to the emotional reality of recovery support.
+</EmphasisBlock>
+
+<ReflectionBlock
+  learnings={[
+    "In sensitive spaces, trust is shaped as much by clarity and tone as by feature depth.",
+    "Social features are most effective when they are embedded in familiar patterns rather than introduced as entirely new systems.",
+    "Research findings about stigma, identity, and emotional safety should directly influence visual hierarchy, terminology, and interaction design—not just strategy documents.",
+  ]}
+  nextSteps={[
+    "Test the redesigned profile experience formally to validate the social and motivational assumptions behind it.",
+    "Refine terminology and microcopy so recovery-specific concepts are easier for a wider range of users to understand.",
+    "Add clearer confirmation and success states across sharing, joining, and encouragement flows.",
+  ]}
+/>

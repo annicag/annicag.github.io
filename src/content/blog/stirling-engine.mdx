@@ -1,0 +1,47 @@
+---
+title: "Stirling Engine"
+url: "stirling-engine"
+subtitle: "SolidWorks CAD · Assembly · Drawings"
+summary: "A SolidWorks Stirling engine model with a mate-driven assembly and supporting drawing package."
+date: 2024-09-22
+type: "cad"
+tags: ["SolidWorks", "CAD", "Assembly", "Technical Drawings"]
+roles: ["CAD Modeler", "Assembly Designer", "Drafting"]
+team: ["Individual project"]
+tools: ["SolidWorks"]
+duration: "—"
+cardImage: "/engine/banner.jpg"
+heroImage: "/engine/banner.jpg"
+heroTint: "rgb(150, 160, 162)"
+featured: false
+draft: false
+---
+
+import { ProjectSection } from "../../components/project";
+import PdfViewer from "../../components/project/PdfViewer.astro";
+import AudienceCards from "../../components/project/AudienceCards.astro";
+
+<AudienceCards
+    people={[
+      {
+        label: "Overview",
+        age: "",
+        points: [
+          "Built a Stirling engine assembly with emphasis on parametric modeling and documentation clarity.",
+        ],
+      },
+      {
+        label: "Key Focus",
+        age: "",
+        points: [
+          "Structured assembly with subassemblies.",
+          "Material assignment and mass properties.",
+          "Manufacturing-style drawing set.",
+        ],
+      },
+    ]}
+/>
+
+<ProjectSection title="Drawings">
+  <PdfViewer src="/engine/engine_drawings.pdf" height="80vh" />
+</ProjectSection>

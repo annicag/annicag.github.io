@@ -1,0 +1,233 @@
+---
+title: "RoboCPR"
+url: "robocpr"
+subtitle: "Human Factors · User needs and interface requirements"
+summary: "Defined user needs and interface requirements for a mechanical CPR concept by translating emergency-use constraints, standards, and training materials into actionable product requirements."
+
+date: 2025-09-23
+
+type: "human-factors"
+tags: ["Human Factors", "MedTech", "Requirements", "Safety-Critical Design"]
+
+roles: ["Human Factors Researcher", "UX Researcher", "Requirements Author"]
+team: ["ARC Consulting Group"]
+tools: ["FDA HF Guidance", "AAMI HE75", "IEC 60601", "Comparative device training materials"]
+
+duration: "1 week"
+
+cardImage: "/medtech/robocpr.png"
+heroImage: "/medtech/robocpr.png"
+heroTint: "rgb(203, 213, 225)"
+
+featured: true
+draft: false
+---
+
+import {
+  ProjectStats,
+  ProblemSolution,
+  ProjectTimeline,
+  EmphasisBlock,
+  ProjectSection,
+  ResearchHighlights,
+  InsightCards,
+  DecisionPrinciples,
+  ResultsBlock,
+  ReflectionBlock,
+} from "../../components/project";
+
+<ProblemSolution
+  problemTitle="Emergency compression systems have almost no room for ambiguity."
+  problemBody="A mechanical CPR device must be usable quickly, correctly, and under stress. In this concept phase, the challenge was to define what the interface and physical interaction needed to support before detailed design began."
+  solutionTitle="A requirement set grounded in real emergency use."
+  solutionBody="I translated user needs, use conditions, and benchmark training flows into 40 interface and performance requirements covering setup speed, glove-friendly controls, visibility, alarms, battery continuity, transport use, fallback behavior, and compression feedback."
+/>
+
+<ProjectTimeline
+  items={[
+    {
+      step: "01",
+      eyebrow: "Framing",
+      title: "Define the use context",
+      body: "Started from the emergency scenario: trained responders working under time pressure, often in transport conditions, with gloves, noise, and limited visibility.",
+    },
+    {
+      step: "02",
+      eyebrow: "Research",
+      title: "Review guidance and comparable systems",
+      body: "Used FDA human factors guidance, standards, and public training materials from leading CPR systems to understand critical interaction patterns and failure points.",
+    },
+    {
+      step: "03",
+      eyebrow: "Translation",
+      title: "Convert needs into requirements",
+      body: "Mapped user needs into concrete UI and performance requirements with measurable thresholds whenever possible.",
+    },
+    {
+      step: "04",
+      eyebrow: "Output",
+      title: "Create a design-ready requirement set",
+      body: "Delivered a structured requirement table that could guide interface design, prototyping, and later formative validation planning.",
+    },
+  ]}
+/>
+
+<EmphasisBlock eyebrow="Why this mattered" title="For medtech, good interaction design starts before screens exist.">
+  This project was less about styling an interface and more about defining the conditions for safe use. The work focused on what a responder needs to perceive, understand, and do in a high-pressure scenario so the eventual product can be designed around those realities instead of around assumptions.
+</EmphasisBlock>
+
+<ProjectSection
+  eyebrow="Context"
+  title="The design question"
+  intro="RoboCPR was framed as an alternative chest-compression solution for emergency care. Before interaction details could be designed, the team needed a defensible set of user needs and interface requirements grounded in real use conditions."
+>
+  <p class="text-base md:text-lg leading-relaxed text-base-content/72 text-pretty">
+    The work centered on trained users operating in urgent, noisy, and physically constrained environments. A usable system in this context must support fast setup, clear status awareness, safe startup, effective operation during transport, and immediate fallback when the device cannot continue.
+  </p>
+
+  <p class="text-base md:text-lg leading-relaxed text-base-content/72 text-pretty">
+    Rather than beginning with feature ideas, I treated the assignment as a human factors scoping exercise: what does the user need at each stage of setup, activation, operation, interruption, battery change, cleaning, and failure recovery?
+  </p>
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Approach"
+  title="How I built the requirements"
+  intro="The report combined standards-based reasoning with benchmarked workflow analysis from comparable emergency devices."
+>
+  <ResearchHighlights
+    methods={[
+      "Review of FDA human factors guidance",
+      "Benchmarking against public LUCAS 3 training materials",
+      "Standards review including HE75 and IEC 60601 references",
+      "Task and environment analysis for emergency and transport use",
+    ]}
+    findings={[
+      "Users need immediate readiness cues and low-friction startup in emergencies.",
+      "Controls must remain operable with gloves and under motion or vibration.",
+      "Status, alarms, and failure states need to be legible at a glance and understandable under stress.",
+      "Fallback to manual CPR must be explicit, fast, and unmistakable when the device cannot continue.",
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Requirement strategy"
+  title="The requirement set covered the whole use cycle"
+  intro="Instead of focusing only on the active compression screen, the requirements addressed the full lifecycle of use: preparation, positioning, activation, operation, interruption, cleaning, and reuse."
+>
+  <InsightCards
+    items={[
+      {
+        eyebrow: "Readiness",
+        title: "The system had to become usable fast",
+        body: "Requirements addressed startup time, pre-operation checks, status indicators, and safe activation so responders could trust readiness without wasting time.",
+      },
+      {
+        eyebrow: "Physical interaction",
+        title: "Setup needed to work with gloves, motion, and limited dexterity",
+        body: "Glove-friendly controls, tactile differentiation, backplate alignment, ergonomic grip, and compact transport requirements made the physical interface part of the safety strategy.",
+      },
+      {
+        eyebrow: "Operational feedback",
+        title: "Users needed clear feedback during active use",
+        body: "The requirement set included compression depth display, pause and resume latency, battery visibility, critical alerts, and state signaling visible from around the device.",
+      },
+      {
+        eyebrow: "Failure recovery",
+        title: "The device had to communicate what went wrong and what to do next",
+        body: "Fallback procedures, subsystem-specific error messages, emergency stop behavior, and event logging were all treated as core interaction needs rather than afterthoughts.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Representative requirements"
+  title="Examples of how user needs became measurable criteria"
+  intro="The strongest part of the project was not just identifying needs, but expressing them in forms a design or engineering team could act on."
+>
+  <DecisionPrinciples
+    items={[
+      {
+        title: "Design for time pressure",
+        body: "The device should complete startup within 10 seconds and support first effective compression within strict setup-time targets for team use.",
+      },
+      {
+        title: "Design for gloved use",
+        body: "Controls should avoid fine motor demands, remain distinguishable by shape and spacing, and support operation while responders wear gloves.",
+      },
+      {
+        title: "Prevent unsafe starts",
+        body: "The system should inhibit motion when alignment or securement conditions are not met and require confirmation for consequential changes.",
+      },
+      {
+        title: "Make system state obvious",
+        body: "Users should be able to tell whether the device is on, active, paused, or in error from visible signals and audible alerts, even in noisy environments.",
+      },
+      {
+        title: "Support continuity under strain",
+        body: "Battery strategy, vibration tolerance, transport operation, and fallback-to-manual-CPR behavior all need to be specified before interface details are finalized.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ResultsBlock
+  items={[
+    {
+      value: "40",
+      label: "User needs and UI requirements",
+      note: "The final deliverable translated broad emergency-use concerns into a structured requirement set suitable for concept development.",
+    },
+    {
+      value: "Setup to failure",
+      label: "Coverage across the full workflow",
+      note: "The requirements addressed not only operation, but setup, transport, alerts, battery changes, cleaning, and failure recovery.",
+    },
+    {
+      value: "Safety + usability",
+      label: "Integrated rather than separated",
+      note: "The project treated clarity, speed, and error tolerance as part of safe performance, not as secondary UX polish.",
+    },
+  ]}
+/>
+
+<ProjectSection
+  eyebrow="Why it belongs in a medtech portfolio"
+  title="What this project demonstrates"
+  intro="This case study is strongest as evidence of upstream human factors thinking."
+>
+  <InsightCards
+    items={[
+      {
+        eyebrow: "Requirements thinking",
+        title: "I can turn fuzzy needs into actionable criteria",
+        body: "The output is useful because it gives design and engineering teams something testable to build toward, instead of a vague list of aspirations.",
+      },
+      {
+        eyebrow: "Safety-critical UX",
+        title: "I think about interaction under real constraints",
+        body: "This work shows how I approach visibility, alarms, confirmation, error states, and physical handling when mistakes carry clinical consequences.",
+      },
+      {
+        eyebrow: "Medtech fit",
+        title: "I understand that context of use shapes interface design",
+        body: "Transport vibration, glove use, noise, urgency, and multi-person workflows all shaped the requirement set in meaningful ways.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ReflectionBlock
+  learnings={[
+    "Safety-critical products benefit from requirement writing that is specific enough to guide design and later validation, not just broad enough to sound reasonable.",
+    "In emergency contexts, physical interaction, timing, and fallback behavior are as central to UX as screen layout or copy.",
+    "Benchmark training materials can be a powerful source for understanding real workflows and identifying what a future system must communicate clearly.",
+  ]}
+  nextSteps={[
+    "Translate the requirement set into interface flows and hardware-control concepts.",
+    "Prioritize the most safety-critical requirements for formative testing.",
+    "Build a prototype to evaluate setup speed, alignment confidence, and failure-state comprehension in simulated use.",
+  ]}
+/>
