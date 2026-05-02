@@ -1,0 +1,207 @@
+---
+title: "Home Blood Glucose Meter Usability Evaluation"
+url: "glucose-meter-usability-test"
+subtitle: "Medical Device Human Factors · Formative Usability Testing · Use Error Analysis"
+summary: "A formative human factors evaluation of a home blood glucose meter, identifying use-related risks in setup, strip insertion, sample application, feedback interpretation, and error recovery."
+date: 2025-11-04
+type: "human-factors"
+tags: ["Human Factors", "Usability Testing", "Medical Device", "Use Error Analysis", "Glucose Meter", "User Research"]
+roles: ["Human Factors Researcher", "Usability Test Facilitator", "Research Synthesizer"]
+team: ["S.A.L.Y. Consulting Group", "Tufts ENP 110 team"]
+tools: ["Formative usability testing", "Task analysis", "Use error observation", "Participant interviews", "Research synthesis"]
+duration: "1 week"
+cardImage: "/medtech/glucose_banner.jpg"
+heroImage: "/medtech/glucose_participants.png"
+heroTint: "rgb(156, 190, 198)"
+featured: false
+draft: false
+---
+
+import {
+  ProblemSolution,
+  ProjectTimeline,
+  EmphasisBlock,
+  ProjectSection,
+  ResearchHighlights,
+  InsightCards,
+  DecisionPrinciples,
+  ResultsBlock,
+  QuoteBlock,
+  ReflectionBlock,
+} from "../../components/project";
+import PdfViewer from "../../components/project/PdfViewer.astro";
+
+<ProblemSolution
+  problemTitle="Use-related ambiguity created avoidable friction and potential safety risk."
+  problemBody="During simulated use of a home blood glucose meter, participants hesitated over ambiguous controls, struggled with test strip orientation, missed or misunderstood device feedback, and encountered unexpected strip ejection. These breakdowns showed how small interface, instruction, and mechanical design issues can contribute to use error in a home medical context."
+  solutionTitle="Translate observed use errors into clearer controls, safer interactions, and stronger recovery guidance."
+  solutionBody="The proposed redesign focused on clearer control labeling, task-sequenced instructions, improved screen-level feedback, and safer lancet and strip mechanisms. Recommendations were grounded in observed behavior, participant comments, and moments where users required hesitation, retries, or clarification."
+/>
+
+<ProjectTimeline
+  items={[
+    {
+      step: "01",
+      eyebrow: "Setup",
+      title: "Prepare the meter for use",
+      body: "Participants opened the kit, activated the meter, reviewed the provided instructions, and prepared the device for a simulated blood-glucose workflow.",
+    },
+    {
+      step: "02",
+      eyebrow: "Strip insertion",
+      title: "Insert and orient the test strip",
+      body: "Users inserted a test strip while interpreting orientation cues, timing expectations, and device prompts.",
+    },
+    {
+      step: "03",
+      eyebrow: "Sample application",
+      title: "Apply a simulated sample",
+      body: "A control solution or safe substitute was used in place of blood to evaluate the workflow without requiring lancing.",
+    },
+    {
+      step: "04",
+      eyebrow: "Feedback + recovery",
+      title: "Interpret results and respond to errors",
+      body: "Observers documented whether users could understand device feedback, recognize errors, and recover without additional guidance.",
+    },
+  ]}
+/>
+
+<EmphasisBlock eyebrow="Human factors focus" title="The evaluation looked beyond whether users completed the task and focused on where the device increased cognitive load, uncertainty, or risk.">
+  Although the meter’s numeric display was generally readable, the broader user workflow introduced confusion. Ambiguous controls, instruction gaps, unclear physical affordances, and limited error guidance made it harder for users to understand what the device expected from them. In a home-use medical device, these moments matter because hesitation, incorrect setup, or poor recovery guidance can affect both confidence and safe task completion.
+</EmphasisBlock>
+
+<ProjectSection
+  eyebrow="Research setup"
+  title="Formative usability test of a simulated home blood-glucose workflow"
+  intro="The study evaluated the core user journey for a home blood glucose meter: setup, strip insertion, sample application, result interpretation, and error recovery."
+>
+  <ResearchHighlights
+    methods={[
+      "Conducted four adult formative usability sessions across different age ranges",
+      "Used simulated blood-glucose testing with control solution or a safe substitute",
+      "Observed use errors, close calls, hesitation, retries, confusion, and requests for clarification",
+      "Collected post-task feedback on instruction clarity, perceived confidence, and expectations",
+    ]}
+    findings={[
+      "Ambiguous M/S button labels created uncertainty around basic device operation.",
+      "Test strip orientation and device state were not sufficiently clear to users.",
+      "Instruction sequencing did not consistently match the order users expected during the task.",
+      "Error states lacked plain-language recovery guidance, making it harder for users to correct issues independently.",
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Use-related risk analysis"
+  title="Where users got stuck"
+  intro="The most meaningful findings clustered around controls, physical affordances, instructional support, and error recovery."
+>
+  <InsightCards
+    items={[
+      {
+        eyebrow: "Control ambiguity",
+        title: "M/S labels did not communicate user action",
+        body: "Participants hesitated between the side button and the front M button and were not always sure how to power on, start, or navigate the meter. This created early uncertainty before the clinical task had even begun.",
+      },
+      {
+        eyebrow: "Strip handling",
+        title: "Insertion and ejection behaviors were not obvious",
+        body: "Users struggled to understand the correct strip orientation and were surprised by unexpected strip ejection. In a real-use scenario involving blood, that kind of surprise could increase mess, stress, or perceived safety risk.",
+      },
+      {
+        eyebrow: "Instruction mismatch",
+        title: "The manual did not fully support the real workflow",
+        body: "Participants described instructions as unclear or out of order, especially around lancet setup and sample preparation. The materials explained parts of the device but did not always guide the user through the task sequence.",
+      },
+      {
+        eyebrow: "Error recovery",
+        title: "The device identified errors but did not support recovery",
+        body: "The meter could show an error state, but the feedback did not clearly explain what went wrong, what action to take next, or how to avoid repeating the same mistake.",
+      },
+    ]}
+  />
+
+  <QuoteBlock
+    compact={true}
+    quote="There are two buttons—one on the side and one with an M on the front. I wasn’t sure which one I was supposed to press to turn it on."
+    attribution="Participant feedback"
+    role="Formative usability session"
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Design recommendations"
+  title="Human factors recommendations based on observed behavior"
+  intro="Recommendations were prioritized around reducing preventable use error, improving first-time learnability, and supporting confident recovery when something goes wrong."
+>
+  <DecisionPrinciples
+    items={[
+      {
+        title: "Label controls by intended action",
+        body: "Replace ambiguous M/S labels with clearer terminology, icons, or visual hierarchy that communicates functions such as Power, Start, Memory, or Settings.",
+      },
+      {
+        title: "Align instructions with the use sequence",
+        body: "Rewrite the instruction flow around the actual order of user actions, with visual support for setup, lancet preparation, strip insertion, and sample application.",
+      },
+      {
+        title: "Make errors actionable",
+        body: "Use plain-language prompts that explain the issue and the next corrective step, such as reinserting the strip, applying more sample, or checking strip orientation.",
+      },
+      {
+        title: "Improve physical affordances and safety cues",
+        body: "Clarify lancet guard behavior, strengthen strip orientation cues, and add warning or confirmation feedback before unexpected mechanical actions such as strip ejection.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ResultsBlock
+  items={[
+    {
+      value: "4 users",
+      label: "Formative sessions",
+      note: "Participants represented different age ranges and levels of familiarity with glucose meter use.",
+    },
+    {
+      value: "3 core tasks",
+      label: "Setup, insert strip, apply sample",
+      note: "The protocol focused on workflow steps most likely to influence safe and confident home use.",
+    },
+    {
+      value: "4 issue areas",
+      label: "Controls, strips, instructions, recovery",
+      note: "Observed issues were translated into specific design recommendations tied to use-related risk.",
+    },
+  ]}
+/>
+
+<ProjectSection
+  eyebrow="Impact"
+  title="What the redesign would improve"
+  intro="The proposed changes would reduce unnecessary confusion while preserving efficiency for experienced users."
+>
+  <p class="text-base md:text-lg leading-relaxed text-base-content/72 text-pretty">
+    Clearer labeling, task-aligned instructions, improved error messaging, and safer lancet and strip interactions would help reduce hesitation, prevent avoidable use errors, and make the device easier to learn. For first-time users, this supports confidence and safer independent use. For experienced users and caregivers, it preserves speed while making the workflow more forgiving when something goes wrong.
+  </p>
+</ProjectSection>
+
+<ReflectionBlock
+  learnings={[
+    "In home-use medical devices, small labeling decisions can create disproportionate confusion because users may already be anxious about performing the task correctly.",
+    "A successful usability evaluation should capture not only task completion, but also hesitation, workarounds, close calls, and recovery behavior.",
+    "Instructions need to support the user’s mental model of the task sequence, not simply describe the device components.",
+    "Error messages should help users recover immediately by explaining both the problem and the next safe action.",
+  ]}
+  nextSteps={[
+    "Prototype revised button labels, screen prompts, and strip orientation cues.",
+    "Rewrite the instruction sequence using clearer diagrams and task-based steps.",
+    "Retest the redesigned workflow with first-time users, experienced users, and caregivers.",
+    "Compare pre- and post-redesign performance using task success, hesitation, retries, and independent error recovery.",
+  ]}
+/>
+
+<ProjectSection title="Full Test Report">
+  <PdfViewer src="/medtech/glucose_test_report.pdf" height="80vh" />
+</ProjectSection>

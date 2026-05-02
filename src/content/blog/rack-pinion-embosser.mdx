@@ -1,0 +1,77 @@
+---
+title: "Rack-and-Pinion Embosser"
+url: "rack-pinion-embosser"
+subtitle: "Mechanical Design · Fabrication · Gear Train · CAD Drawings"
+summary: "A motorized aluminum-foil embosser using a rack-and-pinion mechanism, gear train, interchangeable 3D-printed dies, and SolidWorks assembly documentation."
+date: 2026-03-13
+type: "cad"
+tags: ["Mechanical Design", "CAD", "SolidWorks", "Fabrication", "Gear Train", "Rack and Pinion", "Technical Drawings"]
+roles: ["Mechanical Designer", "CAD Modeler", "Fabrication", "Drafting"]
+team: ["Two-person team"]
+tools: ["SolidWorks", "Laser Cutter", "3D Printing", "Shop Tools"]
+duration: "2 weeks"
+cardImage: "/rack-pinion-embosser/banner.jpg"
+heroImage: "/rack-pinion-embosser/banner.jpg"
+heroTint: "rgb(155, 150, 138)"
+featured: false
+draft: false
+---
+
+import { ProjectSection } from "../../components/project";
+import PdfViewer from "../../components/project/PdfViewer.astro";
+import AudienceCards from "../../components/project/AudienceCards.astro";
+
+<AudienceCards
+  people={[
+    {
+      label: "Overview",
+      age: "",
+      points: [
+        "Designed and fabricated a motorized embosser that repeatedly presses a 3D-printed die into aluminum foil.",
+        "The assigned mechanism was rack and pinion, converting continuous motor rotation into repeated linear die motion."
+      ],
+    },
+    {
+      label: "Key Focus",
+      age: "",
+      points: [
+        "Rack-and-pinion motion conversion.",
+        "Gear train for usable output speed and torque.",
+        "Swappable two-part 3D-printed embossing dies.",
+        "SolidWorks assembly drawing with exploded view and bill of materials."
+      ],
+    },
+  ]}
+/>
+
+<ProjectSection title="Prototype Demo">
+  <div class="mx-auto w-full md:w-1/2">
+    <video controls class="w-full rounded-xl">
+      <source src="/rack-pinion-embosser/demo.mp4" type="video/mp4" />
+    </video>
+  </div>
+</ProjectSection>
+
+<ProjectSection title="Device Photo">
+  <div class="mx-auto w-full md:w-1/2">
+    <img
+      src="/rack-pinion-embosser/banner.jpg"
+      alt="Rack-and-pinion embosser prototype"
+      class="w-full rounded-xl"
+    />
+  </div>
+</ProjectSection>
+
+<ProjectSection title="Assembly Drawing">
+  <PdfViewer src="/rack-pinion-embosser/assembly-drawing.pdf" />
+</ProjectSection>
+
+<ProjectSection title="Build Notes">
+    <b>Mechanism:</b> The embosser uses a rack and pinion to translate continuous rotary motion from the motor into linear motion at the die. The gear train reduces speed and increases usable torque so the die can press into foil at a steady, repeatable rate.
+  <ul>
+    <li>Powered by a 9V battery and continuously rotating motor.</li>
+    <li>Designed to support repeated press-and-release motion without user intervention.</li>
+    <li>Includes two interchangeable embossing dies.</li>
+    <li>Built within project constraints for size, materials, budget, and fastening methods.</li>
+  </ul>
+</ProjectSection>
