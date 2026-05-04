@@ -1,0 +1,276 @@
+---
+title: "Dental Explorer Grip"
+url: "dental-explorer-grip"
+subtitle: "Human Factors · Ergonomic Design · Prototype Testing"
+summary: "An attachable dental explorer grip designed to reduce hand strain, improve control, and make existing dental tools more ergonomic without requiring a full tool redesign."
+
+date: 2026-04-10
+
+type: "human-factors"
+tags: ["Human Factors", "Medical Device", "Ergonomics", "Prototype Testing", "SOLIDWORKS"]
+
+roles: ["Project Lead", "Human Factors Researcher", "Prototype Designer"]
+team: ["Multidisciplinary research team", "Dental clinicians", "Engineering collaborators"]
+tools: ["SOLIDWORKS", "3D Printing", "Literature Review", "Competitive Analysis", "Patent Research", "Usability Testing"]
+
+duration: "Ongoing"
+
+cardImage: "/dental-explorer-grip/banner.png"
+heroImage: "/dental-explorer-grip/banner.png"
+heroTint: "rgb(188, 213, 163)"
+
+featured: false
+draft: false
+---
+
+import ProjectStats from "../../components/project/ProjectStats.astro";
+import EmphasisBlock from "../../components/project/EmphasisBlock.astro";
+import ProjectSection from "../../components/project/ProjectSection.astro";
+import ResearchHighlights from "../../components/project/ResearchHighlights.astro";
+import InsightCards from "../../components/project/InsightCards.astro";
+import AudienceCards from "../../components/project/AudienceCards.astro";
+import ComparisonCards from "../../components/project/ComparisonCards.astro";
+import DecisionPrinciples from "../../components/project/DecisionPrinciples.astro";
+import MediaCarousel from "../../components/project/MediaCarousel.astro";
+import BeforeAfter from "../../components/project/BeforeAfter.astro";
+import FeatureGallery from "../../components/project/FeatureGallery.astro";
+import ResultsBlock from "../../components/project/ResultsBlock.astro";
+import ReflectionBlock from "../../components/project/ReflectionBlock.astro";
+
+<ProjectStats
+  items={[
+    { label: "Role", value: "Project Lead", desc: "Led research direction, prototype strategy, and design iteration" },
+    { label: "Users", value: "Dental clinicians", desc: "Focused on comfort, grip, precision, and repeated-use strain" },
+    { label: "Output", value: "Attachable grip", desc: "Mid-fidelity 3D-printed prototypes for ergonomic evaluation" },
+  ]}
+/>
+
+<EmphasisBlock eyebrow="The challenge" title="Dental tools are often standardized around a narrow user profile, leaving many clinicians to adapt their bodies to tools that were not designed for them.">
+  This project explores how an attachable grip can make a commonly used dental explorer more comfortable, controllable, and scalable without requiring a complete redesign of the instrument.
+</EmphasisBlock>
+
+<ProjectSection
+  eyebrow="Context"
+  title="Designing for comfort, control, and real clinical constraints"
+  intro="The dental explorer is one of the most frequently used tools in dentistry. Even small issues in grip comfort, rotation, and control can compound across repeated daily use."
+>
+  <p>
+    This project began with a broad question: how might we reduce chronic hand strain for dental clinicians without creating a solution that is expensive, difficult to sterilize, or unrealistic to integrate into existing clinical workflows?
+  </p>
+
+  <p>
+    Rather than redesigning the entire explorer tool, our team shifted toward an attachable grip. This direction made the solution more scalable and accessible because it could work with existing tools, reduce production complexity, and avoid forcing clinics to replace instruments they already use.
+  </p>
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Research"
+  title="Understanding the ergonomic problem"
+  intro="We used literature review, competitive analysis, patent research, clinician feedback, and prototype exploration to understand where existing tools fall short."
+>
+  <ResearchHighlights
+    methods={[
+      "Literature review on dental ergonomics and chronic pain",
+      "Competitive analysis of existing explorer tools and grip solutions",
+      "Patent research on attachable and ergonomic handpiece designs",
+      "Clinician conversations and expert feedback",
+      "Low- and mid-fidelity prototype evaluation",
+    ]}
+    findings={[
+      "Grip discomfort and repeated-use fatigue are meaningful barriers in dental work",
+      "A full tool redesign would be less scalable than an attachable grip",
+      "Texture and finger support may reduce strain without adding unnecessary bulk",
+      "Sterilization and cassette fit are critical constraints for real clinical adoption",
+    ]}
+  />
+
+  <AudienceCards
+    people={[
+      {
+        label: "Primary users",
+        age: "Dental clinicians",
+        points: [
+          "Need precise control during small, repetitive hand movements",
+          "May experience hand fatigue, grip discomfort, or chronic strain over time",
+          "Need tools that support multiple grip styles and easy rotation",
+        ],
+      },
+      {
+        label: "Clinical context",
+        age: "Dental offices and sterilization workflows",
+        points: [
+          "Tools must fit within existing sterilization methods",
+          "Added components cannot interfere with cassette storage or cleaning",
+          "Design changes must be practical enough for everyday clinical use",
+        ],
+      },
+    ]}
+  />
+</ProjectSection>
+
+<EmphasisBlock eyebrow="Key insight" title="The best solution was not a completely new tool — it was a better way to adapt the tool clinicians already use.">
+  An attachable grip offered a stronger balance between ergonomics, scalability, affordability, and clinical feasibility.
+</EmphasisBlock>
+
+<ProjectSection
+  eyebrow="Design direction"
+  title="Why we moved toward an attachable grip"
+  intro="The design direction was shaped by both user needs and implementation constraints."
+>
+  <DecisionPrinciples
+    items={[
+      {
+        title: "Fit existing workflows",
+        body: "The grip should attach to existing explorer tools rather than require clinics to adopt an entirely new instrument.",
+      },
+      {
+        title: "Support precision, not just comfort",
+        body: "The form needed to reduce strain while still allowing small, controlled, rotational movements.",
+      },
+      {
+        title: "Design for sterilization",
+        body: "The grip had to be slim enough to remain compatible with dental cassettes and common sterilization methods.",
+      },
+      {
+        title: "Use texture strategically",
+        body: "Rather than relying only on a larger bulbous shape, we explored ribbed and honeycomb textures to improve grip security and reduce finger pressure.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Iteration"
+  title="From broad concepts to focused prototype families"
+  intro="Early concepts explored adjustable handles, removable components, dynamic silicone forms, and built-in grip ideas before the team converged on an attachable grip system."
+>
+  <MediaCarousel
+    id="dental-early-concepts"
+    title="Early sketches and low-fidelity concepts"
+    items={[
+      { src: "/dental-explorer-grip/sketch-1.png", alt: "Early sketch exploring explorer redesign concepts" },
+      { src: "/dental-explorer-grip/low-fi-sizes.png", alt: "Low-fidelity adjustable handle prototype" },
+    ]}
+  />
+
+  <InsightCards
+    items={[
+      {
+        eyebrow: "Early direction",
+        title: "Adjustability introduced complexity",
+        body: "Low-fidelity concepts explored adjustable handles and removable elements, but these introduced added complexity that could make adoption and sterilization harder.",
+      },
+      {
+        eyebrow: "Strategic pivot",
+        title: "Attachable grips improved feasibility",
+        body: "Moving toward an attachable grip made the concept more scalable because it could adapt existing tools instead of replacing them.",
+      },
+      {
+        eyebrow: "Prototype focus",
+        title: "Mid-fidelity models tested shape and texture",
+        body: "PLA prototypes helped isolate geometry, texture, and finger support before moving into material-specific comfort testing.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Mid-fidelity prototyping"
+  title="Testing grip geometry, texture, and hand positions"
+  intro="In later iterations, our team explored angular shapes, bulbous forms, finger grooves, and textured surfaces to understand which features best supported comfort and control."
+>
+  <p>
+    My subteam focused on angular and textured concepts, but the work evolved toward a more nuanced grip form. We experimented with ribbed and honeycomb textures, then incorporated finger grooves and divots to support tighter pinch grips, looser tripod grips, and digital pronate grip positions.
+  </p>
+
+  <p>
+    The fourth iteration refined the groove placement, increased filleting, and preserved multiple textured regions. The goal was to support 360-degree rotation, dual-ended explorer use, and multiple hand positions without making the grip too bulky for sterilization workflows.
+  </p>
+
+  <FeatureGallery
+    items={[
+      {
+        src: "/dental-explorer-grip/design-evolution.png",
+        alt: "Evolution of mid-fidelity dental explorer grip prototypes",
+        caption: "Mid-fidelity prototype evolution showing changes in geometry, grooves, and texture from left to right.",
+      },
+      {
+        src: "/dental-explorer-grip/mid-fi-detail.png",
+        alt: "Mid-fidelity prototype with adjusted finger grooves and increased fillets",
+        caption: "Later prototype with adjusted finger grooves, increased fillets, and mixed texture zones.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ProjectSection
+  eyebrow="Expert feedback"
+  title="Clinical constraints changed the design"
+  intro="Feedback from a Tufts Dental School clinician shifted the prototype toward a slimmer and more sterilization-compatible form."
+>
+  <p>
+    We consulted with Dr. Peter Arsenault of Tufts Dental School before moving into broader user testing. His feedback highlighted a critical clinical constraint: dentists may want to sterilize the grip while it remains attached to the tool. This insight pushed the design away from larger, bulkier grip forms and toward a slimmer profile compatible with dental cassettes and sterilization workflows.
+  </p>
+
+  <InsightCards
+    items={[
+      {
+        eyebrow: "Constraint",
+        title: "Sterilization could not be an afterthought",
+        body: "A comfortable grip would still fail if it did not fit within the cleaning and storage systems clinicians already rely on.",
+      },
+      {
+        eyebrow: "Design response",
+        title: "Slimmer geometry improved feasibility",
+        body: "The team refined the grip to better accommodate cassette fit, tool storage, and sterilization without removing the ergonomic intent.",
+      },
+    ]}
+  />
+</ProjectSection>
+
+<ResultsBlock
+  items={[
+    {
+      value: "4",
+      label: "Mid-fidelity iterations",
+      note: "Iterated grip geometry, texture, groove placement, and overall form based on research and feedback.",
+    },
+    {
+      value: "3",
+      label: "Grip styles supported",
+      note: "Designed to support tighter pinch, looser tripod, and digital pronate grip positions.",
+    },
+    {
+      value: "1",
+      label: "Attachable system direction",
+      note: "Focused the project on a scalable grip that could adapt existing dental tools.",
+    },
+  ]}
+/>
+
+<ProjectSection
+  eyebrow="Next steps"
+  title="Moving from form exploration to measurable ergonomic evidence"
+  intro="The next phase will focus on material research, expert review, and pressure measurement to inform higher-fidelity prototypes."
+>
+  <p>
+    The team plans to continue evaluating materials and gather additional expert feedback on the mid-fidelity prototypes. We also plan to partner with Professor Sameer Sonkusale’s SmartThreads Laboratory to explore pressure measurement across grip models, using that data to inform future high-fidelity prototypes.
+  </p>
+
+  <p>
+    Future prototypes will also explore non-plastic materials and more realistic fabrication methods, helping the team better evaluate comfort, sterilization compatibility, durability, and clinical feasibility.
+  </p>
+</ProjectSection>
+
+<ReflectionBlock
+  learnings={[
+    "A strong medical device concept has to work within both human and clinical system constraints.",
+    "Ergonomic comfort is not only about adding softness or bulk; texture, rotation, grip position, and workflow fit can be just as important.",
+    "Early expert feedback can prevent teams from over-investing in concepts that feel good in isolation but fail in real clinical contexts.",
+  ]}
+  nextSteps={[
+    "Conduct additional expert reviews and structured usability testing with dental clinicians.",
+    "Use pressure measurement to compare grip models and identify areas of strain or overloading.",
+    "Explore material options that better approximate final-use comfort, sterilization compatibility, and durability.",
+  ]}
+/>

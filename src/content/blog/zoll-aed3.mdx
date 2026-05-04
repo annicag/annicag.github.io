@@ -15,8 +15,8 @@ tools: ["Task analysis", "uFMEA", "Risk matrix", "IFU review"]
 
 duration: "1 week"
 
-cardImage: "/medtech/zoll.png"
-heroImage: "/medtech/zoll.png"
+cardImage: "/medtech/zoll_banner2.png"
+heroImage: "/medtech/zoll_banner2.png"
 heroTint: "rgb(226, 232, 240)"
 
 featured: true
@@ -34,6 +34,8 @@ import {
   ResultsBlock,
   ReflectionBlock,
 } from "../../components/project";
+
+import PdfViewer from "../../components/project/PdfViewer.astro";
 
 <ProblemSolution
   problemTitle="Layperson AED use is fast, stressful, and unforgiving of hesitation."
@@ -166,6 +168,14 @@ import {
       },
     ]}
   />
+</ProjectSection>
+
+<ProjectSection title="Final Report">
+  <PdfViewer src="/medtech/zoll_report.pdf" />
+</ProjectSection>
+
+<ProjectSection title="Redesign Proposal">
+  <PdfViewer src="/medtech/zoll_redesign.pdf" />
 </ProjectSection>
 
 <ResultsBlock
